@@ -52,8 +52,33 @@ def top_colour_share(rgb: np.ndarray, levels: int, k: int) -> float:
     return float(counts[:k].sum() / counts.sum())
 
 
+def grey_flatness(rgb: np.ndarray, levels: int = 8) -> float:
+    """Share of pixels in the 2 most common of `levels` grey levels.
+
+    Coarse grey levels ignore the colour noise JPEG adds around lines, which pushes drawings saved
+    as JPEG below the colour-share threshold (v0 routed 13 of 30 of them as photos).
+    """
+    g = rgb.astype(np.float32).mean(axis=2)
+    h = np.bincount((g // (256 // levels)).astype(np.int64).ravel(), minlength=levels)
+    return float(np.sort(h)[::-1][:2].sum() / g.size)
+
+
+def ink_pieces_per_100px(rgb: np.ndarray, dark: int = 128, min_ink: float = 0.02) -> float:
+    """Median, over rows with ink, of separate dark pieces per 100 px of row.
+
+    A row through a line of text crosses a stroke of almost every letter (about 15 per 100 px here);
+    a row through a drawing crosses a few lines (at most about 4), a photo has larger areas.
+    """
+    ink = rgb.astype(np.float32).mean(axis=2) < dark
+    rows = ink[ink.mean(axis=1) >= min_ink]
+    if not len(rows):
+        return 0.0
+    starts = np.count_nonzero(np.diff(rows.astype(np.int8), axis=1) == 1, axis=1)
+    return float(np.median(starts) / rows.shape[1] * 100)
+
+
 class RulesRouter:
-    """v0: rules only, no model. Cheap enough to run on every file at any scale.
+    """Rules only, no model: cheap enough to run on every file at any scale.
 
     Thresholds were measured on the 14 PDFs here (see NOTES):
     - drawing pages have 394-5,319 vector paths and no raster images; report pages have <= 46 paths
@@ -63,8 +88,17 @@ class RulesRouter:
     component = "router"
 
     def __init__(self, version: str = "v0_rules", levels: int = 64, k: int = 4, threshold: float = 0.81,
-                 min_drawing_paths: int = 300, max_pages_checked: int = 5):
+                 min_drawing_paths: int = 300, max_pages_checked: int = 5,
+                 grey_threshold: float | None = None, grey_min_share: float = 0.5,
+                 text_pieces: float | None = None):
         self.version = version
+        # v1 switches (None = off, as in v0):
+        # grey_threshold: also a drawing if grey flatness >= this AND colour share >= grey_min_share
+        #   (JPEG drawings: flatness >= 0.89 with colour share >= 0.73; photos with flatness 0.88
+        #   have colour share <= 0.2, so the second condition keeps them out)
+        # text_pieces: a flat image with >= this many ink pieces per 100 px is a page of text
+        self.grey_threshold, self.grey_min_share = grey_threshold, grey_min_share
+        self.text_pieces = text_pieces
         self.levels, self.k, self.threshold = levels, k, threshold
         self.min_drawing_paths = min_drawing_paths
         self.max_pages_checked = max_pages_checked
@@ -81,17 +115,37 @@ class RulesRouter:
             return self._route_image_array(_pixmap_to_rgb(pymupdf.Pixmap(str(file))), source="image file")
         return RouteDecision(route=Route.OUT_OF_SCOPE, confidence=1.0, reason=f"unsupported file type {ext}")
 
+    def describe(self) -> dict:
+        return {"version": self.version, "levels": self.levels, "k": self.k, "threshold": self.threshold,
+                "min_drawing_paths": self.min_drawing_paths, "grey_threshold": self.grey_threshold,
+                "grey_min_share": self.grey_min_share, "text_pieces": self.text_pieces}
+
     def _route_image_array(self, rgb: np.ndarray, source: str) -> RouteDecision:
         share = top_colour_share(rgb, self.levels, self.k)
+        feats = {"top_colour_share": round(share, 4)}
         is_drawing = share >= self.threshold
         margin = abs(share - self.threshold)
         verdict = ">= {t} -> flat colours" if is_drawing else "< {t} -> continuous tones"
+        reason = f"{source}: top-{self.k} colour share {share:.3f} {verdict.format(t=self.threshold)}"
+        if self.grey_threshold is not None and not is_drawing:
+            flat = grey_flatness(rgb)
+            feats["grey_flatness"] = round(flat, 4)
+            if flat >= self.grey_threshold and share >= self.grey_min_share:
+                is_drawing, margin = True, min(flat - self.grey_threshold, share - self.grey_min_share)
+                reason = (f"{source}: grey flatness {flat:.3f} >= {self.grey_threshold} and colour share "
+                          f"{share:.3f} >= {self.grey_min_share} -> flat image with JPEG noise")
+        if self.text_pieces is not None and is_drawing:
+            pieces = ink_pieces_per_100px(rgb)
+            feats["ink_pieces_per_100px"] = round(pieces, 2)
+            if pieces >= self.text_pieces:
+                conf = round(min(1.0, 0.5 + (pieces - self.text_pieces) / 10), 3)
+                return RouteDecision(
+                    route=Route.OUT_OF_SCOPE, confidence=conf,
+                    reason=f"{source}: flat, but {pieces:.1f} ink pieces per 100 px >= {self.text_pieces} "
+                           "-> a page of text", features=feats)
         return RouteDecision(
             route=Route.DRAWING if is_drawing else Route.DAMAGE_PHOTO,
-            confidence=round(min(1.0, 0.5 + margin * 2.5), 3),
-            reason=f"{source}: top-{self.k} colour share {share:.3f} {verdict.format(t=self.threshold)}",
-            features={"top_colour_share": round(share, 4)},
-        )
+            confidence=round(min(1.0, 0.5 + margin * 2.5), 3), reason=reason, features=feats)
 
     def _route_pdf(self, file: Path) -> RouteDecision:
         doc = pymupdf.open(file)

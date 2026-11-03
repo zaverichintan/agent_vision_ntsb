@@ -15,6 +15,10 @@ if [ ! -d artifacts/eval/router ]; then
     echo "[prepare] building router test images -> artifacts/eval/router/"
     python scripts/build_router_set.py
 fi
+if [ ! -d artifacts/eval/router_holdout ]; then
+    echo "[prepare] building held-out router test images -> artifacts/eval/router_holdout/"
+    python scripts/build_router_holdout.py
+fi
 if [ ! -d artifacts/eval/damage ]; then
     echo "[prepare] building damage test images -> artifacts/eval/damage/"
     python scripts/build_damage_set.py

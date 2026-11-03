@@ -55,13 +55,15 @@
 <text x="56" y="500" font-size="12" font-weight="400" fill="#475569" text-anchor="start">JPEG drawings, X-ray / SEM,</text>
 <text x="56" y="516" font-size="12" font-weight="400" fill="#475569" text-anchor="start">photos of text pages</text>
 <text x="56" y="540" font-size="10" font-weight="700" fill="#94a3b8" text-anchor="start">METRICS</text>
-<text x="56" y="558" font-size="12" font-weight="400" fill="#475569" text-anchor="start">accuracy, macro F1</text>
-<text x="56" y="574" font-size="12" font-weight="400" fill="#475569" text-anchor="start">precision and recall per class</text>
-<text x="56" y="590" font-size="12" font-weight="400" fill="#475569" text-anchor="start">confusion matrix</text>
+<text x="56" y="558" font-size="12" font-weight="400" fill="#475569" text-anchor="start">accuracy, macro F1, per class</text>
+<text x="56" y="574" font-size="12" font-weight="400" fill="#475569" text-anchor="start">confusion matrix</text>
+<text x="56" y="590" font-size="12" font-weight="400" fill="#475569" text-anchor="start">+ held-out set (146 files)</text>
 <line x1="56" y1="602" x2="272" y2="602" stroke="#e2e8f0"/>
-<text x="56" y="618" font-size="10" font-weight="700" fill="#94a3b8" text-anchor="start">RESULT (v0)</text>
-<text x="56" y="638" font-size="12" font-weight="400" fill="#475569" text-anchor="start">v0 accuracy</text>
-<text x="272" y="638" font-size="13" font-weight="700" fill="#0f172a" text-anchor="end">86.8%</text>
+<text x="56" y="618" font-size="10" font-weight="700" fill="#94a3b8" text-anchor="start">RESULT (v0 → v1)</text>
+<text x="56" y="638" font-size="12" font-weight="400" fill="#475569" text-anchor="start">accuracy</text>
+<text x="272" y="638" font-size="13" font-weight="700" fill="#15803d" text-anchor="end">86.8% → 100%</text>
+<text x="56" y="658" font-size="12" font-weight="400" fill="#475569" text-anchor="start">held-out set</text>
+<text x="272" y="658" font-size="13" font-weight="700" fill="#15803d" text-anchor="end">71.9% → 98.6%</text>
 <rect x="308" y="326" width="248" height="400" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
 <path d="M308,366 L308,335 Q308,326 317,326 L547,326 Q556,326 556,335 L556,366 z" fill="#2563eb"/>
 <text x="432.0" y="352" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Drawing extractor</text>

@@ -83,6 +83,7 @@ def chat(message: dict, history: list):
 # ------------------------------------------------------------------ evaluation
 HEADLINE = {  # the numbers worth a column, per component
     "router": ["accuracy", "macro_f1"],
+    "router_holdout": ["accuracy", "macro_f1"],
     "drawing_extractor": ["verified.annotations.f1", "verified.annotations.precision",
                           "verified.annotations.recall", "verified.misreads", "model_seconds"],
     "report_retriever": ["hit@1", "hit@3", "mrr"],

@@ -12,9 +12,12 @@ ROUTERS = {
     "v0_rules": lambda: RulesRouter(version="v0_rules", levels=64, k=4, threshold=0.81),
     # first feature I tried, kept for comparison: 16 levels, top-8 (margin only 0.008)
     "v0_rules_coarse": lambda: RulesRouter(version="v0_rules_coarse", levels=16, k=8, threshold=0.965),
+    # v1: + grey flatness for drawings saved as JPEG, + ink pieces per 100 px for images of text pages
+    "v1_rules": lambda: RulesRouter(version="v1_rules", levels=64, k=4, threshold=0.81,
+                                    grey_threshold=0.85, grey_min_share=0.5, text_pieces=10),
 }
 
-DEFAULT_ROUTER = "v0_rules"
+DEFAULT_ROUTER = "v1_rules"  # v1: 100% on the router set, 98.6% held out (v0: 86.8%, 71.9%)
 
 # Ollama host from OLLAMA_URL (default localhost). 400 pt tiles at 1000 px, >= 150 pt overlap.
 DRAWING_EXTRACTORS = {

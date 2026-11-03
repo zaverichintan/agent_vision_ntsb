@@ -86,6 +86,7 @@ whenever `data/` changes.
 python scripts/parse_data.py         # parse all PDFs: page images, report text, figure crops
 python scripts/build_index.py        # report search index -> artifacts/index/ (needs nomic-embed-text)
 python scripts/build_router_set.py   # images for the router test set   (eval only)
+python scripts/build_router_holdout.py  # images for the held-out router set (eval only)
 python scripts/build_damage_set.py   # images for the damage-photo test set (eval only)
 ```
 
@@ -153,7 +154,8 @@ Each component has named versions in `src/docagent/registry.py`:
 
 | component           | versions                                            | test set                                       |
 |---------------------|-----------------------------------------------------|------------------------------------------------|
-| `router`            | `v0_rules`, `v0_rules_coarse`                       | `eval/datasets/router.jsonl` (144 files)       |
+| `router`            | `v1_rules` (default), `v0_rules`, `v0_rules_coarse` | `eval/datasets/router.jsonl` (144 files)       |
+| `router_holdout`    | same versions as `router`                           | `eval/datasets/router_holdout.jsonl` (146 files, built after v1 was tuned) |
 | `drawing_extractor` | `v0_qwen35`, `v1_qwen35`, `v0_qwen25vl3b`           | `eval/datasets/drawings.jsonl` (2 checked keys)|
 | `report_retriever`  | `v0_bm25`, `v0_dense`, `v0_hybrid`                  | `eval/datasets/report_qa.jsonl` (24 questions) |
 | `diagnosis`         | `v0_qwen35`, `v1_qwen35`, `v0_qwen25vl3b`           | `eval/datasets/damage.jsonl` (28 photos)       |

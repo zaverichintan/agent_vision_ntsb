@@ -41,7 +41,7 @@
   <rect x="380" y="224" width="640" height="86" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
   <text x="700" y="250" font-weight="600" fill="#0f172a" text-anchor="middle" font-size="15">1 · Route each file (rules, no model call)</text>
   <text x="700" y="272" font-size="12" fill="#475569" text-anchor="middle">PDF with many vector strokes and few images → drawing · image-only PDF → photo</text>
-  <text x="700" y="292" font-size="12" fill="#475569" text-anchor="middle">image → photo or drawing by colour spread · text only → question · else → out of scope</text>
+  <text x="700" y="292" font-size="12" fill="#475569" text-anchor="middle">image → photo, drawing or text page by colour, grey levels and ink pattern · text only → question · else → out of scope</text>
 
   <path d="M520,310 L225,352" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
   <path d="M640,310 L575,352" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
@@ -201,5 +201,5 @@
 
   <rect x="40" y="1140" width="1320" height="50" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
   <text x="58" y="1162" font-weight="600" fill="#0f172a" font-size="13">Latest results</text>
-  <text x="58" y="1180" font-size="12" fill="#475569">router v0: 86.8% correct · drawing v1: all-values F1 0.587, annotations 0.498 · damage v1: macro recall 0.517 (v0 ~0.22) · report questions v0: right page cited 95.8%</text>
+  <text x="58" y="1180" font-size="12" fill="#475569">router v1: 100% (held-out 98.6%) · drawing v1: all-values F1 0.587, annotations 0.498 · damage v1: macro recall 0.517 (v0 ~0.22) · report questions v0: right page cited 95.8%</text>
 </svg>

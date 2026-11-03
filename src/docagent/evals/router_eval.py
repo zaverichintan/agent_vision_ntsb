@@ -56,3 +56,9 @@ class RouterEval:
             "latency_ms": {"p50": lat[n // 2] if n else 0, "p95": lat[int(n * 0.95)] if n else 0},
             "expected_counts": dict(Counter(r["expected"] for r in rows)),
         }
+
+
+class RouterHoldoutEval(RouterEval):
+    """Same scoring on a set built after the v1 thresholds were chosen (scripts/build_router_holdout.py)."""
+    component = "router_holdout"
+    dataset = Path("eval/datasets/router_holdout.jsonl")

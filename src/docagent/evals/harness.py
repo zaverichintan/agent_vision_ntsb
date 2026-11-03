@@ -42,9 +42,9 @@ def select_cases(cases: list[dict], n: int | None, seed: int) -> list[dict]:
 def _evaluators() -> dict[str, ComponentEval]:
     from .drawing_eval import DrawingEval  # each component's evaluator registers here
     from .retrieval_eval import RetrievalEval
-    from .router_eval import RouterEval
+    from .router_eval import RouterEval, RouterHoldoutEval
     from .diagnosis_eval import DiagnosisEval, ReportQAEval
-    return {e.component: e for e in (RouterEval(), DrawingEval(), RetrievalEval(),
+    return {e.component: e for e in (RouterEval(), RouterHoldoutEval(), DrawingEval(), RetrievalEval(),
                                      DiagnosisEval(), ReportQAEval())}
 
 
