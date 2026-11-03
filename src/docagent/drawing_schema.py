@@ -61,6 +61,7 @@ class DrawingValue(BaseModel):
     label: str | None = None                      # the letter of a datum feature / point label
     belongs_to: str = Field(description="the feature on the drawing the value applies to")
     meaning: str = Field(description="what the value means, in plain language")
+    bbox: list[float] | None = None  # where it is: [x0, y0, x1, y1] in page points (extractor output)
 
 
 class DrawingExtraction(BaseModel):

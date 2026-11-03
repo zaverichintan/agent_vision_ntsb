@@ -65,7 +65,9 @@ class OllamaClient:
 
     def generate(self, model: str, prompt: str, images: list[bytes] = (), schema: dict | None = None,
                  options: dict | None = None) -> LLMResult:
-        options = {"temperature": 0, "seed": 0, **(options or {})}
+        # Hard limits: without num_predict a looping model generated 23k tokens (7 min) for one tile.
+        # num_ctx 8192: prompt + image take ~1.5k tokens, the default 4096 left too little room.
+        options = {"temperature": 0, "seed": 0, "num_ctx": 8192, "num_predict": 2048, **(options or {})}
         key = hashlib.sha256(json.dumps({
             "digest": self.digest(model), "prompt": prompt, "schema": schema, "options": options,
             "images": [hashlib.sha256(i).hexdigest() for i in images]}, sort_keys=True).encode()).hexdigest()

@@ -40,9 +40,10 @@ def select_cases(cases: list[dict], n: int | None, seed: int) -> list[dict]:
 
 
 def _evaluators() -> dict[str, ComponentEval]:
-    from .retrieval_eval import RetrievalEval  # each component's evaluator registers here
+    from .drawing_eval import DrawingEval  # each component's evaluator registers here
+    from .retrieval_eval import RetrievalEval
     from .router_eval import RouterEval
-    return {e.component: e for e in (RouterEval(), RetrievalEval())}
+    return {e.component: e for e in (RouterEval(), DrawingEval(), RetrievalEval())}
 
 
 def run(component: str, version: str, n: int | None = None, seed: int = 0,

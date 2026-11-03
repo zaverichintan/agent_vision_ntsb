@@ -1,13 +1,13 @@
 """The agent: route each attachment, run the matching pipeline, trace every step.
 
-Pipelines are stubs until they are built; the routing and tracing around them are real.
+Drawing extraction is real; question answering and damage diagnosis are still stubs.
 """
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Callable
 
-from .registry import DEFAULT_ROUTER, ROUTERS
+from .registry import DEFAULT_DRAWING_EXTRACTOR, DEFAULT_ROUTER, DRAWING_EXTRACTORS, ROUTERS
 from .router import Route
 from .tracing import Tracer
 
@@ -28,15 +28,27 @@ class Agent:
     version = "agent-v0"
 
     def __init__(self, tracer: Tracer, router_version: str = DEFAULT_ROUTER,
+                 drawing_version: str = DEFAULT_DRAWING_EXTRACTOR,
                  pipelines: dict[Route, Pipeline] | None = None):
         self.tracer = tracer
         self.router = ROUTERS[router_version]()
+        self.drawing_version = drawing_version
+        self._extractor = None  # built on first use, so routing works without a model server
         self.pipelines = {
             Route.QUESTION: _not_built("report_qa"),
             Route.DAMAGE_PHOTO: _not_built("damage_diagnosis"),
-            Route.DRAWING: _not_built("drawing_extraction"),
+            Route.DRAWING: self._extract_drawing,
             Route.OUT_OF_SCOPE: _out_of_scope,
         } | (pipelines or {})
+
+    def _extract_drawing(self, text: str | None, file: Path | None) -> dict:
+        if file is None or file.suffix.lower() != ".pdf":
+            return {"status": "not_supported", "message": "drawing extraction reads PDF drawings for now"}
+        if self._extractor is None:
+            self._extractor = DRAWING_EXTRACTORS[self.drawing_version]()
+        extraction, calls = self._extractor.extract(file)
+        return {"status": "ok", "extractor": self._extractor.describe(), "n_values": len(extraction.values),
+                "drawing": extraction.model_dump(mode="json"), "model_calls": calls}
 
     def handle(self, text: str | None, files: list[Path] | None = None) -> dict:
         files = files or []

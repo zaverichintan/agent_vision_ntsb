@@ -3,6 +3,7 @@
 The eval harness and the agent both build components from this registry, so a version that
 was evaluated is exactly the version that runs.
 """
+from .drawing_extractor import TileExtractor
 from .reports import Retriever
 from .router import RulesRouter
 
@@ -14,6 +15,16 @@ ROUTERS = {
 }
 
 DEFAULT_ROUTER = "v0_rules"
+
+# Ollama host from OLLAMA_URL (default localhost). 400 pt tiles at 1000 px, >= 150 pt overlap.
+DRAWING_EXTRACTORS = {
+    # 9.7B: most complete reading in the one-tile test, fits a 24 GB GPU
+    "v0_qwen35": lambda: TileExtractor(version="v0_qwen35", model="qwen3.5:latest"),
+    # 3.8B: small baseline that also runs (slowly) on the 4 GB laptop GPU
+    "v0_qwen25vl3b": lambda: TileExtractor(version="v0_qwen25vl3b", model="qwen2.5vl:3b"),
+}
+
+DEFAULT_DRAWING_EXTRACTOR = "v0_qwen35"
 
 # Report search over artifacts/index (build: scripts/build_index.py)
 REPORT_RETRIEVERS = {
