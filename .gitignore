@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.pyc
+# derived output, regenerate with scripts/parse_data.py
+artifacts/
