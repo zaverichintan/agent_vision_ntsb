@@ -1,0 +1,24 @@
+{"id": "qa01", "question": "What caused the fuel servo throttle arm to fracture?", "report": "ntsb_24-013", "pages": [3], "tags": ["cause"]}
+{"id": "qa02", "question": "Were there any signs of existing cracks before the throttle arm broke?", "report": "ntsb_24-013", "pages": [3], "tags": ["paraphrase"]}
+{"id": "qa03", "question": "Which aircraft type had the throttle arm failure in Lake Placid?", "report": "ntsb_24-013", "pages": [3], "tags": ["fact"]}
+{"id": "qa04", "question": "How does the throttle arm work mechanically?", "report": "ntsb_24-013", "pages": [3], "tags": ["paraphrase"]}
+{"id": "qa05", "question": "Which part of the throttle arm was bent out of shape?", "report": "ntsb_24-013", "pages": [3, 5], "tags": ["paraphrase"]}
+{"id": "qa06", "question": "How long had the Piper been flying in total at the time of the accident?", "report": "ntsb_18-061", "pages": [1], "tags": ["paraphrase"]}
+{"id": "qa07", "question": "How many landing cycles did the accident airplane have?", "report": "ntsb_18-061", "pages": [1], "tags": ["fact"]}
+{"id": "qa08", "question": "What aluminium alloy is the main wing spar extruded from?", "report": "ntsb_18-061", "pages": [1], "tags": ["fact"]}
+{"id": "qa09", "question": "How many bolts attach each wing spar to the center wing box?", "report": "ntsb_18-061", "pages": [1], "tags": ["fact"]}
+{"id": "qa10", "question": "Where did the fatigue cracks in the left lower spar cap start?", "report": "ntsb_18-061", "pages": [2, 3, 16, 18], "tags": ["cause"]}
+{"id": "qa11", "question": "What did the electron microscope show at the crack origin next to hole LC-1?", "report": "ntsb_18-061", "pages": [16, 18, 19], "tags": ["paraphrase"]}
+{"id": "qa12", "question": "Did the spar material meet its tensile strength specification?", "report": "ntsb_18-061", "pages": [7], "tags": ["fact"]}
+{"id": "qa13", "question": "What torque was needed to loosen the wing attachment bolts?", "report": "ntsb_18-061", "pages": [5, 6], "tags": ["fact"]}
+{"id": "qa14", "question": "Which other airplanes' wing spars were examined for comparison?", "report": "ntsb_18-061", "pages": [1], "tags": ["fact"]}
+{"id": "qa15", "question": "How was the spar cap prepared to look at its grain structure?", "report": "ntsb_18-061", "pages": [8], "tags": ["paraphrase"]}
+{"id": "qa16", "question": "What forms the wing dihedral on the spar?", "report": "ntsb_18-061", "pages": [2], "tags": ["fact"]}
+{"id": "qa17", "question": "Was there a crack in the right wing main spar too?", "report": "ntsb_18-061", "pages": [5, 23, 24], "tags": ["paraphrase"]}
+{"id": "qa18", "question": "Why were the throttle and mixture controls discolored and partly melted?", "report": "ntsb_16-006", "pages": [1], "tags": ["cause"]}
+{"id": "qa19", "question": "Did the throttle cable show signs of buckling under compression?", "report": "ntsb_16-006", "pages": [2], "tags": ["paraphrase"]}
+{"id": "qa20", "question": "What position was the mixture control in after the accident?", "report": "ntsb_16-006", "pages": [4], "tags": ["fact"]}
+{"id": "qa21", "question": "Who made the throttle control assembly on the Mooney?", "report": "ntsb_16-006", "pages": [1], "tags": ["fact"]}
+{"id": "qa22", "question": "What was the inside diameter of the control tube next to the cut?", "report": "ntsb_16-006", "pages": [5], "tags": ["fact"]}
+{"id": "qa23", "question": "How was the internal lock mechanism of the mixture control documented without taking it apart?", "report": "ntsb_16-006", "pages": [4, 12, 13], "tags": ["paraphrase"]}
+{"id": "qa24", "question": "How deep did the roll groove go into the control tube wall?", "report": "ntsb_16-006", "pages": [5], "tags": ["fact"]}

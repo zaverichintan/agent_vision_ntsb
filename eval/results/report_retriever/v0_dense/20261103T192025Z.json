@@ -1,0 +1,437 @@
+{
+ "component": "report_retriever",
+ "version": "v0_dense",
+ "created_at": "20261103T192025Z",
+ "dataset": "eval/datasets/report_qa.jsonl",
+ "dataset_sha256": "a22e0354653bc802",
+ "n": 24,
+ "seed": 0,
+ "impl": {
+  "version": "v0_dense",
+  "mode": "dense",
+  "embed_model": "nomic-embed-text",
+  "chunks": 164
+ },
+ "metrics": {
+  "hit@1": 0.792,
+  "hit@3": 0.917,
+  "hit@5": 0.917,
+  "report_hit@1": 1.0,
+  "mrr": 0.84,
+  "hit@3_by_tag": {
+   "cause": 1.0,
+   "fact": 0.917,
+   "paraphrase": 0.889
+  }
+ },
+ "cases": [
+  {
+   "id": "qa01",
+   "tags": [
+    "cause"
+   ],
+   "latency_ms": 104.1,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_24-013 p3 text",
+    "ntsb_24-013 p3 text",
+    "ntsb_24-013 p4 text",
+    "ntsb_24-013 p6 caption",
+    "ntsb_24-013 p6 caption"
+   ]
+  },
+  {
+   "id": "qa02",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 45.7,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_24-013 p3 text",
+    "ntsb_24-013 p6 caption",
+    "ntsb_24-013 p6 caption",
+    "ntsb_24-013 p6 text",
+    "ntsb_24-013 p3 text"
+   ]
+  },
+  {
+   "id": "qa03",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 45.8,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_24-013 p3 text",
+    "ntsb_16-006 p1 text",
+    "ntsb_16-006 p1 text",
+    "ntsb_18-061 p1 text",
+    "ntsb_24-013 p6 caption"
+   ]
+  },
+  {
+   "id": "qa04",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 13.5,
+   "correct": false,
+   "rank": null,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_24-013 p5 caption",
+    "ntsb_24-013 p6 caption",
+    "ntsb_24-013 p6 caption",
+    "ntsb_24-013 p5 text",
+    "ntsb_24-013 p4 caption"
+   ]
+  },
+  {
+   "id": "qa05",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 45.5,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_24-013 p5 caption",
+    "ntsb_24-013 p4 caption",
+    "ntsb_24-013 p5 text",
+    "ntsb_24-013 p3 text",
+    "ntsb_24-013 p6 caption"
+   ]
+  },
+  {
+   "id": "qa06",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 45.1,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_18-061 p1 text",
+    "ntsb_24-013 p3 text",
+    "ntsb_16-006 p1 text",
+    "ntsb_18-061 p5 text",
+    "ntsb_18-061 p8 text"
+   ]
+  },
+  {
+   "id": "qa07",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 2058.9,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_18-061 p1 text",
+    "ntsb_16-006 p1 text",
+    "ntsb_18-061 p7 text",
+    "ntsb_16-006 p1 text",
+    "ntsb_18-061 p10 caption"
+   ]
+  },
+  {
+   "id": "qa08",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 48.1,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_18-061 p1 text",
+    "ntsb_18-061 p31 text",
+    "ntsb_18-061 p31 caption",
+    "ntsb_18-061 p8 text",
+    "ntsb_18-061 p33 text"
+   ]
+  },
+  {
+   "id": "qa09",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 49.1,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_18-061 p1 text",
+    "ntsb_18-061 p2 text",
+    "ntsb_18-061 p4 text",
+    "ntsb_18-061 p4 text",
+    "ntsb_18-061 p10 text"
+   ]
+  },
+  {
+   "id": "qa10",
+   "tags": [
+    "cause"
+   ],
+   "latency_ms": 48.4,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_18-061 p2 text",
+    "ntsb_18-061 p24 caption",
+    "ntsb_18-061 p24 text",
+    "ntsb_18-061 p4 text",
+    "ntsb_18-061 p22 caption"
+   ]
+  },
+  {
+   "id": "qa11",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 44.6,
+   "correct": true,
+   "rank": 3,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_18-061 p3 text",
+    "ntsb_18-061 p3 text",
+    "ntsb_18-061 p18 caption",
+    "ntsb_18-061 p16 caption",
+    "ntsb_18-061 p17 caption"
+   ]
+  },
+  {
+   "id": "qa12",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 44.6,
+   "correct": false,
+   "rank": null,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_18-061 p4 text",
+    "ntsb_18-061 p8 text",
+    "ntsb_18-061 p9 text",
+    "ntsb_18-061 p9 text",
+    "ntsb_18-061 p8 text"
+   ]
+  },
+  {
+   "id": "qa13",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 44.9,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_18-061 p6 text",
+    "ntsb_18-061 p5 text",
+    "ntsb_18-061 p5 text",
+    "ntsb_18-061 p4 text",
+    "ntsb_18-061 p1 text"
+   ]
+  },
+  {
+   "id": "qa14",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 45.3,
+   "correct": true,
+   "rank": 2,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_18-061 p8 text",
+    "ntsb_18-061 p1 text",
+    "ntsb_18-061 p29 text",
+    "ntsb_18-061 p8 text",
+    "ntsb_18-061 p7 text"
+   ]
+  },
+  {
+   "id": "qa15",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 44.5,
+   "correct": true,
+   "rank": 3,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_18-061 p4 text",
+    "ntsb_18-061 p9 text",
+    "ntsb_18-061 p8 text",
+    "ntsb_18-061 p3 text",
+    "ntsb_18-061 p8 text"
+   ]
+  },
+  {
+   "id": "qa16",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 44.6,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_18-061 p2 text",
+    "ntsb_18-061 p1 text",
+    "ntsb_18-061 p31 caption",
+    "ntsb_18-061 p32 caption",
+    "ntsb_18-061 p29 text"
+   ]
+  },
+  {
+   "id": "qa17",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 44.3,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_18-061 p24 text",
+    "ntsb_18-061 p24 caption",
+    "ntsb_18-061 p22 caption",
+    "ntsb_18-061 p25 text",
+    "ntsb_18-061 p11 caption"
+   ]
+  },
+  {
+   "id": "qa18",
+   "tags": [
+    "cause"
+   ],
+   "latency_ms": 44.4,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_16-006 p1 text",
+    "ntsb_16-006 p3 text",
+    "ntsb_16-006 p1 text",
+    "ntsb_16-006 p1 text",
+    "ntsb_16-006 p6 caption"
+   ]
+  },
+  {
+   "id": "qa19",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 44.7,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_16-006 p2 text",
+    "ntsb_16-006 p2 text",
+    "ntsb_24-013 p3 text",
+    "ntsb_24-013 p5 caption",
+    "ntsb_24-013 p5 text"
+   ]
+  },
+  {
+   "id": "qa20",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 44.6,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_16-006 p4 text",
+    "ntsb_16-006 p3 text",
+    "ntsb_16-006 p3 text",
+    "ntsb_16-006 p1 text",
+    "ntsb_16-006 p1 text"
+   ]
+  },
+  {
+   "id": "qa21",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 48.5,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_16-006 p1 text",
+    "ntsb_16-006 p1 text",
+    "ntsb_16-006 p2 text",
+    "ntsb_16-006 p1 text",
+    "ntsb_16-006 p10 text"
+   ]
+  },
+  {
+   "id": "qa22",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 44.0,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_16-006 p5 text",
+    "ntsb_16-006 p4 text",
+    "ntsb_16-006 p4 text",
+    "ntsb_16-006 p4 text",
+    "ntsb_16-006 p3 text"
+   ]
+  },
+  {
+   "id": "qa23",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 44.7,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_16-006 p4 text",
+    "ntsb_16-006 p14 caption",
+    "ntsb_16-006 p13 caption",
+    "ntsb_16-006 p3 text",
+    "ntsb_16-006 p12 caption"
+   ]
+  },
+  {
+   "id": "qa24",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 44.0,
+   "correct": true,
+   "rank": 1,
+   "report_hit1": true,
+   "returned": [
+    "ntsb_16-006 p5 text",
+    "ntsb_16-006 p4 text",
+    "ntsb_16-006 p14 text",
+    "ntsb_16-006 p4 text",
+    "ntsb_16-006 p4 text"
+   ]
+  }
+ ]
+}

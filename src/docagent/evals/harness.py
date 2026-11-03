@@ -40,8 +40,9 @@ def select_cases(cases: list[dict], n: int | None, seed: int) -> list[dict]:
 
 
 def _evaluators() -> dict[str, ComponentEval]:
-    from .router_eval import RouterEval  # each component's evaluator registers here
-    return {e.component: e for e in (RouterEval(),)}
+    from .retrieval_eval import RetrievalEval  # each component's evaluator registers here
+    from .router_eval import RouterEval
+    return {e.component: e for e in (RouterEval(), RetrievalEval())}
 
 
 def run(component: str, version: str, n: int | None = None, seed: int = 0,
@@ -64,7 +65,10 @@ def run(component: str, version: str, n: int | None = None, seed: int = 0,
         "component": component, "version": version, "created_at": stamp,
         "dataset": str(ev.dataset),
         "dataset_sha256": hashlib.sha256(ev.dataset.read_bytes()).hexdigest()[:16],
-        "n": len(rows), "seed": seed, "metrics": ev.summarize(rows), "cases": rows,
+        "n": len(rows), "seed": seed,
+        # what exactly ran: model, digest, host, Ollama version, prompt version ...
+        "impl": impl.describe() if hasattr(impl, "describe") else {"version": version},
+        "metrics": ev.summarize(rows), "cases": rows,
     }
     path = results_dir / component / version / f"{stamp}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -102,15 +106,27 @@ def compare(component: str, version_a: str, version_b: str, results_dir: Path = 
     warnings = []
     if a["dataset_sha256"] != b["dataset_sha256"]:
         warnings.append("datasets differ: rerun both versions on the same dataset")
-    ca, cb = {c["id"]: c for c in a["cases"]}, {c["id"]: c for c in b["cases"]}
+    shared_cases = {c["id"] for c in a["cases"]} & {c["id"] for c in b["cases"]}
+    if len(shared_cases) < max(len(a["cases"]), len(b["cases"])):
+        warnings.append(f"only {len(shared_cases)} cases in common: use the same n and seed")
+    ca, cb = _outcomes(a), _outcomes(b)
     shared = sorted(ca.keys() & cb.keys())
-    if len(shared) < max(len(ca), len(cb)):
-        warnings.append(f"only {len(shared)} cases in common: use the same n and seed")
     fa, fb = _flat(a["metrics"]), _flat(b["metrics"])
     deltas = {k: {"a": fa[k], "b": fb[k], "delta": round(fb[k] - fa[k], 4)} for k in fa if k in fb}
     return {
         "a": f"{version_a} ({a['created_at']})", "b": f"{version_b} ({b['created_at']})",
         "warnings": warnings, "metrics": deltas,
-        "fixed": [i for i in shared if not ca[i]["correct"] and cb[i]["correct"]],
-        "broken": [i for i in shared if ca[i]["correct"] and not cb[i]["correct"]],
+        "fixed": [i for i in shared if not ca[i] and cb[i]],
+        "broken": [i for i in shared if ca[i] and not cb[i]],
     }
+
+
+def _outcomes(result: dict) -> dict[str, bool]:
+    """Right/wrong per comparable unit: a case, or each item inside a case (e.g. each drawing value)."""
+    out = {}
+    for c in result["cases"]:
+        if c.get("items"):
+            out |= {f"{c['id']}/{it['id']}": it["correct"] for it in c["items"]}
+        else:
+            out[c["id"]] = c["correct"]
+    return out

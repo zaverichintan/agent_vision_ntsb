@@ -3,6 +3,7 @@
 The eval harness and the agent both build components from this registry, so a version that
 was evaluated is exactly the version that runs.
 """
+from .reports import Retriever
 from .router import RulesRouter
 
 ROUTERS = {
@@ -13,3 +14,12 @@ ROUTERS = {
 }
 
 DEFAULT_ROUTER = "v0_rules"
+
+# Report search over artifacts/index (build: scripts/build_index.py)
+REPORT_RETRIEVERS = {
+    "v0_bm25": lambda: Retriever("v0_bm25", "bm25"),
+    "v0_dense": lambda: Retriever("v0_dense", "dense"),
+    "v0_hybrid": lambda: Retriever("v0_hybrid", "hybrid"),
+}
+
+DEFAULT_RETRIEVER = "v0_hybrid"
