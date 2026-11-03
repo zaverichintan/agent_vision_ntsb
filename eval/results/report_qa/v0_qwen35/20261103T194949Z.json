@@ -1,0 +1,345 @@
+{
+ "component": "report_qa",
+ "version": "v0_qwen35",
+ "created_at": "20261103T194949Z",
+ "dataset": "eval/datasets/report_qa.jsonl",
+ "dataset_sha256": "a22e0354653bc802",
+ "n": 24,
+ "seed": 0,
+ "impl": {
+  "version": "v0_qwen35",
+  "prompt_version": "d1",
+  "k": 6,
+  "retriever": {
+   "version": "v0_hybrid",
+   "mode": "hybrid",
+   "embed_model": "nomic-embed-text",
+   "chunks": 164
+  },
+  "host": "http://gpu-server:11434",
+  "ollama_version": "0.20.6",
+  "model": "qwen3.5:latest",
+  "digest": "6488c96fa5fa"
+ },
+ "metrics": {
+  "cited_page_hit": 0.958,
+  "says_covered": 0.958,
+  "citation_validity": 1.0,
+  "errors": 0,
+  "model_seconds": 103.5
+ },
+ "cases": [
+  {
+   "id": "qa01",
+   "tags": [
+    "cause"
+   ],
+   "latency_ms": 3357.1,
+   "correct": true,
+   "covered": true,
+   "answer": "The fracture to the fuel servo throttle arm is consistent with bending overstress [ntsb_24-013:p3:t1]. The threaded section exhibited plastic deformation [ntsb_24-013:p3:t0].",
+   "n_citations": 2,
+   "n_invalid": 0,
+   "model_seconds": 3.2
+  },
+  {
+   "id": "qa02",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 3571.1,
+   "correct": true,
+   "covered": true,
+   "answer": "The fracture surface did not exhibit any evidence of preexisting cracks (ntsb_24-013:p3:t1, ntsb_24-013:p3:t0). The fracture is consistent with bending overstress (ntsb_24-013:p3:t1).",
+   "n_citations": 2,
+   "n_invalid": 0,
+   "model_seconds": 3.5
+  },
+  {
+   "id": "qa03",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 5583.9,
+   "correct": true,
+   "covered": true,
+   "answer": "The throttle arm failure in Lake Placid involved a fuel servo throttle arm that fractured due to bending overstress, as the fracture surface showed plastic deformation without preexisting cracks [ntsb_24-013:p3:t0, ntsb_24-013:p3:t1].",
+   "n_citations": 4,
+   "n_invalid": 0,
+   "model_seconds": 5.5
+  },
+  {
+   "id": "qa04",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 6185.4,
+   "correct": true,
+   "covered": true,
+   "answer": "The throttle arm operates similarly to a turnbuckle with a threaded section joining two end blocks, but this section fractured and exhibited plastic deformation. This indicates the component failed due to excessive stress beyond its yield strength.",
+   "n_citations": 9,
+   "n_invalid": 0,
+   "model_seconds": 6.2
+  },
+  {
+   "id": "qa05",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 4631.5,
+   "correct": true,
+   "covered": true,
+   "answer": "The threaded section of the throttle arm was bent out of shape, exhibiting plastic deformation [ntsb_24-013:p3:t0]. This deformation occurred in the threaded section that joined the two end blocks [ntsb_24-013:p3:t0].",
+   "n_citations": 3,
+   "n_invalid": 0,
+   "model_seconds": 4.6
+  },
+  {
+   "id": "qa06",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 3274.6,
+   "correct": true,
+   "covered": true,
+   "answer": "The Piper airplane had accrued 7,690.6 hours time in service (TIS) at the time of the accident.",
+   "n_citations": 1,
+   "n_invalid": 0,
+   "model_seconds": 3.2
+  },
+  {
+   "id": "qa07",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 2832.2,
+   "correct": true,
+   "covered": true,
+   "answer": "The accident airplane had accrued 33,276 landing cycles at the time of the accident based on ERAU information.",
+   "n_citations": 1,
+   "n_invalid": 0,
+   "model_seconds": 2.8
+  },
+  {
+   "id": "qa08",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 4654.8,
+   "correct": true,
+   "covered": true,
+   "answer": "The report does not identify a specific defect or failure condition for the main wing spar; it only describes the material composition and testing results.",
+   "n_citations": 4,
+   "n_invalid": 0,
+   "model_seconds": 4.6
+  },
+  {
+   "id": "qa09",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 2957.4,
+   "correct": true,
+   "covered": true,
+   "answer": "The report states that each wing spar is attached to the center wing box with 18 attachment bolts.",
+   "n_citations": 1,
+   "n_invalid": 0,
+   "model_seconds": 2.9
+  },
+  {
+   "id": "qa10",
+   "tags": [
+    "cause"
+   ],
+   "latency_ms": 7588.4,
+   "correct": true,
+   "covered": true,
+   "answer": "The fatigue cracks in the left lower spar cap originated in an area located near the attachment holes, specifically obscured by black-colored deposits near the apparent fatigue origins [ntsb_18-061:p2:t3]. The fatigue origin area was identified in the lower spar cap of the left wing main spar [ntsb_18-061:p26:t0].",
+   "n_citations": 6,
+   "n_invalid": 0,
+   "model_seconds": 7.5
+  },
+  {
+   "id": "qa11",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 3264.9,
+   "correct": true,
+   "covered": true,
+   "answer": "The electron microscope showed that fatigue features appeared to emanate from an origin area at the lower surface adjacent to the hole, though a precise origin was not identified due to damage to the fracture surface [ntsb_18-061:fig11].",
+   "n_citations": 1,
+   "n_invalid": 0,
+   "model_seconds": 3.2
+  },
+  {
+   "id": "qa12",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 5124.0,
+   "correct": true,
+   "covered": true,
+   "answer": "The tensile strength of the tested samples conformed to the requirements listed in SAE AMS specification QQ-A-200/3F, with an average tensile strength of 86,500 psi [ntsb_18-061:p7:t0]. Individual test results for the lower spar cap specimens showed tensile strengths ranging from 83,100 psi to 83,600 psi, which also met the specification requirements [ntsb_18-061:p36:t0].",
+   "n_citations": 2,
+   "n_invalid": 0,
+   "model_seconds": 5.1
+  },
+  {
+   "id": "qa13",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 6143.8,
+   "correct": true,
+   "covered": true,
+   "answer": "The report does not indicate that the bolts were loose or failed; torque measurements showed movement in the loosening direction ranging from 5.1 to 26.0 pound-force feet, while the installation torque required was 30 to 32.5 pound-force feet [ntsb_18-061:p5:t1].",
+   "n_citations": 3,
+   "n_invalid": 0,
+   "model_seconds": 6.1
+  },
+  {
+   "id": "qa14",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 3534.1,
+   "correct": false,
+   "covered": false,
+   "answer": "The report does not mention examining wing spars from any other airplanes for comparison.",
+   "n_citations": 4,
+   "n_invalid": 0,
+   "model_seconds": 3.5
+  },
+  {
+   "id": "qa15",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 6602.9,
+   "correct": true,
+   "covered": true,
+   "answer": "The report does not describe any issues with the preparation of the spar cap for grain structure examination.",
+   "n_citations": 4,
+   "n_invalid": 0,
+   "model_seconds": 6.5
+  },
+  {
+   "id": "qa16",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 3005.5,
+   "correct": true,
+   "covered": true,
+   "answer": "The report states that doublers are riveted to the forward and aft sides of the spar at the attachment location and outboard beyond the bend in the spar that forms the wing dihedral.",
+   "n_citations": 1,
+   "n_invalid": 0,
+   "model_seconds": 3.0
+  },
+  {
+   "id": "qa17",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 4879.4,
+   "correct": true,
+   "covered": true,
+   "answer": "A fatigue crack was found in the right wing main spar lower spar cap at the lower forward side of the forward hole [ntsb_18-061:fig17]. The report also describes a crack in the left wing main spar [ntsb_18-061:p1:t1].",
+   "n_citations": 3,
+   "n_invalid": 0,
+   "model_seconds": 4.8
+  },
+  {
+   "id": "qa18",
+   "tags": [
+    "cause"
+   ],
+   "latency_ms": 6304.1,
+   "correct": true,
+   "covered": true,
+   "answer": "The throttle and mixture control assemblies were discolored and oxidized consistent with exposure to high heat [ntsb_16-006:p1:t0]. Remnants of aluminum alloy components on the assemblies were distorted, oxidized, flowed, and missing consistent with having been molten due to exposure to the heat [ntsb_16-006:p1:t0].",
+   "n_citations": 3,
+   "n_invalid": 0,
+   "model_seconds": 6.2
+  },
+  {
+   "id": "qa19",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 3091.0,
+   "correct": true,
+   "covered": true,
+   "answer": "The exposed segment of cable showed no evidence of 'birdcage' deformation that would indicate compression buckling of the cable [ntsb_16-006:p2:t0].",
+   "n_citations": 1,
+   "n_invalid": 0,
+   "model_seconds": 3.0
+  },
+  {
+   "id": "qa20",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 3128.3,
+   "correct": true,
+   "covered": true,
+   "answer": "The mixture control position was measured at 6.70 inches, corresponding to 57% of full rich [ntsb_16-006:p4:t0].",
+   "n_citations": 1,
+   "n_invalid": 0,
+   "model_seconds": 3.1
+  },
+  {
+   "id": "qa21",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 3379.1,
+   "correct": true,
+   "covered": true,
+   "answer": "The report states that the installed throttle control assembly was from Orscheln Products, L.L.C. (Orscheln), as confirmed by Mooney International Corporation after referring to manufacturing records [ntsb_16-006:p1:t1].",
+   "n_citations": 1,
+   "n_invalid": 0,
+   "model_seconds": 3.3
+  },
+  {
+   "id": "qa22",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 3009.7,
+   "correct": true,
+   "covered": true,
+   "answer": "The inside diameter of the control tube adjacent to the circumferential cut was 0.210 inch [ntsb_16-006:p5:t0].",
+   "n_citations": 1,
+   "n_invalid": 0,
+   "model_seconds": 3.0
+  },
+  {
+   "id": "qa23",
+   "tags": [
+    "paraphrase"
+   ],
+   "latency_ms": 5410.5,
+   "correct": true,
+   "covered": true,
+   "answer": "The internal lock mechanism was documented using x-ray radiography without taking the assembly apart, as stated in [ntsb_16-006:p4:t0] and illustrated in [ntsb_16-006:fig9] and [ntsb_16-006:p12:t0].",
+   "n_citations": 6,
+   "n_invalid": 0,
+   "model_seconds": 5.4
+  },
+  {
+   "id": "qa24",
+   "tags": [
+    "fact"
+   ],
+   "latency_ms": 3376.0,
+   "correct": true,
+   "covered": true,
+   "answer": "The roll groove deformation penetrated approximately 0.008 inches from the rest of the wall, resulting in an estimated inside diameter of 0.194 inch at the roll groove [ntsb_16-006:p5:t0].",
+   "n_citations": 1,
+   "n_invalid": 0,
+   "model_seconds": 3.3
+  }
+ ]
+}

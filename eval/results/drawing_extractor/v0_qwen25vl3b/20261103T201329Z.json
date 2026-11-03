@@ -1,0 +1,4428 @@
+{
+ "component": "drawing_extractor",
+ "version": "v0_qwen25vl3b",
+ "created_at": "20261103T201329Z",
+ "dataset": "eval/datasets/drawings.jsonl",
+ "dataset_sha256": "da3e038883eb4039",
+ "n": 2,
+ "seed": 0,
+ "impl": {
+  "version": "v0_qwen25vl3b",
+  "prompt_version": "p2",
+  "tile_pt": 400,
+  "min_overlap_pt": 150,
+  "host": "http://gpu-server:11434",
+  "ollama_version": "0.20.6",
+  "model": "qwen2.5vl:3b",
+  "digest": "fb90415cde1e"
+ },
+ "metrics": {
+  "verified": {
+   "all": {
+    "precision": 0.178,
+    "recall": 0.171,
+    "f1": 0.174,
+    "tp": 19,
+    "fp": 88,
+    "fn": 92
+   },
+   "annotations": {
+    "precision": 0.181,
+    "recall": 0.226,
+    "f1": 0.201,
+    "tp": 19,
+    "fp": 86,
+    "fn": 65
+   },
+   "misreads": 15,
+   "per_drawing_f1": {
+    "nist_ctc_01_asme1_rd": 0.108,
+    "nist_ftc_06_asme1_rd": 0.261
+   }
+  },
+  "model_seconds": 436.3,
+  "errors": 0
+ },
+ "cases": [
+  {
+   "id": "nist_ctc_01_asme1_rd",
+   "tags": [],
+   "latency_ms": 139037.6,
+   "key_status": "verified",
+   "correct": false,
+   "items": [
+    {
+     "id": "v01",
+     "correct": false
+    },
+    {
+     "id": "v02",
+     "correct": false
+    },
+    {
+     "id": "v03",
+     "correct": false
+    },
+    {
+     "id": "v04",
+     "correct": false
+    },
+    {
+     "id": "v05",
+     "correct": false
+    },
+    {
+     "id": "v06",
+     "correct": false
+    },
+    {
+     "id": "v07",
+     "correct": false
+    },
+    {
+     "id": "v08",
+     "correct": false
+    },
+    {
+     "id": "v09",
+     "correct": true
+    },
+    {
+     "id": "v10",
+     "correct": false
+    },
+    {
+     "id": "v11",
+     "correct": false
+    },
+    {
+     "id": "v12",
+     "correct": true
+    },
+    {
+     "id": "v13",
+     "correct": true
+    },
+    {
+     "id": "v14",
+     "correct": false
+    },
+    {
+     "id": "v15",
+     "correct": false
+    },
+    {
+     "id": "v16",
+     "correct": false
+    },
+    {
+     "id": "v17",
+     "correct": true
+    },
+    {
+     "id": "v18",
+     "correct": false
+    },
+    {
+     "id": "v19",
+     "correct": false
+    },
+    {
+     "id": "v20",
+     "correct": false
+    },
+    {
+     "id": "v21",
+     "correct": false
+    },
+    {
+     "id": "v22",
+     "correct": false
+    },
+    {
+     "id": "v23",
+     "correct": false
+    },
+    {
+     "id": "v24",
+     "correct": false
+    },
+    {
+     "id": "v25",
+     "correct": false
+    }
+   ],
+   "scores": {
+    "all": {
+     "precision": 0.073,
+     "recall": 0.16,
+     "f1": 0.1,
+     "tp": 4,
+     "fp": 51,
+     "fn": 21
+    },
+    "annotations": {
+     "precision": 0.073,
+     "recall": 0.211,
+     "f1": 0.108,
+     "tp": 4,
+     "fp": 51,
+     "fn": 15
+    },
+    "recall_by_group": {
+     "frame": 0.0,
+     "label": 0.2,
+     "size": 0.375,
+     "text": 0.0
+    },
+    "misreads": 4,
+    "field_accuracy": {
+     "kind": 0.5,
+     "characteristic": null,
+     "modifiers": 0.5,
+     "count": 0.25
+    }
+   },
+   "details": {
+    "misread": [
+     {
+      "key_id": "v04",
+      "key_raw": "\u00d835.2 / \u00d834.8",
+      "read_as": "\u00d835.2"
+     },
+     {
+      "key_id": "v10",
+      "key_raw": "\u00d820 +0.10/-0.05",
+      "read_as": "60\u00b0 0.5\u00b0"
+     },
+     {
+      "key_id": "v11",
+      "key_raw": "60\u00b0 \u00b10.5\u00b0",
+      "read_as": "60\u00b0 10.5\u00b0"
+     },
+     {
+      "key_id": "v16",
+      "key_raw": "B",
+      "read_as": "0.02"
+     }
+    ],
+    "missed": [
+     {
+      "key_id": "v01",
+      "raw": "\u23e5 0.2"
+     },
+     {
+      "key_id": "v02",
+      "raw": "A"
+     },
+     {
+      "key_id": "v03",
+      "raw": "B"
+     },
+     {
+      "key_id": "v05",
+      "raw": "\u2316 0.75 | A | B | C"
+     },
+     {
+      "key_id": "v06",
+      "raw": "\u2313 0.5 | A (all around)"
+     },
+     {
+      "key_id": "v07",
+      "raw": "\u00d825 \u00b10.15"
+     },
+     {
+      "key_id": "v08",
+      "raw": "\u00d834.8 - 35.2"
+     },
+     {
+      "key_id": "v14",
+      "raw": "\u2313 1.25 | A | B | C, A\u2194B"
+     },
+     {
+      "key_id": "v15",
+      "raw": "A"
+     },
+     {
+      "key_id": "v18",
+      "raw": "\u22a5 1.5 | A"
+     },
+     {
+      "key_id": "v19",
+      "raw": "\u2316 0.75 | A | B | C"
+     },
+     {
+      "key_id": "v20",
+      "raw": "NIST PMI Test Models - 2012"
+     },
+     {
+      "key_id": "v21",
+      "raw": "Test Model 1"
+     },
+     {
+      "key_id": "v22",
+      "raw": "PMI Complex Test Case 1"
+     },
+     {
+      "key_id": "v23",
+      "raw": "Includes Atomic Test Cases - 1, 2, 3, 4, 7, 8, 17, 21, 33, 48"
+     },
+     {
+      "key_id": "v24",
+      "raw": "Rev D"
+     },
+     {
+      "key_id": "v25",
+      "raw": "nist_ctc_01_asme1_rd"
+     }
+    ],
+    "extra": [
+     {
+      "id": "p1_001",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_002",
+      "raw": "35.2",
+      "kind": "diameter"
+     },
+     {
+      "id": "p1_003",
+      "raw": "34.8",
+      "kind": "diameter"
+     },
+     {
+      "id": "p1_004",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_005",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_006",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_007",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_008",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_009",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_010",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_011",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_012",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_013",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_014",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_015",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_016",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_017",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_018",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_019",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_020",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_021",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_022",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_023",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_024",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_025",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_026",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_027",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_028",
+      "raw": "0.2",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_029",
+      "raw": "\u00d835.2",
+      "kind": "diameter"
+     },
+     {
+      "id": "p1_030",
+      "raw": "\u00d834.8",
+      "kind": "diameter"
+     },
+     {
+      "id": "p1_031",
+      "raw": "0.75",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_032",
+      "raw": "0.5",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_033",
+      "raw": "0.05",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_034",
+      "raw": "0.10",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_035",
+      "raw": "MMC",
+      "kind": "datum_target"
+     },
+     {
+      "id": "p1_036",
+      "raw": "LMC",
+      "kind": "datum_target"
+     },
+     {
+      "id": "p1_037",
+      "raw": "all_around",
+      "kind": "datum_target"
+     },
+     {
+      "id": "p1_038",
+      "raw": "individually",
+      "kind": "datum_target"
+     },
+     {
+      "id": "p1_039",
+      "raw": "composite_upper",
+      "kind": "datum_target"
+     },
+     {
+      "id": "p1_040",
+      "raw": "composite_lower",
+      "kind": "datum_target"
+     },
+     {
+      "id": "p1_041",
+      "raw": "between X and Y",
+      "kind": "between_points_label"
+     },
+     {
+      "id": "p1_044",
+      "raw": "60\u00b0 0.5\u00b0",
+      "kind": "angle"
+     },
+     {
+      "id": "p1_045",
+      "raw": "60\u00b0 10.5\u00b0",
+      "kind": "angle"
+     },
+     {
+      "id": "p1_048",
+      "raw": "1.5 A",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p1_049",
+      "raw": "0.75 A B C",
+      "kind": "datum_feature"
+     },
+     {
+      "id": "p1_050",
+      "raw": "0.05 A",
+      "kind": "feature_control_frame"
+     },
+     {
+      "id": "p1_051",
+      "raw": "0.02",
+      "kind": "datum_feature"
+     },
+     {
+      "id": "p1_052",
+      "raw": "0.02",
+      "kind": "datum_feature"
+     },
+     {
+      "id": "p1_053",
+      "raw": "0.02",
+      "kind": "datum_feature"
+     },
+     {
+      "id": "p1_054",
+      "raw": "0.02",
+      "kind": "datum_feature"
+     },
+     {
+      "id": "p1_055",
+      "raw": "0.02",
+      "kind": "datum_feature"
+     }
+    ]
+   },
+   "model_calls": {
+    "n": 6,
+    "cache_hits": 0,
+    "model_seconds": 138.6,
+    "errors": [],
+    "truncated_tiles": 2
+   },
+   "prediction": {
+    "drawing_id": "nist_ctc_01_asme1_rd",
+    "units": "not stated",
+    "values": [
+     {
+      "id": "p1_001",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "flatness",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "flatness",
+      "meaning": "Maximum flatness deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_002",
+      "page": 1,
+      "raw": "35.2",
+      "kind": "diameter",
+      "count": 1,
+      "unit": null,
+      "nominal": 35.2,
+      "plus": 0.2,
+      "minus": 0.0,
+      "lower": 35.2,
+      "upper": 35.4,
+      "characteristic": "cylindricity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "cylindricity",
+      "meaning": "Maximum cylindricity deviation",
+      "bbox": [
+       272.0,
+       48.0,
+       316.0,
+       80.0
+      ]
+     },
+     {
+      "id": "p1_003",
+      "page": 1,
+      "raw": "34.8",
+      "kind": "diameter",
+      "count": 1,
+      "unit": null,
+      "nominal": 34.8,
+      "plus": 0.0,
+      "minus": -0.2,
+      "lower": 34.6,
+      "upper": 34.8,
+      "characteristic": "cylindricity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "cylindricity",
+      "meaning": "Maximum cylindricity deviation",
+      "bbox": [
+       272.0,
+       48.0,
+       316.0,
+       80.0
+      ]
+     },
+     {
+      "id": "p1_004",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_005",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_006",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_007",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_008",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_009",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_010",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_011",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_012",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_013",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_014",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_015",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_016",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_017",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_018",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_019",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_020",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_021",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_022",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_023",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_024",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_025",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_026",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_027",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_028",
+      "page": 1,
+      "raw": "0.2",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.2,
+      "upper": 0.2,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Maximum perpendicularity deviation",
+      "bbox": [
+       140.0,
+       124.0,
+       168.0,
+       148.0
+      ]
+     },
+     {
+      "id": "p1_029",
+      "page": 1,
+      "raw": "\u00d835.2",
+      "kind": "diameter",
+      "count": 1,
+      "unit": null,
+      "nominal": 35.2,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 35.2,
+      "upper": 35.2,
+      "characteristic": "flatness",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Flatness of the feature",
+      "bbox": [
+       312.8,
+       60.0,
+       364.0,
+       92.0
+      ]
+     },
+     {
+      "id": "p1_030",
+      "page": 1,
+      "raw": "\u00d834.8",
+      "kind": "diameter",
+      "count": 1,
+      "unit": null,
+      "nominal": 34.8,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 34.8,
+      "upper": 34.8,
+      "characteristic": "flatness",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Flatness of the feature",
+      "bbox": [
+       312.8,
+       60.0,
+       364.0,
+       92.0
+      ]
+     },
+     {
+      "id": "p1_031",
+      "page": 1,
+      "raw": "0.75",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.75,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.75,
+      "upper": 0.75,
+      "characteristic": "cylindricity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Cylindricity of the feature",
+      "bbox": [
+       368.0,
+       136.0,
+       432.0,
+       164.0
+      ]
+     },
+     {
+      "id": "p1_032",
+      "page": 1,
+      "raw": "0.5",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.5,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.5,
+      "upper": 0.5,
+      "characteristic": "cylindricity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Cylindricity of the feature",
+      "bbox": [
+       436.0,
+       216.0,
+       500.0,
+       244.0
+      ]
+     },
+     {
+      "id": "p1_033",
+      "page": 1,
+      "raw": "0.05",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.05,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.05,
+      "upper": 0.05,
+      "characteristic": "cylindricity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Cylindricity of the feature",
+      "bbox": [
+       312.8,
+       288.0,
+       364.0,
+       316.0
+      ]
+     },
+     {
+      "id": "p1_034",
+      "page": 1,
+      "raw": "0.10",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.1,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.1,
+      "upper": 0.1,
+      "characteristic": "cylindricity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Cylindricity of the feature",
+      "bbox": [
+       312.8,
+       288.0,
+       364.0,
+       316.0
+      ]
+     },
+     {
+      "id": "p1_035",
+      "page": 1,
+      "raw": "MMC",
+      "kind": "datum_target",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "characteristic": "cylindricity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "datum",
+      "meaning": "Maximum Material Condition for the feature",
+      "bbox": [
+       312.8,
+       248.0,
+       364.0,
+       276.0
+      ]
+     },
+     {
+      "id": "p1_036",
+      "page": 1,
+      "raw": "LMC",
+      "kind": "datum_target",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "characteristic": "cylindricity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "datum",
+      "meaning": "Least Material Condition for the feature",
+      "bbox": [
+       312.8,
+       248.0,
+       364.0,
+       276.0
+      ]
+     },
+     {
+      "id": "p1_037",
+      "page": 1,
+      "raw": "all_around",
+      "kind": "datum_target",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "characteristic": "cylindricity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "datum",
+      "meaning": "All-Around Condition for the feature",
+      "bbox": [
+       312.8,
+       248.0,
+       364.0,
+       276.0
+      ]
+     },
+     {
+      "id": "p1_038",
+      "page": 1,
+      "raw": "individually",
+      "kind": "datum_target",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "characteristic": "cylindricity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "datum",
+      "meaning": "Individual Condition for the feature",
+      "bbox": [
+       312.8,
+       248.0,
+       364.0,
+       276.0
+      ]
+     },
+     {
+      "id": "p1_039",
+      "page": 1,
+      "raw": "composite_upper",
+      "kind": "datum_target",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "characteristic": "cylindricity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "datum",
+      "meaning": "Composite Upper Condition for the feature",
+      "bbox": [
+       312.8,
+       248.0,
+       364.0,
+       276.0
+      ]
+     },
+     {
+      "id": "p1_040",
+      "page": 1,
+      "raw": "composite_lower",
+      "kind": "datum_target",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "characteristic": "cylindricity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "datum",
+      "meaning": "Composite Lower Condition for the feature",
+      "bbox": [
+       312.8,
+       248.0,
+       364.0,
+       276.0
+      ]
+     },
+     {
+      "id": "p1_041",
+      "page": 1,
+      "raw": "between X and Y",
+      "kind": "between_points_label",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "characteristic": "cylindricity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "datum",
+      "meaning": "Between X and Y Condition for the feature",
+      "bbox": [
+       312.8,
+       248.0,
+       364.0,
+       276.0
+      ]
+     },
+     {
+      "id": "p1_042",
+      "page": 1,
+      "raw": "\u00d835 0 -0.2",
+      "kind": "linear_dimension",
+      "count": 4,
+      "unit": null,
+      "nominal": 35.0,
+      "plus": 0.0,
+      "minus": -0.2,
+      "lower": 34.8,
+      "upper": 35.0,
+      "characteristic": "flatness",
+      "tolerance": 0.2,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Flatness tolerance for the feature",
+      "bbox": [
+       149.6,
+       332.0,
+       192.0,
+       364.0
+      ]
+     },
+     {
+      "id": "p1_043",
+      "page": 1,
+      "raw": "\u00d820 0.05 -0.10",
+      "kind": "linear_dimension",
+      "count": 4,
+      "unit": null,
+      "nominal": 20.0,
+      "plus": 0.05,
+      "minus": -0.1,
+      "lower": 19.9,
+      "upper": 20.05,
+      "characteristic": "circularity",
+      "tolerance": 0.1,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Circularity tolerance for the feature",
+      "bbox": [
+       196.0,
+       332.0,
+       240.0,
+       364.0
+      ]
+     },
+     {
+      "id": "p1_044",
+      "page": 1,
+      "raw": "60\u00b0 0.5\u00b0",
+      "kind": "angle",
+      "count": 4,
+      "unit": null,
+      "nominal": 60.0,
+      "plus": 0.5,
+      "minus": 0.0,
+      "lower": 60.0,
+      "upper": 60.5,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.5,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Perpendicularity tolerance for the feature",
+      "bbox": [
+       244.0,
+       332.0,
+       288.0,
+       364.0
+      ]
+     },
+     {
+      "id": "p1_045",
+      "page": 1,
+      "raw": "60\u00b0 10.5\u00b0",
+      "kind": "angle",
+      "count": 2,
+      "unit": null,
+      "nominal": 60.0,
+      "plus": 10.5,
+      "minus": null,
+      "lower": null,
+      "upper": null,
+      "characteristic": "angularity",
+      "tolerance": 2.0,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [
+       "between"
+      ],
+      "label": "60\u00b0",
+      "belongs_to": "feature",
+      "meaning": "Angularity of 60\u00b0 angle",
+      "bbox": [
+       344.0,
+       364.0,
+       380.0,
+       384.0
+      ]
+     },
+     {
+      "id": "p1_046",
+      "page": 1,
+      "raw": "C",
+      "kind": "datum_feature",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "characteristic": "flatness",
+      "tolerance": 1.0,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [
+       "all_around"
+      ],
+      "label": "C",
+      "belongs_to": "datum",
+      "meaning": "Flatness of C feature",
+      "bbox": [
+       380.0,
+       416.0,
+       400.0,
+       436.0
+      ]
+     },
+     {
+      "id": "p1_047",
+      "page": 1,
+      "raw": "\u00d835 +0.2",
+      "kind": "diameter",
+      "count": 4,
+      "unit": null,
+      "nominal": 35.0,
+      "plus": 0.2,
+      "minus": 0.0,
+      "lower": 35.0,
+      "upper": 35.2,
+      "characteristic": "circularity",
+      "tolerance": 4.0,
+      "datums": [
+       "B"
+      ],
+      "modifiers": [
+       "all_around"
+      ],
+      "label": "\u00d835",
+      "belongs_to": "feature",
+      "meaning": "Circularity of \u00d835 diameter",
+      "bbox": [
+       404.0,
+       492.0,
+       444.0,
+       512.0
+      ]
+     },
+     {
+      "id": "p1_048",
+      "page": 1,
+      "raw": "1.5 A",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 1.5,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 1.5,
+      "upper": 1.5,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.0,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "1.5 A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Perpendicularity tolerance between 1.5 and A",
+      "bbox": [
+       640.8,
+       340.0,
+       688.0,
+       364.8
+      ]
+     },
+     {
+      "id": "p1_049",
+      "page": 1,
+      "raw": "0.75 A B C",
+      "kind": "datum_feature",
+      "count": 3,
+      "unit": null,
+      "nominal": 0.75,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.75,
+      "upper": 0.75,
+      "characteristic": "cylindricity",
+      "tolerance": 0.0,
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ],
+      "modifiers": [],
+      "label": "0.75 A B C",
+      "belongs_to": "cylindricity",
+      "meaning": "Cylindricity tolerance for the diameter \u00d80.75",
+      "bbox": [
+       560.0,
+       396.0,
+       607.2,
+       424.8
+      ]
+     },
+     {
+      "id": "p1_050",
+      "page": 1,
+      "raw": "0.05 A",
+      "kind": "feature_control_frame",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.05,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.05,
+      "upper": 0.05,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "0.05 A",
+      "belongs_to": "perpendicularity",
+      "meaning": "Perpendicularity tolerance between 0.05 and A",
+      "bbox": [
+       480.0,
+       396.0,
+       527.2,
+       424.8
+      ]
+     },
+     {
+      "id": "p1_051",
+      "page": 1,
+      "raw": "0.02",
+      "kind": "datum_feature",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.02,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.02,
+      "upper": 0.02,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "0.02",
+      "belongs_to": "perpendicularity",
+      "meaning": "Perpendicularity tolerance between 0.02 and A",
+      "bbox": [
+       480.0,
+       468.0,
+       527.2,
+       496.8
+      ]
+     },
+     {
+      "id": "p1_052",
+      "page": 1,
+      "raw": "0.02",
+      "kind": "datum_feature",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.02,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.02,
+      "upper": 0.02,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "0.02",
+      "belongs_to": "perpendicularity",
+      "meaning": "Perpendicularity tolerance between 0.02 and A",
+      "bbox": [
+       480.0,
+       500.0,
+       527.2,
+       528.8
+      ]
+     },
+     {
+      "id": "p1_053",
+      "page": 1,
+      "raw": "0.02",
+      "kind": "datum_feature",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.02,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.02,
+      "upper": 0.02,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "0.02",
+      "belongs_to": "perpendicularity",
+      "meaning": "Perpendicularity tolerance between 0.02 and A",
+      "bbox": [
+       480.0,
+       532.0,
+       527.2,
+       560.8
+      ]
+     },
+     {
+      "id": "p1_054",
+      "page": 1,
+      "raw": "0.02",
+      "kind": "datum_feature",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.02,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.02,
+      "upper": 0.02,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "0.02",
+      "belongs_to": "perpendicularity",
+      "meaning": "Perpendicularity tolerance between 0.02 and A",
+      "bbox": [
+       480.0,
+       564.0,
+       527.2,
+       592.8
+      ]
+     },
+     {
+      "id": "p1_055",
+      "page": 1,
+      "raw": "0.02",
+      "kind": "datum_feature",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.02,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.02,
+      "upper": 0.02,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.02,
+      "datums": [
+       "A"
+      ],
+      "modifiers": [],
+      "label": "0.02",
+      "belongs_to": "perpendicularity",
+      "meaning": "Perpendicularity tolerance between 0.02 and A",
+      "bbox": [
+       480.0,
+       596.0,
+       527.2,
+       624.8
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "nist_ftc_06_asme1_rd",
+   "tags": [],
+   "latency_ms": 298936.5,
+   "key_status": "verified",
+   "correct": false,
+   "items": [
+    {
+     "id": "v01",
+     "correct": false
+    },
+    {
+     "id": "v02",
+     "correct": false
+    },
+    {
+     "id": "v03",
+     "correct": false
+    },
+    {
+     "id": "v04",
+     "correct": false
+    },
+    {
+     "id": "v05",
+     "correct": false
+    },
+    {
+     "id": "v06",
+     "correct": false
+    },
+    {
+     "id": "v07",
+     "correct": true
+    },
+    {
+     "id": "v08",
+     "correct": false
+    },
+    {
+     "id": "v09",
+     "correct": false
+    },
+    {
+     "id": "v10",
+     "correct": false
+    },
+    {
+     "id": "v11",
+     "correct": false
+    },
+    {
+     "id": "v12",
+     "correct": false
+    },
+    {
+     "id": "v13",
+     "correct": false
+    },
+    {
+     "id": "v14",
+     "correct": true
+    },
+    {
+     "id": "v15",
+     "correct": false
+    },
+    {
+     "id": "v16",
+     "correct": false
+    },
+    {
+     "id": "v17",
+     "correct": true
+    },
+    {
+     "id": "v18",
+     "correct": false
+    },
+    {
+     "id": "v19",
+     "correct": false
+    },
+    {
+     "id": "v20",
+     "correct": false
+    },
+    {
+     "id": "v21",
+     "correct": true
+    },
+    {
+     "id": "v22",
+     "correct": false
+    },
+    {
+     "id": "v23",
+     "correct": false
+    },
+    {
+     "id": "v24",
+     "correct": false
+    },
+    {
+     "id": "v25",
+     "correct": false
+    },
+    {
+     "id": "v26",
+     "correct": true
+    },
+    {
+     "id": "v27",
+     "correct": false
+    },
+    {
+     "id": "v28",
+     "correct": false
+    },
+    {
+     "id": "v29",
+     "correct": false
+    },
+    {
+     "id": "v30",
+     "correct": false
+    },
+    {
+     "id": "v31",
+     "correct": false
+    },
+    {
+     "id": "v32",
+     "correct": false
+    },
+    {
+     "id": "v33",
+     "correct": false
+    },
+    {
+     "id": "v34",
+     "correct": false
+    },
+    {
+     "id": "v35",
+     "correct": false
+    },
+    {
+     "id": "v36",
+     "correct": false
+    },
+    {
+     "id": "v37",
+     "correct": false
+    },
+    {
+     "id": "v38",
+     "correct": false
+    },
+    {
+     "id": "v39",
+     "correct": false
+    },
+    {
+     "id": "v40",
+     "correct": false
+    },
+    {
+     "id": "v41",
+     "correct": false
+    },
+    {
+     "id": "v42",
+     "correct": false
+    },
+    {
+     "id": "v43",
+     "correct": false
+    },
+    {
+     "id": "v44",
+     "correct": false
+    },
+    {
+     "id": "v45",
+     "correct": false
+    },
+    {
+     "id": "v46",
+     "correct": false
+    },
+    {
+     "id": "v47",
+     "correct": false
+    },
+    {
+     "id": "v48",
+     "correct": false
+    },
+    {
+     "id": "v49",
+     "correct": true
+    },
+    {
+     "id": "v50",
+     "correct": false
+    },
+    {
+     "id": "v51",
+     "correct": false
+    },
+    {
+     "id": "v52",
+     "correct": false
+    },
+    {
+     "id": "v53",
+     "correct": false
+    },
+    {
+     "id": "v54",
+     "correct": false
+    },
+    {
+     "id": "v55",
+     "correct": false
+    },
+    {
+     "id": "v56",
+     "correct": false
+    },
+    {
+     "id": "v57",
+     "correct": false
+    },
+    {
+     "id": "v58",
+     "correct": false
+    },
+    {
+     "id": "v59",
+     "correct": true
+    },
+    {
+     "id": "v60",
+     "correct": false
+    },
+    {
+     "id": "v61",
+     "correct": false
+    },
+    {
+     "id": "v62",
+     "correct": false
+    },
+    {
+     "id": "v63",
+     "correct": false
+    },
+    {
+     "id": "v64",
+     "correct": false
+    },
+    {
+     "id": "v65",
+     "correct": true
+    },
+    {
+     "id": "v66",
+     "correct": true
+    },
+    {
+     "id": "v67",
+     "correct": false
+    },
+    {
+     "id": "v68",
+     "correct": false
+    },
+    {
+     "id": "v69",
+     "correct": false
+    },
+    {
+     "id": "v70",
+     "correct": false
+    },
+    {
+     "id": "v71",
+     "correct": false
+    },
+    {
+     "id": "v72",
+     "correct": true
+    },
+    {
+     "id": "v73",
+     "correct": true
+    },
+    {
+     "id": "v74",
+     "correct": false
+    },
+    {
+     "id": "v75",
+     "correct": false
+    },
+    {
+     "id": "v76",
+     "correct": true
+    },
+    {
+     "id": "v77",
+     "correct": true
+    },
+    {
+     "id": "v78",
+     "correct": true
+    },
+    {
+     "id": "v79",
+     "correct": false
+    },
+    {
+     "id": "v80",
+     "correct": false
+    },
+    {
+     "id": "v81",
+     "correct": true
+    },
+    {
+     "id": "v82",
+     "correct": false
+    },
+    {
+     "id": "v83",
+     "correct": false
+    },
+    {
+     "id": "v84",
+     "correct": false
+    },
+    {
+     "id": "v85",
+     "correct": false
+    },
+    {
+     "id": "v86",
+     "correct": false
+    }
+   ],
+   "scores": {
+    "all": {
+     "precision": 0.288,
+     "recall": 0.174,
+     "f1": 0.217,
+     "tp": 15,
+     "fp": 37,
+     "fn": 71
+    },
+    "annotations": {
+     "precision": 0.3,
+     "recall": 0.231,
+     "f1": 0.261,
+     "tp": 15,
+     "fp": 35,
+     "fn": 50
+    },
+    "recall_by_group": {
+     "frame": 0.0,
+     "label": 0.25,
+     "ratio": 0.0,
+     "size": 0.5,
+     "text": 0.0
+    },
+    "misreads": 11,
+    "field_accuracy": {
+     "kind": 1.0,
+     "characteristic": null,
+     "modifiers": 0.6,
+     "count": 0.867
+    }
+   },
+   "details": {
+    "misread": [
+     {
+      "key_id": "v08",
+      "key_raw": "24X R.125 \u00b1.020",
+      "read_as": "2X R.125 \u00b1 0.020"
+     },
+     {
+      "key_id": "v10",
+      "key_raw": "2X S\u00d81.250 \u00b1.008",
+      "read_as": "2X R.125 \u00b1 0.020"
+     },
+     {
+      "key_id": "v15",
+      "key_raw": "2X \u00d8.562 \u00b1.008",
+      "read_as": "2X \u00d8.562 \u00b10.08"
+     },
+     {
+      "key_id": "v18",
+      "key_raw": "\u21a7 .56 \u00b1.02",
+      "read_as": "2X \u00d8.562 \u00b10.08"
+     },
+     {
+      "key_id": "v24",
+      "key_raw": "\u25b1 .01",
+      "read_as": "PMI Full"
+     },
+     {
+      "key_id": "v61",
+      "key_raw": "J1",
+      "read_as": "J2"
+     },
+     {
+      "key_id": "v63",
+      "key_raw": "\u2313 .05 | D | B | C (2 SURFACES)",
+      "read_as": ".05 D B C"
+     },
+     {
+      "key_id": "v64",
+      "key_raw": ".01 | D",
+      "read_as": ".05 D B C"
+     },
+     {
+      "key_id": "v67",
+      "key_raw": "\u2316 .025 | D | C | K",
+      "read_as": ".025 D C K"
+     },
+     {
+      "key_id": "v70",
+      "key_raw": "\u2313 .05 | D | B | C (2 SURFACES)",
+      "read_as": ".05 D B C"
+     },
+     {
+      "key_id": "v71",
+      "key_raw": ".01 | D",
+      "read_as": ".05 D B C"
+     }
+    ],
+    "missed": [
+     {
+      "key_id": "v01",
+      "raw": "NOTES (UNLESS OTHERWISE SPECIFIED): 1. CAD MODEL ___________ REV. __ IS REQUIRED TO COMPLETE PRODUCT DEFINITION."
+     },
+     {
+      "key_id": "v02",
+      "raw": "2. DIRECTLY-TOLERANCED DIMENSIONS AND BASIC DIMENSIONS DEFINED ON THE DRAWING TAKE PRECEDENCE OVER DIMENSIONAL DATA DEFINED BY THE MODEL. OBTAIN ALL OTHER DIMENSIONAL DATA FROM THE MODEL. THE MODEL REPRESENTS BASIC DIMENSIONAL DATA UNLESS OTHERWISE SPECIFIED."
+     },
+     {
+      "key_id": "v03",
+      "raw": "3. APPLICABLE STANDARDS: ASME Y14.41-2003 APPLIES TO DATASET. ASME Y14.5M-1994 APPLIES TO DIMENSIONING AND TOLERANCING."
+     },
+     {
+      "key_id": "v04",
+      "raw": "4. \u2313 .05 | A | B | C APPLIES TO ALL UNTOLERANCED SURFACES."
+     },
+     {
+      "key_id": "v05",
+      "raw": "5. UNITS: INCHES"
+     },
+     {
+      "key_id": "v06",
+      "raw": "Feature and Specification Index nist_ftc_06_asme1_rd_fsi.pdf"
+     },
+     {
+      "key_id": "v09",
+      "raw": "(SR.500)"
+     },
+     {
+      "key_id": "v11",
+      "raw": "\u2316 S\u00d8.025 | D | B | C"
+     },
+     {
+      "key_id": "v12",
+      "raw": "\u2313 .02 | A | B | C"
+     },
+     {
+      "key_id": "v13",
+      "raw": "\u25b1 .01"
+     },
+     {
+      "key_id": "v16",
+      "raw": "\u2316 \u00d8.015 | C | A | B"
+     },
+     {
+      "key_id": "v19",
+      "raw": "\u2316 \u00d8.025\u24c2 | C | A | B"
+     },
+     {
+      "key_id": "v20",
+      "raw": "4X \u00d8.415 \u00b1.008"
+     },
+     {
+      "key_id": "v22",
+      "raw": "\u21a7 .50 \u00b1.02"
+     },
+     {
+      "key_id": "v23",
+      "raw": "\u2316 \u00d8.025\u24c2 | A | B | C"
+     },
+     {
+      "key_id": "v25",
+      "raw": "A"
+     },
+     {
+      "key_id": "v27",
+      "raw": "\u2316 \u00d8.015 | E | A | B"
+     },
+     {
+      "key_id": "v28",
+      "raw": "F"
+     },
+     {
+      "key_id": "v29",
+      "raw": "\u2334 \u00d8.40 \u00b1.01"
+     },
+     {
+      "key_id": "v30",
+      "raw": "\u21a7 .31 \u00b1.02"
+     },
+     {
+      "key_id": "v31",
+      "raw": "\u2316 \u00d8.02\u24c2 | F (4X INDIVIDUALLY)"
+     },
+     {
+      "key_id": "v32",
+      "raw": "NIST PMI Test Models - 2014"
+     },
+     {
+      "key_id": "v33",
+      "raw": "PMI Fully-Toleranced Test Case 6 - View A"
+     },
+     {
+      "key_id": "v34",
+      "raw": "Includes Atomic Test Cases - 52, 53, 72, 87, 88, 89"
+     },
+     {
+      "key_id": "v35",
+      "raw": "Rev D"
+     },
+     {
+      "key_id": "v36",
+      "raw": "nist_ftc_06_asme1_rd"
+     },
+     {
+      "key_id": "v37",
+      "raw": "\u2313 .04 | A | B | C"
+     },
+     {
+      "key_id": "v38",
+      "raw": "1.00 : 2.00"
+     },
+     {
+      "key_id": "v39",
+      "raw": "\u2313 .02 | A | B | C"
+     },
+     {
+      "key_id": "v40",
+      "raw": "\u25b1 .01"
+     },
+     {
+      "key_id": "v41",
+      "raw": "E"
+     },
+     {
+      "key_id": "v42",
+      "raw": "\u2313 .05 | D | B | C"
+     },
+     {
+      "key_id": "v43",
+      "raw": ".01 | D"
+     },
+     {
+      "key_id": "v44",
+      "raw": "2X 1.00 : 3.00"
+     },
+     {
+      "key_id": "v45",
+      "raw": "\u2313 .05 | D | B | C"
+     },
+     {
+      "key_id": "v46",
+      "raw": ".01 | D"
+     },
+     {
+      "key_id": "v47",
+      "raw": "\u22a5 .012 | A | B"
+     },
+     {
+      "key_id": "v48",
+      "raw": "C"
+     },
+     {
+      "key_id": "v50",
+      "raw": "\u22a5 .012 | A"
+     },
+     {
+      "key_id": "v51",
+      "raw": "B"
+     },
+     {
+      "key_id": "v52",
+      "raw": "NIST PMI Test Models - 2014"
+     },
+     {
+      "key_id": "v53",
+      "raw": "PMI Fully-Toleranced Test Case 6 - View B"
+     },
+     {
+      "key_id": "v54",
+      "raw": "Includes Atomic Test Cases - 57, 58"
+     },
+     {
+      "key_id": "v55",
+      "raw": "Rev D"
+     },
+     {
+      "key_id": "v56",
+      "raw": "nist_ftc_06_asme1_rd"
+     },
+     {
+      "key_id": "v57",
+      "raw": "View Rotated 45\u00b0"
+     },
+     {
+      "key_id": "v58",
+      "raw": "(1.106)"
+     },
+     {
+      "key_id": "v60",
+      "raw": "\u2316 .025 | D | C | J"
+     },
+     {
+      "key_id": "v62",
+      "raw": "J2"
+     },
+     {
+      "key_id": "v68",
+      "raw": "K1"
+     },
+     {
+      "key_id": "v69",
+      "raw": "K2"
+     },
+     {
+      "key_id": "v74",
+      "raw": "\u2316 \u00d8.015 | D | G"
+     },
+     {
+      "key_id": "v75",
+      "raw": "(\u00d81.000)"
+     },
+     {
+      "key_id": "v79",
+      "raw": "\u2316 \u00d8.015 | D | H"
+     },
+     {
+      "key_id": "v80",
+      "raw": "(\u00d81.000)"
+     },
+     {
+      "key_id": "v82",
+      "raw": "NIST PMI Test Models - 2014"
+     },
+     {
+      "key_id": "v83",
+      "raw": "PMI Fully-Toleranced Test Case 6 - View C"
+     },
+     {
+      "key_id": "v84",
+      "raw": "Includes Atomic Test Cases - 73, 80"
+     },
+     {
+      "key_id": "v85",
+      "raw": "Rev D"
+     },
+     {
+      "key_id": "v86",
+      "raw": "nist_ftc_06_asme1_rd"
+     }
+    ],
+    "extra": [
+     {
+      "id": "p1_001",
+      "raw": "(SR.500)",
+      "kind": "datum_feature"
+     },
+     {
+      "id": "p1_003",
+      "raw": "2X R.125 \u00b1 0.020",
+      "kind": "radius"
+     },
+     {
+      "id": "p1_004",
+      "raw": "2X S\u00d81.250 \u00b1 0.008",
+      "kind": "slope"
+     },
+     {
+      "id": "p1_005",
+      "raw": ".02",
+      "kind": "datum_feature"
+     },
+     {
+      "id": "p1_007",
+      "raw": "2X \u00d8.562 \u00b10.08",
+      "kind": "diameter"
+     },
+     {
+      "id": "p1_009",
+      "raw": "2X \u00d8.015 C A B",
+      "kind": "datum_feature"
+     },
+     {
+      "id": "p1_010",
+      "raw": "2X \u00d8.025 M",
+      "kind": "datum_feature"
+     },
+     {
+      "id": "p1_012",
+      "raw": "4X \u00d8.415 \u00b10.008",
+      "kind": "datum_feature"
+     },
+     {
+      "id": "p1_014",
+      "raw": "\u00d8 0.15",
+      "kind": "diameter"
+     },
+     {
+      "id": "p1_015",
+      "raw": "4X \u00d8 0.281 \u00b1 0.008",
+      "kind": "diameter"
+     },
+     {
+      "id": "p1_016",
+      "raw": "4X \u00d8 0.15",
+      "kind": "diameter"
+     },
+     {
+      "id": "p1_017",
+      "raw": "PMI Full",
+      "kind": "feature_control_frame"
+     },
+     {
+      "id": "p2_018",
+      "raw": "2X 1.00 : 3.00",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p2_019",
+      "raw": ".04 A B C",
+      "kind": "datum_feature"
+     },
+     {
+      "id": "p2_020",
+      "raw": ".05 D B C",
+      "kind": "datum_feature"
+     },
+     {
+      "id": "p2_021",
+      "raw": "1.00:2.00",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p2_022",
+      "raw": "\u00d8.02 A B C",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p2_023",
+      "raw": "\u00d8.01 E",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p2_024",
+      "raw": "\u00d8.05 D B C",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p2_025",
+      "raw": "\u00d8.01 D",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p2_026",
+      "raw": "\u00d8.012 A B",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p2_027",
+      "raw": ".01 D",
+      "kind": "datum_feature"
+     },
+     {
+      "id": "p3_030",
+      "raw": ".05 D B C",
+      "kind": "feature_control_frame"
+     },
+     {
+      "id": "p3_031",
+      "raw": ".01 D",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p3_032",
+      "raw": "2 SURFACES",
+      "kind": "note"
+     },
+     {
+      "id": "p3_033",
+      "raw": "J1",
+      "kind": "datum_target"
+     },
+     {
+      "id": "p3_034",
+      "raw": "J2",
+      "kind": "datum_target"
+     },
+     {
+      "id": "p3_035",
+      "raw": "\u22a5",
+      "kind": "slope"
+     },
+     {
+      "id": "p3_036",
+      "raw": "\u22a5",
+      "kind": "slope"
+     },
+     {
+      "id": "p3_037",
+      "raw": "(1.106)",
+      "kind": "feature_control_frame"
+     },
+     {
+      "id": "p3_040",
+      "raw": ".025 D C K",
+      "kind": "feature_control_frame"
+     },
+     {
+      "id": "p3_041",
+      "raw": ".05 D B C",
+      "kind": "feature_control_frame"
+     },
+     {
+      "id": "p3_042",
+      "raw": "2 SURFACES",
+      "kind": "note"
+     },
+     {
+      "id": "p3_043",
+      "raw": "\u00d8.250 \u00b1.008",
+      "kind": "linear_dimension"
+     },
+     {
+      "id": "p3_046",
+      "raw": "\u2205.015 D G",
+      "kind": "datum_feature"
+     },
+     {
+      "id": "p3_047",
+      "raw": "(\u00d81.000)",
+      "kind": "datum_feature"
+     },
+     {
+      "id": "p3_051",
+      "raw": "(\u00d81.000)",
+      "kind": "datum_feature"
+     }
+    ]
+   },
+   "model_calls": {
+    "n": 18,
+    "cache_hits": 0,
+    "model_seconds": 297.7,
+    "errors": [],
+    "truncated_tiles": 4
+   },
+   "prediction": {
+    "drawing_id": "nist_ftc_06_asme1_rd",
+    "units": "not stated",
+    "values": [
+     {
+      "id": "p1_001",
+      "page": 1,
+      "raw": "(SR.500)",
+      "kind": "datum_feature",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.5,
+      "plus": 0.02,
+      "minus": null,
+      "lower": null,
+      "upper": null,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "SR.500",
+      "belongs_to": "datum",
+      "meaning": "Reference surface with a tolerance of \u00b10.02",
+      "bbox": [
+       316.0,
+       160.0,
+       360.0,
+       184.0
+      ]
+     },
+     {
+      "id": "p1_002",
+      "page": 1,
+      "raw": "2X CR.50 \u00b1 0.02",
+      "kind": "radius",
+      "count": 2,
+      "unit": null,
+      "nominal": 0.5,
+      "plus": 0.02,
+      "minus": -0.02,
+      "lower": 0.48,
+      "upper": 0.52,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "CR",
+      "belongs_to": "feature",
+      "meaning": "Radius of curvature",
+      "bbox": [
+       508.8,
+       103.2,
+       560.0,
+       140.0
+      ]
+     },
+     {
+      "id": "p1_003",
+      "page": 1,
+      "raw": "2X R.125 \u00b1 0.020",
+      "kind": "radius",
+      "count": 2,
+      "unit": null,
+      "nominal": 1.25,
+      "plus": 0.02,
+      "minus": -0.02,
+      "lower": 1.23,
+      "upper": 1.27,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "R",
+      "belongs_to": "feature",
+      "meaning": "Radius of curvature",
+      "bbox": [
+       508.8,
+       115.6,
+       581.2,
+       152.4
+      ]
+     },
+     {
+      "id": "p1_004",
+      "page": 1,
+      "raw": "2X S\u00d81.250 \u00b1 0.008",
+      "kind": "slope",
+      "count": 2,
+      "unit": null,
+      "nominal": 1.25,
+      "plus": 0.008,
+      "minus": -0.008,
+      "lower": 1.242,
+      "upper": 1.258,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "S\u00d8",
+      "belongs_to": "feature",
+      "meaning": "Slope",
+      "bbox": [
+       552.0,
+       144.0,
+       631.6,
+       163.6
+      ]
+     },
+     {
+      "id": "p1_005",
+      "page": 1,
+      "raw": ".02",
+      "kind": "datum_feature",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.02,
+      "plus": 0.02,
+      "minus": null,
+      "lower": null,
+      "upper": null,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "D",
+      "belongs_to": "datum",
+      "meaning": "Datum feature",
+      "bbox": [
+       599.2,
+       186.4,
+       631.6,
+       204.4
+      ]
+     },
+     {
+      "id": "p1_006",
+      "page": 1,
+      "raw": ".01",
+      "kind": "datum_feature",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.01,
+      "plus": 0.01,
+      "minus": null,
+      "lower": null,
+      "upper": null,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "D",
+      "belongs_to": "datum",
+      "meaning": "Datum feature",
+      "bbox": [
+       599.2,
+       208.0,
+       631.6,
+       226.0
+      ]
+     },
+     {
+      "id": "p1_007",
+      "page": 1,
+      "raw": "2X \u00d8.562 \u00b10.08",
+      "kind": "diameter",
+      "count": 2,
+      "unit": null,
+      "nominal": 0.562,
+      "plus": 0.08,
+      "minus": -0.08,
+      "lower": 0.482,
+      "upper": 0.642,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "\u00d8",
+      "belongs_to": "feature",
+      "meaning": "Two diameters of 0.562 \u00b1 0.08",
+      "bbox": [
+       143.6,
+       308.0,
+       223.2,
+       348.0
+      ]
+     },
+     {
+      "id": "p1_008",
+      "page": 1,
+      "raw": "2X \u00d8.812 \u00b10.02 \u2207.56 \u00b10.02",
+      "kind": "diameter",
+      "count": 2,
+      "unit": null,
+      "nominal": 0.812,
+      "plus": 0.02,
+      "minus": -0.02,
+      "lower": 0.792,
+      "upper": 0.832,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "\u00d8",
+      "belongs_to": "feature",
+      "meaning": "Two diameters of 0.812 \u00b1 0.02 \u2207 0.56 \u00b1 0.02",
+      "bbox": [
+       143.6,
+       348.0,
+       223.2,
+       388.0
+      ]
+     },
+     {
+      "id": "p1_009",
+      "page": 1,
+      "raw": "2X \u00d8.015 C A B",
+      "kind": "datum_feature",
+      "count": 2,
+      "unit": null,
+      "nominal": 0.015,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.015,
+      "upper": 0.015,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "C",
+      "belongs_to": "feature",
+      "meaning": "Two diameters of 0.015 C A B",
+      "bbox": [
+       143.6,
+       388.0,
+       223.2,
+       428.0
+      ]
+     },
+     {
+      "id": "p1_010",
+      "page": 1,
+      "raw": "2X \u00d8.025 M",
+      "kind": "datum_feature",
+      "count": 2,
+      "unit": null,
+      "nominal": 0.025,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.025,
+      "upper": 0.025,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "M",
+      "belongs_to": "feature",
+      "meaning": "Two diameters of 0.025 M",
+      "bbox": [
+       143.6,
+       428.0,
+       223.2,
+       468.0
+      ]
+     },
+     {
+      "id": "p1_011",
+      "page": 1,
+      "raw": "4X \u00d8.625 \u00b10.02 \u2207.50 \u00b10.02",
+      "kind": "diameter",
+      "count": 4,
+      "unit": null,
+      "nominal": 0.625,
+      "plus": 0.02,
+      "minus": -0.02,
+      "lower": 0.605,
+      "upper": 0.645,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "\u00d8",
+      "belongs_to": "feature",
+      "meaning": "Four diameters of 0.625 \u00b1 0.02 \u2207 0.50 \u00b1 0.02",
+      "bbox": [
+       143.6,
+       468.0,
+       223.2,
+       508.0
+      ]
+     },
+     {
+      "id": "p1_012",
+      "page": 1,
+      "raw": "4X \u00d8.415 \u00b10.008",
+      "kind": "datum_feature",
+      "count": 4,
+      "unit": null,
+      "nominal": 0.415,
+      "plus": 0.008,
+      "minus": -0.008,
+      "lower": 0.407,
+      "upper": 0.423,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Four diameters of 0.415 A",
+      "bbox": [
+       143.6,
+       508.0,
+       223.2,
+       548.0
+      ]
+     },
+     {
+      "id": "p1_013",
+      "page": 1,
+      "raw": "\u00d8 0.281 \u00b1 0.008",
+      "kind": "diameter",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.281,
+      "plus": 0.008,
+      "minus": -0.008,
+      "lower": 0.273,
+      "upper": 0.289,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "E",
+      "belongs_to": "feature",
+      "meaning": "diameter tolerance",
+      "bbox": [
+       380.0,
+       432.0,
+       460.0,
+       460.0
+      ]
+     },
+     {
+      "id": "p1_014",
+      "page": 1,
+      "raw": "\u00d8 0.15",
+      "kind": "diameter",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.15,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.15,
+      "upper": 0.15,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "E",
+      "belongs_to": "feature",
+      "meaning": "diameter tolerance",
+      "bbox": [
+       384.0,
+       464.0,
+       420.0,
+       484.0
+      ]
+     },
+     {
+      "id": "p1_015",
+      "page": 1,
+      "raw": "4X \u00d8 0.281 \u00b1 0.008",
+      "kind": "diameter",
+      "count": 4,
+      "unit": null,
+      "nominal": 0.281,
+      "plus": 0.008,
+      "minus": -0.008,
+      "lower": 0.273,
+      "upper": 0.289,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "E",
+      "belongs_to": "feature",
+      "meaning": "diameter tolerance",
+      "bbox": [
+       380.0,
+       432.0,
+       460.0,
+       460.0
+      ]
+     },
+     {
+      "id": "p1_016",
+      "page": 1,
+      "raw": "4X \u00d8 0.15",
+      "kind": "diameter",
+      "count": 4,
+      "unit": null,
+      "nominal": 0.15,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.15,
+      "upper": 0.15,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "E",
+      "belongs_to": "feature",
+      "meaning": "diameter tolerance",
+      "bbox": [
+       384.0,
+       464.0,
+       420.0,
+       484.0
+      ]
+     },
+     {
+      "id": "p1_017",
+      "page": 1,
+      "raw": "PMI Full",
+      "kind": "feature_control_frame",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.01,
+      "plus": 0.01,
+      "minus": -0.01,
+      "lower": 0.0,
+      "upper": 0.02,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "profile of a line tolerance",
+      "bbox": [
+       304.0,
+       436.0,
+       344.0,
+       480.0
+      ]
+     },
+     {
+      "id": "p2_018",
+      "page": 2,
+      "raw": "2X 1.00 : 3.00",
+      "kind": "linear_dimension",
+      "count": 2,
+      "unit": null,
+      "nominal": 1.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 1.0,
+      "upper": 1.0,
+      "characteristic": "perpendicularity",
+      "tolerance": null,
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ],
+      "modifiers": [],
+      "label": "A \u2194 B",
+      "belongs_to": "perpendicularity",
+      "meaning": "Perpendicularity between A and B",
+      "bbox": [
+       128.0,
+       232.0,
+       180.0,
+       252.0
+      ]
+     },
+     {
+      "id": "p2_019",
+      "page": 2,
+      "raw": ".04 A B C",
+      "kind": "datum_feature",
+      "count": 3,
+      "unit": null,
+      "nominal": 0.04,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.04,
+      "upper": 0.04,
+      "characteristic": "circularity",
+      "tolerance": null,
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ],
+      "modifiers": [],
+      "label": "A \u2194 B",
+      "belongs_to": "circularity",
+      "meaning": "Circularity between A and B",
+      "bbox": [
+       248.0,
+       112.0,
+       284.0,
+       132.0
+      ]
+     },
+     {
+      "id": "p2_020",
+      "page": 2,
+      "raw": ".05 D B C",
+      "kind": "datum_feature",
+      "count": 3,
+      "unit": null,
+      "nominal": 0.05,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.05,
+      "upper": 0.05,
+      "characteristic": "circularity",
+      "tolerance": null,
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ],
+      "modifiers": [],
+      "label": "D \u2194 B",
+      "belongs_to": "circularity",
+      "meaning": "Circularity between D and B",
+      "bbox": [
+       112.0,
+       252.0,
+       148.0,
+       272.0
+      ]
+     },
+     {
+      "id": "p2_021",
+      "page": 2,
+      "raw": "1.00:2.00",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 1.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 1.0,
+      "upper": 1.0,
+      "characteristic": "perpendicularity",
+      "tolerance": 2.0,
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Perpendicularity between A and B",
+      "bbox": [
+       279.6,
+       120.0,
+       352.0,
+       164.0
+      ]
+     },
+     {
+      "id": "p2_022",
+      "page": 2,
+      "raw": "\u00d8.02 A B C",
+      "kind": "linear_dimension",
+      "count": 4,
+      "unit": null,
+      "nominal": 0.02,
+      "plus": 0.02,
+      "minus": -0.02,
+      "lower": 0.0,
+      "upper": 0.04,
+      "characteristic": "circularity",
+      "tolerance": null,
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ],
+      "modifiers": [],
+      "label": "\u00d8.02",
+      "belongs_to": "feature",
+      "meaning": "circularity of the feature",
+      "bbox": [
+       471.6,
+       73.6,
+       538.8,
+       120.8
+      ]
+     },
+     {
+      "id": "p2_023",
+      "page": 2,
+      "raw": "\u00d8.01 E",
+      "kind": "linear_dimension",
+      "count": 2,
+      "unit": null,
+      "nominal": 0.01,
+      "plus": 0.01,
+      "minus": -0.01,
+      "lower": 0.0,
+      "upper": 0.02,
+      "characteristic": "circularity",
+      "tolerance": null,
+      "datums": [
+       "E"
+      ],
+      "modifiers": [],
+      "label": "\u00d8.01",
+      "belongs_to": "feature",
+      "meaning": "circularity of the feature",
+      "bbox": [
+       471.6,
+       96.8,
+       538.8,
+       136.0
+      ]
+     },
+     {
+      "id": "p2_024",
+      "page": 2,
+      "raw": "\u00d8.05 D B C",
+      "kind": "linear_dimension",
+      "count": 3,
+      "unit": null,
+      "nominal": 0.05,
+      "plus": 0.05,
+      "minus": -0.05,
+      "lower": 0.0,
+      "upper": 0.1,
+      "characteristic": "circularity",
+      "tolerance": null,
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ],
+      "modifiers": [],
+      "label": "\u00d8.05",
+      "belongs_to": "feature",
+      "meaning": "circularity of the feature",
+      "bbox": [
+       471.6,
+       120.0,
+       538.8,
+       160.0
+      ]
+     },
+     {
+      "id": "p2_025",
+      "page": 2,
+      "raw": "\u00d8.01 D",
+      "kind": "linear_dimension",
+      "count": 2,
+      "unit": null,
+      "nominal": 0.01,
+      "plus": 0.01,
+      "minus": -0.01,
+      "lower": 0.0,
+      "upper": 0.02,
+      "characteristic": "circularity",
+      "tolerance": null,
+      "datums": [
+       "D"
+      ],
+      "modifiers": [],
+      "label": "\u00d8.01",
+      "belongs_to": "feature",
+      "meaning": "circularity of the feature",
+      "bbox": [
+       471.6,
+       143.2,
+       538.8,
+       182.4
+      ]
+     },
+     {
+      "id": "p2_026",
+      "page": 2,
+      "raw": "\u00d8.012 A B",
+      "kind": "linear_dimension",
+      "count": 2,
+      "unit": null,
+      "nominal": 0.012,
+      "plus": 0.012,
+      "minus": -0.012,
+      "lower": 0.0,
+      "upper": 0.024,
+      "characteristic": "circularity",
+      "tolerance": null,
+      "datums": [
+       "A",
+       "B"
+      ],
+      "modifiers": [],
+      "label": "\u00d8.012",
+      "belongs_to": "feature",
+      "meaning": "circularity of the feature",
+      "bbox": [
+       616.0,
+       256.0,
+       688.0,
+       303.2
+      ]
+     },
+     {
+      "id": "p2_027",
+      "page": 2,
+      "raw": ".01 D",
+      "kind": "datum_feature",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.01,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.01,
+      "upper": 0.01,
+      "characteristic": "circularity",
+      "tolerance": 0.0,
+      "datums": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Circularity of the feature",
+      "bbox": [
+       96.0,
+       296.0,
+       124.0,
+       316.0
+      ]
+     },
+     {
+      "id": "p2_028",
+      "page": 2,
+      "raw": "12.00 \u00b1 0.01",
+      "kind": "linear_dimension",
+      "count": 4,
+      "unit": null,
+      "nominal": 12.0,
+      "plus": 0.01,
+      "minus": -0.01,
+      "lower": 11.99,
+      "upper": 12.01,
+      "characteristic": "cylindricity",
+      "tolerance": 0.01,
+      "datums": [
+       "A",
+       "B"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "cylindricity",
+      "meaning": "cylindricity of the feature",
+      "bbox": [
+       497.2,
+       388.0,
+       564.0,
+       416.0
+      ]
+     },
+     {
+      "id": "p3_029",
+      "page": 3,
+      "raw": ".500 \u00b1.008",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.5,
+      "plus": 0.008,
+      "minus": -0.008,
+      "lower": 0.492,
+      "upper": 0.508,
+      "characteristic": "straightness",
+      "tolerance": 0.008,
+      "datums": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Straightness of the surface",
+      "bbox": [
+       200.0,
+       126.0,
+       260.0,
+       136.0
+      ]
+     },
+     {
+      "id": "p3_030",
+      "page": 3,
+      "raw": ".05 D B C",
+      "kind": "feature_control_frame",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.05,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.05,
+      "upper": 0.05,
+      "characteristic": "circularity",
+      "tolerance": 0.05,
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Circularity of the surface",
+      "bbox": [
+       140.0,
+       216.0,
+       204.0,
+       228.0
+      ]
+     },
+     {
+      "id": "p3_031",
+      "page": 3,
+      "raw": ".01 D",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.01,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.01,
+      "upper": 0.01,
+      "characteristic": "straightness",
+      "tolerance": 0.01,
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Straightness of the surface",
+      "bbox": [
+       140.0,
+       188.0,
+       204.0,
+       198.0
+      ]
+     },
+     {
+      "id": "p3_032",
+      "page": 3,
+      "raw": "2 SURFACES",
+      "kind": "note",
+      "count": 1,
+      "unit": null,
+      "nominal": 2.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 2.0,
+      "upper": 2.0,
+      "characteristic": "circularity",
+      "tolerance": 0.0,
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "feature",
+      "meaning": "Two surfaces",
+      "bbox": [
+       140.0,
+       230.0,
+       204.0,
+       240.0
+      ]
+     },
+     {
+      "id": "p3_033",
+      "page": 3,
+      "raw": "J1",
+      "kind": "datum_target",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "characteristic": "circularity",
+      "tolerance": 0.0,
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "datum",
+      "meaning": "Circularity of the surface",
+      "bbox": [
+       200.0,
+       160.0,
+       228.0,
+       172.0
+      ]
+     },
+     {
+      "id": "p3_034",
+      "page": 3,
+      "raw": "J2",
+      "kind": "datum_target",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "characteristic": "circularity",
+      "tolerance": 0.0,
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "datum",
+      "meaning": "Circularity of the surface",
+      "bbox": [
+       280.0,
+       156.0,
+       308.0,
+       168.0
+      ]
+     },
+     {
+      "id": "p3_035",
+      "page": 3,
+      "raw": "\u22a5",
+      "kind": "slope",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.0,
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "datum",
+      "meaning": "Perpendicularity of the surface",
+      "bbox": [
+       200.0,
+       296.0,
+       228.0,
+       308.0
+      ]
+     },
+     {
+      "id": "p3_036",
+      "page": 3,
+      "raw": "\u22a5",
+      "kind": "slope",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "characteristic": "perpendicularity",
+      "tolerance": 0.0,
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ],
+      "modifiers": [],
+      "label": "A",
+      "belongs_to": "datum",
+      "meaning": "Perpendicularity of the surface",
+      "bbox": [
+       280.0,
+       292.0,
+       308.0,
+       304.0
+      ]
+     },
+     {
+      "id": "p3_037",
+      "page": 3,
+      "raw": "(1.106)",
+      "kind": "feature_control_frame",
+      "count": 1,
+      "unit": null,
+      "nominal": 1.106,
+      "plus": 0.006,
+      "minus": null,
+      "lower": null,
+      "upper": null,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "\u00d8",
+      "belongs_to": "diameter",
+      "meaning": "diameter of the feature",
+      "bbox": [
+       336.0,
+       112.0,
+       376.0,
+       124.0
+      ]
+     },
+     {
+      "id": "p3_038",
+      "page": 3,
+      "raw": "(1.106)",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 1.106,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 1.106,
+      "upper": 1.106,
+      "characteristic": "straightness",
+      "tolerance": 0.008,
+      "datums": [
+       "K1",
+       "K2"
+      ],
+      "modifiers": [],
+      "label": "K1",
+      "belongs_to": "feature",
+      "meaning": "Straightness of the feature",
+      "bbox": [
+       521.2,
+       104.0,
+       606.8,
+       112.8
+      ]
+     },
+     {
+      "id": "p3_039",
+      "page": 3,
+      "raw": ".500 \u00b1.008",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.5,
+      "plus": 0.008,
+      "minus": -0.008,
+      "lower": 0.492,
+      "upper": 0.508,
+      "characteristic": "circularity",
+      "tolerance": 0.025,
+      "datums": [
+       "K1",
+       "K2"
+      ],
+      "modifiers": [],
+      "label": "K1",
+      "belongs_to": "feature",
+      "meaning": "Circularity of the feature",
+      "bbox": [
+       519.2,
+       126.4,
+       614.4,
+       135.2
+      ]
+     },
+     {
+      "id": "p3_040",
+      "page": 3,
+      "raw": ".025 D C K",
+      "kind": "feature_control_frame",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.025,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.025,
+      "upper": 0.025,
+      "characteristic": "circularity",
+      "tolerance": 0.008,
+      "datums": [
+       "K1",
+       "K2"
+      ],
+      "modifiers": [],
+      "label": "K1",
+      "belongs_to": "feature",
+      "meaning": "Circularity of the feature",
+      "bbox": [
+       520.0,
+       135.2,
+       617.2,
+       148.8
+      ]
+     },
+     {
+      "id": "p3_041",
+      "page": 3,
+      "raw": ".05 D B C",
+      "kind": "feature_control_frame",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.05,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 0.05,
+      "upper": 0.05,
+      "characteristic": "circularity",
+      "tolerance": 0.01,
+      "datums": [
+       "K1",
+       "K2"
+      ],
+      "modifiers": [],
+      "label": "K1",
+      "belongs_to": "feature",
+      "meaning": "Circularity of the feature",
+      "bbox": [
+       599.2,
+       209.6,
+       681.2,
+       218.4
+      ]
+     },
+     {
+      "id": "p3_042",
+      "page": 3,
+      "raw": "2 SURFACES",
+      "kind": "note",
+      "count": 1,
+      "unit": null,
+      "nominal": 2.0,
+      "plus": 0.0,
+      "minus": 0.0,
+      "lower": 2.0,
+      "upper": 2.0,
+      "characteristic": "circularity",
+      "tolerance": 0.01,
+      "datums": [
+       "K1",
+       "K2"
+      ],
+      "modifiers": [],
+      "label": "K1",
+      "belongs_to": "feature",
+      "meaning": "Circularity of the feature",
+      "bbox": [
+       599.2,
+       233.6,
+       660.0,
+       242.4
+      ]
+     },
+     {
+      "id": "p3_043",
+      "page": 3,
+      "raw": "\u00d8.250 \u00b1.008",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.25,
+      "plus": 0.008,
+      "minus": -0.008,
+      "lower": 0.242,
+      "upper": 0.258,
+      "characteristic": "circularity",
+      "tolerance": 0.015,
+      "datums": [
+       "K1",
+       "K2"
+      ],
+      "modifiers": [],
+      "label": "K1",
+      "belongs_to": "feature",
+      "meaning": "Circularity of the feature",
+      "bbox": [
+       591.2,
+       294.0,
+       656.0,
+       302.8
+      ]
+     },
+     {
+      "id": "p3_044",
+      "page": 3,
+      "raw": "\u00d8.250 \u00b1 0.008",
+      "kind": "diameter",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.25,
+      "plus": 0.008,
+      "minus": -0.008,
+      "lower": 0.242,
+      "upper": 0.258,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "\u00d8.250",
+      "belongs_to": "\u00d8.250",
+      "meaning": "The diameter of the feature is 0.250 \u00b1 0.008",
+      "bbox": [
+       136.8,
+       335.2,
+       226.4,
+       344.8
+      ]
+     },
+     {
+      "id": "p3_045",
+      "page": 3,
+      "raw": "V.50 \u00b1 0.05",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.5,
+      "plus": 0.05,
+      "minus": -0.05,
+      "lower": 0.45,
+      "upper": 0.55,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "V.50",
+      "belongs_to": "V.50",
+      "meaning": "The linear dimension of the feature is 0.50 \u00b1 0.05",
+      "bbox": [
+       136.8,
+       344.8,
+       226.4,
+       354.4
+      ]
+     },
+     {
+      "id": "p3_046",
+      "page": 3,
+      "raw": "\u2205.015 D G",
+      "kind": "datum_feature",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.015,
+      "plus": 0.015,
+      "minus": null,
+      "lower": null,
+      "upper": null,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "\u2205.015",
+      "belongs_to": "\u2205.015",
+      "meaning": "The diameter of the feature is 0.015",
+      "bbox": [
+       136.8,
+       354.4,
+       226.4,
+       364.0
+      ]
+     },
+     {
+      "id": "p3_047",
+      "page": 3,
+      "raw": "(\u00d81.000)",
+      "kind": "datum_feature",
+      "count": 1,
+      "unit": null,
+      "nominal": 1.0,
+      "plus": 1.0,
+      "minus": null,
+      "lower": null,
+      "upper": null,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "\u00d81.000",
+      "belongs_to": "\u00d81.000",
+      "meaning": "The diameter of the feature is 1.000",
+      "bbox": [
+       136.8,
+       364.0,
+       226.4,
+       373.6
+      ]
+     },
+     {
+      "id": "p3_048",
+      "page": 3,
+      "raw": "G1",
+      "kind": "datum_target",
+      "count": 1,
+      "unit": null,
+      "nominal": 1.0,
+      "plus": 1.0,
+      "minus": null,
+      "lower": null,
+      "upper": null,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "G1",
+      "belongs_to": "G1",
+      "meaning": "The diameter of the feature is 1.000",
+      "bbox": [
+       188.8,
+       400.8,
+       226.4,
+       414.4
+      ]
+     },
+     {
+      "id": "p3_049",
+      "page": 3,
+      "raw": "\u00d8.250 \u00b10.008",
+      "kind": "diameter",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.25,
+      "plus": 0.008,
+      "minus": -0.008,
+      "lower": 0.242,
+      "upper": 0.258,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "\u00d8.250",
+      "belongs_to": "feature",
+      "meaning": "diameter of a cylindrical surface",
+      "bbox": [
+       590.4,
+       335.6,
+       656.0,
+       344.8
+      ]
+     },
+     {
+      "id": "p3_050",
+      "page": 3,
+      "raw": "V.50 \u00b10.05",
+      "kind": "linear_dimension",
+      "count": 1,
+      "unit": null,
+      "nominal": 0.5,
+      "plus": 0.05,
+      "minus": -0.05,
+      "lower": 0.45,
+      "upper": 0.55,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "V.50",
+      "belongs_to": "feature",
+      "meaning": "linear dimension of a cylindrical surface",
+      "bbox": [
+       590.4,
+       355.2,
+       656.0,
+       364.4
+      ]
+     },
+     {
+      "id": "p3_051",
+      "page": 3,
+      "raw": "(\u00d81.000)",
+      "kind": "datum_feature",
+      "count": 1,
+      "unit": null,
+      "nominal": 1.0,
+      "plus": 0.0,
+      "minus": null,
+      "lower": null,
+      "upper": null,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "\u00d81.000",
+      "belongs_to": "datum",
+      "meaning": "datum feature for circularity",
+      "bbox": [
+       590.4,
+       390.4,
+       656.0,
+       403.6
+      ]
+     },
+     {
+      "id": "p3_052",
+      "page": 3,
+      "raw": "H1",
+      "kind": "datum_target",
+      "count": 1,
+      "unit": null,
+      "nominal": 1.0,
+      "plus": 0.0,
+      "minus": null,
+      "lower": null,
+      "upper": null,
+      "characteristic": null,
+      "tolerance": null,
+      "datums": [],
+      "modifiers": [],
+      "label": "H1",
+      "belongs_to": "datum",
+      "meaning": "datum target for circularity",
+      "bbox": [
+       590.4,
+       435.2,
+       656.0,
+       448.4
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

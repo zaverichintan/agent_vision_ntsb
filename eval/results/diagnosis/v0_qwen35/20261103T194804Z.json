@@ -1,0 +1,1819 @@
+{
+ "component": "diagnosis",
+ "version": "v0_qwen35",
+ "created_at": "20261103T194804Z",
+ "dataset": "eval/datasets/damage.jsonl",
+ "dataset_sha256": "56e8f04f11c83314",
+ "n": 28,
+ "seed": 0,
+ "impl": {
+  "version": "v0_qwen35",
+  "prompt_version": "d1",
+  "k": 6,
+  "retriever": {
+   "version": "v0_hybrid",
+   "mode": "hybrid",
+   "embed_model": "nomic-embed-text",
+   "chunks": 164
+  },
+  "host": "http://gpu-server:11434",
+  "ollama_version": "0.20.6",
+  "model": "qwen3.5:latest",
+  "digest": "6488c96fa5fa"
+ },
+ "metrics": {
+  "accuracy": 0.5,
+  "recall_by_mode": {
+   "fatigue": 0.875,
+   "heat_damage": 0.0,
+   "none": 0.0,
+   "overstress": 0.0
+  },
+  "look_only_accuracy": 0.48,
+  "report_hit": 0.68,
+  "citation_validity": 0.871,
+  "grounded_action_share": 0.229,
+  "errors": 0,
+  "model_seconds": 348.8
+ },
+ "cases": [
+  {
+   "id": "ntsb_18-061_fig02",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 13514.3,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 4,
+   "n_invalid": 2,
+   "grounded_actions": 0,
+   "n_actions": 2,
+   "model_seconds": 11.8,
+   "answer": {
+    "what_is_wrong": "The lower spar cap fractured, intersecting holes for bolts LC-1 and LD-1, with fatigue features visible on the fracture surface and in the doublers [ntsb_18-061:p2:t3]. Fatigue origins were identified on the lower sides of the doublers both forward and aft of the attachment holes, with crack propagation extending from these origins [ntsb_18-061:p3:t0].",
+    "what_to_do": [
+     {
+      "action": "Replace the fractured lower spar cap and affected doublers.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Inspect all other wing main spars for similar fatigue cracks originating near attachment holes.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p2:t3",
+      "report": "ntsb_18-061",
+      "page": 2,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p3:t0",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig03",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 13510.4,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "corrosion",
+   "report_hit": true,
+   "n_citations": 7,
+   "n_invalid": 0,
+   "grounded_actions": 3,
+   "n_actions": 3,
+   "model_seconds": 13.4,
+   "answer": {
+    "what_is_wrong": "The part exhibits fatigue origins on the lower sides of the doublers both forward and aft of the attachment holes, with the forward region extending significantly upward from the hole [ntsb_18-061:p3:t1]. Fracture features emanate from the lower surface of the spar cap, though some areas are obscured by post-fracture rubbing or deposits [ntsb_18-061:p3:t2].",
+    "what_to_do": [
+     {
+      "action": "Remove surface deposits to reveal fracture features for detailed analysis.",
+      "sources": [
+       "ntsb_18-061:p12:t0",
+       "ntsb_18-061:p2:t4"
+      ],
+      "general": false
+     },
+     {
+      "action": "Clean the component using acetate replica tape followed by an acetone bath and ultrasonic cleaning.",
+      "sources": [
+       "ntsb_18-061:p12:t0",
+       "ntsb_18-061:p2:t4"
+      ],
+      "general": false
+     },
+     {
+      "action": "Perform metallographic examination by mounting the spar cap piece in epoxy, polishing, and etching with Keller's reagent.",
+      "sources": [
+       "ntsb_18-061:p8:t2"
+      ],
+      "general": false
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p3:t1",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p12:t0",
+      "report": "ntsb_18-061",
+      "page": 12,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p2:t4",
+      "report": "ntsb_18-061",
+      "page": 2,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p8:t2",
+      "report": "ntsb_18-061",
+      "page": 8,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig04",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 16772.2,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 16,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 16.6,
+   "answer": {
+    "what_is_wrong": "The left wing spar cap exhibits mixed-mode failure with smooth, shiny regions and beach marks indicating progressive fatigue crack growth originating from rivet holes, adjacent to rough regions showing final overload fracture [ntsb_18-061:p3:t2, ntsb_18-061:p5:t5, ntsb_18-061:p7:t4, ntsb_18-061:p2:t3]. Crack initiation occurred at stress concentration points such as the forward edge of holes intersecting the lower surface, confirmed by ratchet marks and multiple fatigue origins [ntsb_18-061:p5:t5, ntsb_18-061:p7:t4].",
+    "what_to_do": [
+     {
+      "action": "Replace the fractured left wing spar cap and doubler sections immediately to restore structural integrity.",
+      "sources": [
+       "ntsb_18-061:p3:t2",
+       "ntsb_18-061:p5:t5",
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p2:t3"
+      ],
+      "general": true
+     },
+     {
+      "action": "Inspect all other wing spar caps and doubler sections for similar fatigue cracks, particularly near rivet holes and stress concentration points.",
+      "sources": [
+       "ntsb_18-061:p3:t2",
+       "ntsb_18-061:p5:t5",
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p2:t3"
+      ],
+      "general": true
+     },
+     {
+      "action": "Review maintenance records to determine the service history and loading conditions of the affected aircraft.",
+      "sources": [
+       "ntsb_18-061:p3:t2",
+       "ntsb_18-061:p5:t5",
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p2:t3"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p2:t3",
+      "report": "ntsb_18-061",
+      "page": 2,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig05",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 11950.1,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 6,
+   "n_invalid": 1,
+   "grounded_actions": 1,
+   "n_actions": 2,
+   "model_seconds": 11.8,
+   "answer": {
+    "what_is_wrong": "The component exhibits fatigue fracture characterized by smooth fracture surfaces with curving crack arrest lines and ratchet marks indicating multiple fatigue origins [ntsb_18-061:p7:t4, ntsb_18-061:p5:t5]. Crack initiation occurred at the lower surface of the spar cap adjacent to holes LC-1 and LD-1, with fatigue regions extending specific distances from these hole surfaces [ntsb_18-061:p7:t4, ntsb_18-061:p5:t5].",
+    "what_to_do": [
+     {
+      "action": "Replace the fractured structural component immediately as it has failed due to fatigue.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Inspect similar components for early-stage fatigue cracks, particularly at hole edges and lower surfaces of spar caps.",
+      "sources": [
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p5:t5",
+       "ntsb_18-061:p18:t0"
+      ],
+      "general": false
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p18:t0",
+      "report": "ntsb_18-061",
+      "page": 18,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig06",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 9212.3,
+   "correct": false,
+   "expected": "fatigue",
+   "predicted": "overstress",
+   "look_mode": "overstress",
+   "report_hit": true,
+   "n_citations": 3,
+   "n_invalid": 2,
+   "grounded_actions": 0,
+   "n_actions": 1,
+   "model_seconds": 9.1,
+   "answer": {
+    "what_is_wrong": "The part exhibits extensive cracking and fragmentation with a predominantly rough and jagged fracture zone, suggesting brittle or high-stress failure rather than fatigue [vision_step]. The fracture surface shows mostly rough matte-gray features consistent with ductile overstress fracture, and river patterns emanate from stress concentrators like holes [ntsb_18-061:p5:t2].",
+    "what_to_do": [
+     {
+      "action": "Replace the fractured component immediately as it has failed due to overstress.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p5:t2",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": false
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig07",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 12855.9,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 7,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 2,
+   "model_seconds": 12.7,
+   "answer": {
+    "what_is_wrong": "The fracture surface exhibits smooth regions with curving crack arrest lines and striations, which are features consistent with fatigue fracture [ntsb_18-061:p7:t4][ntsb_18-061:p5:t5]. Ratchet marks were observed indicating multiple fatigue origins located within the corner radius between the hole bore and the main spar lower surface [ntsb_18-061:p7:t5][ntsb_18-061:p5:t6].",
+    "what_to_do": [
+     {
+      "action": "Inspect the geometric discontinuity or stress concentrator near the bottom edge of the part, specifically the corner radius between the hole bore and the main spar lower surface, to identify and mitigate the multiple fatigue origins.",
+      "sources": [
+       "ntsb_18-061:p7:t5",
+       "ntsb_18-061:p5:t6"
+      ],
+      "general": true
+     },
+     {
+      "action": "Evaluate the loading conditions to determine if variable amplitude loading contributed to the formation of ratchet marks and progressive crack growth.",
+      "sources": [
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p7:t5",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t6",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig08",
+   "tags": [
+    "fatigue",
+    "sem"
+   ],
+   "latency_ms": 14106.9,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 10,
+   "n_invalid": 0,
+   "grounded_actions": 2,
+   "n_actions": 3,
+   "model_seconds": 14.0,
+   "answer": {
+    "what_is_wrong": "The part failed due to fatigue, with crack initiation occurring at the forward side of hole LC-1 on the lower surface adjacent to the hole [ntsb_18-061:fig8], [ntsb_18-061:fig11]. Fracture features emanated from this origin area, though the precise point was difficult to identify due to damage from post-fracture rubbing and surface deposits [ntsb_18-061:fig11], [ntsb_18-061:p3:t2].",
+    "what_to_do": [
+     {
+      "action": "Inspect similar structural parts containing holes for early-stage fatigue cracks, particularly at the lower surface adjacent to the hole edge.",
+      "sources": [
+       "ntsb_18-061:fig8",
+       "ntsb_18-061:fig11",
+       "ntsb_18-061:p3:t2"
+      ],
+      "general": true
+     },
+     {
+      "action": "Implement a maintenance program to remove light green deposits and other surface contaminants that obscure fracture features during inspection.",
+      "sources": [
+       "ntsb_18-061:p3:t2",
+       "ntsb_18-061:p3:t4"
+      ],
+      "general": false
+     },
+     {
+      "action": "Avoid or mitigate conditions causing post-fracture rubbing that damages the fracture surface and hinders the identification of crack origins.",
+      "sources": [
+       "ntsb_18-061:fig11",
+       "ntsb_18-061:p3:t2"
+      ],
+      "general": false
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:fig8",
+      "report": "ntsb_18-061",
+      "page": 16,
+      "figure": 8
+     },
+     {
+      "id": "ntsb_18-061:fig11",
+      "report": "ntsb_18-061",
+      "page": 18,
+      "figure": 11
+     },
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p3:t4",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig09",
+   "tags": [
+    "fatigue",
+    "sem"
+   ],
+   "latency_ms": 11492.5,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 5,
+   "n_invalid": 3,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 11.4,
+   "answer": {
+    "what_is_wrong": "The fracture surface exhibits features consistent with fatigue, including striations, beach marks, and ratchet marks indicating multiple origins near holes LC-1 and RC-1 [ntsb_18-061:p7:t4][ntsb_18-061:p5:t3]. Crack propagation emanated from origin areas located at the lower surface adjacent to these holes, with specific fatigue boundaries measured extending from the hole surfaces [ntsb_18-061:p7:t4][ntsb_18-061:p5:t3].",
+    "what_to_do": [
+     {
+      "action": "Inspect other similar structural parts for fatigue cracks originating near fastener holes or stress concentrators.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Replace the fractured spar cap and any adjacent components showing signs of crack initiation or propagation.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Review maintenance records for the affected aircraft to determine if the damage was detected during prior inspections.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t3",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig10",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 14031.4,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 9,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 2,
+   "model_seconds": 13.8,
+   "answer": {
+    "what_is_wrong": "The part exhibits multiple fatigue origins located in the corner radius between hole LC-1 and the main spar lower surface, evidenced by ratchet marks and curving crack arrest lines [ntsb_18-061:p7:t4, ntsb_18-061:p7:t5, ntsb_18-061:p5:t5]. Fatigue crack propagation paths extend from these origins, with boundaries reaching 0.126 inch forward from the hole surface [ntsb_18-061:p7:t4].",
+    "what_to_do": [
+     {
+      "action": "Replace the component immediately as it has failed due to fatigue.",
+      "sources": [
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p7:t5",
+       "ntsb_18-061:p5:t5"
+      ],
+      "general": true
+     },
+     {
+      "action": "Inspect similar components for early-stage fatigue features such as ratchet marks or crack arrest lines.",
+      "sources": [
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p5:t5"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p7:t5",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p18:t0",
+      "report": "ntsb_18-061",
+      "page": 18,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig11",
+   "tags": [
+    "fatigue",
+    "sem"
+   ],
+   "latency_ms": 14430.7,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 13,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 14.3,
+   "answer": {
+    "what_is_wrong": "The fracture initiated at a stress concentrator, specifically the corner radius or chamfer between hole LC-1 bore and the main spar lower surface, where ratchet marks indicate multiple fatigue origins [ntsb_18-061:p7:t4][ntsb_18-061:p5:t5]. The crack propagated through the material, leaving smooth features with curving arrest lines consistent with fatigue growth before final failure [ntsb_18-061:p7:t4][ntsb_18-061:p5:t5].",
+    "what_to_do": [
+     {
+      "action": "Inspect all similar parts for cracks originating at hole edges, chamfers, or corner radii.",
+      "sources": [
+       "ntsb_18-061:p5:t5",
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:fig11"
+      ],
+      "general": true
+     },
+     {
+      "action": "Replace any part showing signs of fatigue crack initiation or propagation.",
+      "sources": [
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p5:t5"
+      ],
+      "general": true
+     },
+     {
+      "action": "Review design features at hole intersections to reduce stress concentrations that lead to fatigue origins.",
+      "sources": [
+       "ntsb_18-061:p5:t5",
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p7:t5",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t6",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:fig11",
+      "report": "ntsb_18-061",
+      "page": 18,
+      "figure": 11
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig12",
+   "tags": [
+    "fatigue",
+    "sem"
+   ],
+   "latency_ms": 12398.0,
+   "correct": false,
+   "expected": "fatigue",
+   "predicted": "overstress",
+   "look_mode": "overstress",
+   "report_hit": true,
+   "n_citations": 8,
+   "n_invalid": 3,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 12.2,
+   "answer": {
+    "what_is_wrong": "The part exhibits significant plastic deformation and a rough, fibrous fracture surface consistent with ductile failure under excessive bending or tensile stress beyond its elastic limit [user_input]. While some fatigue features like crack arrest lines were observed in other areas, the primary failure mode indicated by the deformed lip and extensive metal flow is overstress [ntsb_18-061:p2:t4][ntsb_18-061:p5:t2].",
+    "what_to_do": [
+     {
+      "action": "Replace the fractured structural part immediately as it has failed under load.",
+      "sources": [
+       "ntsb_18-061:p2:t4"
+      ],
+      "general": true
+     },
+     {
+      "action": "Inspect adjacent structural components for similar deformation or fatigue cracks, particularly near attachment holes.",
+      "sources": [
+       "ntsb_18-061:p2:t3",
+       "ntsb_18-061:p5:t5"
+      ],
+      "general": true
+     },
+     {
+      "action": "Review the loading history and design limits to determine if the part was subjected to an unexpected overload or impact event.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p2:t4",
+      "report": "ntsb_18-061",
+      "page": 2,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t2",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p2:t3",
+      "report": "ntsb_18-061",
+      "page": 2,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig15",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 10794.2,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 6,
+   "n_invalid": 1,
+   "grounded_actions": 1,
+   "n_actions": 2,
+   "model_seconds": 10.7,
+   "answer": {
+    "what_is_wrong": "The part suffered a fatigue fracture originating at the forward edge of a hole where it intersected the lower surface, specifically within the chamfer between the hole bore and the lower surface of the main spar [ntsb_18-061:p5:t5]. The fracture surface exhibited smooth features with curving crack arrest lines and ratchet marks, which are consistent with multiple fatigue origins [ntsb_18-061:p5:t5].",
+    "what_to_do": [
+     {
+      "action": "Replace the damaged structural part immediately as it has failed due to fatigue.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Inspect other similar parts for early-stage fatigue cracks, particularly at hole edges and chamfers.",
+      "sources": [
+       "ntsb_18-061:p5:t5",
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": false
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:fig17",
+      "report": "ntsb_18-061",
+      "page": 24,
+      "figure": 17
+     },
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig16",
+   "tags": [
+    "fatigue",
+    "sem"
+   ],
+   "latency_ms": 9588.3,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 7,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 1,
+   "model_seconds": 9.5,
+   "answer": {
+    "what_is_wrong": "The fracture surface exhibits striations and beach marks consistent with fatigue crack propagation originating from the hole surface [ntsb_18-061:p5:t3]. A dashed line marks the boundary between the fatigue region and the final overload fracture zone [ntsb_18-061:p5:t3].",
+    "what_to_do": [
+     {
+      "action": "Replace the damaged lower spar cap component immediately.",
+      "sources": [
+       "ntsb_18-061:p5:t3",
+       "ntsb_18-061:fig16",
+       "ntsb_18-061:fig20",
+       "ntsb_18-061:p26:t0",
+       "ntsb_18-061:p23:t0",
+       "ntsb_18-061:p24:t0"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p5:t3",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:fig16",
+      "report": "ntsb_18-061",
+      "page": 23,
+      "figure": 16
+     },
+     {
+      "id": "ntsb_18-061:fig20",
+      "report": "ntsb_18-061",
+      "page": 26,
+      "figure": 20
+     },
+     {
+      "id": "ntsb_18-061:p26:t0",
+      "report": "ntsb_18-061",
+      "page": 26,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p23:t0",
+      "report": "ntsb_18-061",
+      "page": 23,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p24:t0",
+      "report": "ntsb_18-061",
+      "page": 24,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig17",
+   "tags": [
+    "fatigue",
+    "sem"
+   ],
+   "latency_ms": 15061.7,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 11,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 14.9,
+   "answer": {
+    "what_is_wrong": "The part suffered a fatigue crack originating from the lower surface adjacent to hole LC-1, which propagated upward into the spar cap material [ntsb_18-061:p3:t2][ntsb_18-061:fig8][ntsb_18-061:fig17]. Fracture features such as smooth areas, curving crack arrest lines, and ratchet marks confirm the failure mode as fatigue [ntsb_18-061:p7:t4][ntsb_18-061:fig17].",
+    "what_to_do": [
+     {
+      "action": "Replace the damaged spar cap immediately as it has failed structurally.",
+      "sources": [
+       "ntsb_18-061:p3:t2",
+       "ntsb_18-061:fig17"
+      ],
+      "general": true
+     },
+     {
+      "action": "Inspect all other aircraft with similar wing main spar lower spar caps for fatigue cracks originating near holes.",
+      "sources": [
+       "ntsb_18-061:p3:t2",
+       "ntsb_18-061:fig8",
+       "ntsb_18-061:fig17"
+      ],
+      "general": true
+     },
+     {
+      "action": "Review maintenance records to determine if the hole LC-1 was properly drilled or if corrosion/oxidation contributed to stress concentration.",
+      "sources": [
+       "ntsb_18-061:p3:t2",
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:fig8",
+      "report": "ntsb_18-061",
+      "page": 16,
+      "figure": 8
+     },
+     {
+      "id": "ntsb_18-061:fig17",
+      "report": "ntsb_18-061",
+      "page": 24,
+      "figure": 17
+     },
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig19",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 16067.4,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "none",
+   "report_hit": true,
+   "n_citations": 7,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 4,
+   "model_seconds": 15.9,
+   "answer": {
+    "what_is_wrong": "The fracture features, including smooth surfaces with curving crack arrest lines and ratchet marks, are consistent with fatigue failure originating from the lower surface of the spar cap near hole LC-1 [ntsb_18-061:p7:t4][ntsb_18-061:p5:t5]. The fatigue region extended up to 0.126 inch forward from the hole surface and up to 0.115 inch upward from the lower surface [ntsb_18-061:p7:t4].",
+    "what_to_do": [
+     {
+      "action": "Inspect the fracture surface for preexisting cracks or damage to the origin area, as the precise origin may be obscured by post-fracture rubbing or deposits [ntsb_18-061:p18:t0].",
+      "sources": [
+       "ntsb_18-061:p18:t0"
+      ],
+      "general": true
+     },
+     {
+      "action": "Clean the fracture surface chemically to remove light green deposits and reveal obscured features for better analysis [ntsb_18-061:p18:t0].",
+      "sources": [
+       "ntsb_18-061:p18:t0"
+      ],
+      "general": true
+     },
+     {
+      "action": "Examine the fracture surface using SEM imaging to identify local directions of fatigue crack propagation and multiple fatigue origins [ntsb_18-061:p18:t0][ntsb_18-061:p7:t5].",
+      "sources": [
+       "ntsb_18-061:p18:t0",
+       "ntsb_18-061:p7:t5"
+      ],
+      "general": true
+     },
+     {
+      "action": "Measure the extent of the fatigue region to determine the length from the hole surface to the fatigue boundary [ntsb_18-061:p7:t4].",
+      "sources": [
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p18:t0",
+      "report": "ntsb_18-061",
+      "page": 18,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p7:t5",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig20",
+   "tags": [
+    "fatigue",
+    "sem"
+   ],
+   "latency_ms": 12702.4,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 7,
+   "n_invalid": 1,
+   "grounded_actions": 1,
+   "n_actions": 2,
+   "model_seconds": 12.5,
+   "answer": {
+    "what_is_wrong": "The fracture surface exhibits smooth features with curving crack arrest lines and ratchet marks, which are consistent with fatigue failure [ntsb_18-061:p7:t4, ntsb_18-061:p5:t5]. Fatigue features emanated from origin areas located at the lower surface adjacent to the fastener holes, specifically in the chamfer between the hole bore and the lower surface of the main spar [ntsb_18-061:p5:t5, ntsb_18-061:fig8].",
+    "what_to_do": [
+     {
+      "action": "Replace the fractured aircraft structural part immediately to restore structural integrity.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Inspect other similar parts for fatigue origins at fastener holes, particularly at the lower surface adjacent to the hole.",
+      "sources": [
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p5:t5",
+       "ntsb_18-061:fig8"
+      ],
+      "general": false
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:fig8",
+      "report": "ntsb_18-061",
+      "page": 16,
+      "figure": 8
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig26",
+   "tags": [
+    "none",
+    "photo"
+   ],
+   "latency_ms": 15348.2,
+   "correct": false,
+   "expected": "none",
+   "predicted": "fatigue",
+   "look_mode": "none",
+   "report_hit": null,
+   "n_citations": 7,
+   "n_invalid": 0,
+   "grounded_actions": 3,
+   "n_actions": 4,
+   "model_seconds": 15.3,
+   "answer": {
+    "what_is_wrong": "The fracture features emanate from origins at the lower surface of the spar cap, indicating fatigue crack propagation [ntsb_18-061:p3:t2]. The upper spar cap displayed rough matte-gray features consistent with ductile overstress fracture, likely resulting from an upward bending load [ntsb_18-061:p2:t4].",
+    "what_to_do": [
+     {
+      "action": "Inspect the lower surface of the spar cap for fatigue crack origins using SEM imaging, as the origin areas may be obscured by deposits or rubbing [ntsb_18-061:p3:t2].",
+      "sources": [
+       "ntsb_18-061:p3:t2"
+      ],
+      "general": true
+     },
+     {
+      "action": "Remove surface deposits such as paint or black deposits using paint stripper, acetone baths, or ultrasonic cleaning to reveal fracture features [ntsb_18-061:p6:t2][ntsb_18-061:p2:t4].",
+      "sources": [
+       "ntsb_18-061:p6:t2",
+       "ntsb_18-061:p2:t4"
+      ],
+      "general": false
+     },
+     {
+      "action": "Machin subsize tensile specimens from the middle portion between rivet holes and outboard attachment bolt holes to determine mechanical properties like yield strength and tensile strength [ntsb_18-061:p6:t2].",
+      "sources": [
+       "ntsb_18-061:p6:t2"
+      ],
+      "general": false
+     },
+     {
+      "action": "Verify the material composition is consistent with UNS A92024 (2024) wrought aluminum via chemical analysis [ntsb_18-061:p35:t0].",
+      "sources": [
+       "ntsb_18-061:p35:t0"
+      ],
+      "general": false
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p2:t4",
+      "report": "ntsb_18-061",
+      "page": 2,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p6:t2",
+      "report": "ntsb_18-061",
+      "page": 6,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p35:t0",
+      "report": "ntsb_18-061",
+      "page": 35,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig28",
+   "tags": [
+    "none",
+    "micrograph"
+   ],
+   "latency_ms": 12763.0,
+   "correct": false,
+   "expected": "none",
+   "predicted": "fatigue",
+   "look_mode": "none",
+   "report_hit": null,
+   "n_citations": 7,
+   "n_invalid": 1,
+   "grounded_actions": 1,
+   "n_actions": 2,
+   "model_seconds": 12.6,
+   "answer": {
+    "what_is_wrong": "The part exhibits fatigue fracture features including striations, curving crack arrest lines, and ratchet marks consistent with multiple fatigue origins [ntsb_18-061:p7:t4][ntsb_18-061:p5:t5][ntsb_18-061:p5:t3]. The fracture originated at the lower surface of the spar cap adjacent to attachment holes, specifically within the corner radius between the hole bore and the main spar lower surface [ntsb_18-061:p7:t5][ntsb_18-061:p5:t3].",
+    "what_to_do": [
+     {
+      "action": "Replace the part immediately as it has failed due to fatigue.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Inspect other similar parts for fatigue origins at attachment holes, specifically in the corner radius between the hole bore and the spar lower surface.",
+      "sources": [
+       "ntsb_18-061:p7:t5",
+       "ntsb_18-061:p5:t3"
+      ],
+      "general": false
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t3",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p7:t5",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig29",
+   "tags": [
+    "none",
+    "micrograph"
+   ],
+   "latency_ms": 11059.8,
+   "correct": false,
+   "expected": "none",
+   "predicted": "corrosion",
+   "look_mode": "corrosion",
+   "report_hit": null,
+   "n_citations": 3,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 2,
+   "model_seconds": 11.0,
+   "answer": {
+    "what_is_wrong": "The part exhibits extensive discoloration with yellow, orange, and blue-green hues, along with pitting and speckled dark spots, which are indicative of oxidation and localized corrosion attack [ntsb_18-061:p3:t2]. While the underlying material appears intact beneath the corrosion layer with no through-thickness damage observed, the surface-level corrosion is concentrated along edges and possibly crevices [ntsb_18-061:p3:t2].",
+    "what_to_do": [
+     {
+      "action": "Remove the corrosion products and inspect the underlying material for through-thickness damage or cracks.",
+      "sources": [
+       "ntsb_18-061:p3:t2"
+      ],
+      "general": true
+     },
+     {
+      "action": "Replace the component if the corrosion is severe or if the underlying material integrity is compromised.",
+      "sources": [
+       "ntsb_18-061:p3:t2"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_24-013_fig02",
+   "tags": [
+    "overstress",
+    "photo"
+   ],
+   "latency_ms": 11501.4,
+   "correct": false,
+   "expected": "overstress",
+   "predicted": "fatigue",
+   "look_mode": "none",
+   "report_hit": false,
+   "n_citations": 7,
+   "n_invalid": 0,
+   "grounded_actions": 2,
+   "n_actions": 3,
+   "model_seconds": 11.4,
+   "answer": {
+    "what_is_wrong": "Ratchet marks were observed indicating multiple fatigue origins within the area between the hole LC-1 bore and main spar lower surface [ntsb_18-061:p7:t5]. The fracture features are consistent with fatigue, showing curving crack arrest lines and ratchet marks [ntsb_18-061:p7:t4].",
+    "what_to_do": [
+     {
+      "action": "Inspect the part for multiple fatigue origins and ratchet marks to confirm failure mode.",
+      "sources": [
+       "ntsb_18-061:p7:t5",
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     },
+     {
+      "action": "Clean the fracture surface chemically to reveal obscured fatigue origin areas and deposits.",
+      "sources": [
+       "ntsb_18-061:p18:t0",
+       "ntsb_18-061:p3:t2"
+      ],
+      "general": false
+     },
+     {
+      "action": "Remove bolts attaching the spar piece to the center box assembly to facilitate detailed examination of fracture features.",
+      "sources": [
+       "ntsb_18-061:p4:t4"
+      ],
+      "general": false
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t5",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p18:t0",
+      "report": "ntsb_18-061",
+      "page": 18,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p4:t4",
+      "report": "ntsb_18-061",
+      "page": 4,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_24-013_fig03",
+   "tags": [
+    "overstress",
+    "photo"
+   ],
+   "latency_ms": 14757.4,
+   "correct": false,
+   "expected": "overstress",
+   "predicted": "fatigue",
+   "look_mode": "none",
+   "report_hit": false,
+   "n_citations": 9,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 4,
+   "model_seconds": 14.7,
+   "answer": {
+    "what_is_wrong": "The fracture features are consistent with fatigue, evidenced by smooth fracture surfaces with curving crack arrest lines and observed ratchet marks indicating multiple fatigue origins [ntsb_18-061:p7:t4, ntsb_18-061:p5:t5]. The fatigue crack originated at the lower surface of the spar cap adjacent to attachment hole LC-1 [ntsb_18-061:p18:t0, ntsb_18-061:p3:t3].",
+    "what_to_do": [
+     {
+      "action": "Inspect the fracture surface by cleaning it with a heated aqueous solution containing phosphoric acid and chromium trioxide to remove obscuring deposits and reveal fracture features.",
+      "sources": [
+       "ntsb_18-061:p3:t3"
+      ],
+      "general": true
+     },
+     {
+      "action": "Perform SEM examination of the origin areas to identify local directions of fatigue crack propagation and confirm multiple fatigue origins.",
+      "sources": [
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p18:t0"
+      ],
+      "general": true
+     },
+     {
+      "action": "Measure the extent of the fatigue region and the length from the hole surface to the fatigue boundary to characterize the damage.",
+      "sources": [
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     },
+     {
+      "action": "Disassemble the spar piece by removing the bolts attaching it to the center box assembly to facilitate a detailed examination of the fracture features.",
+      "sources": [
+       "ntsb_18-061:p4:t4"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p18:t0",
+      "report": "ntsb_18-061",
+      "page": 18,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p3:t3",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p4:t4",
+      "report": "ntsb_18-061",
+      "page": 4,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_24-013_fig04",
+   "tags": [
+    "overstress",
+    "photo"
+   ],
+   "latency_ms": 14227.8,
+   "correct": false,
+   "expected": "overstress",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": false,
+   "n_citations": 12,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 14.1,
+   "answer": {
+    "what_is_wrong": "The part suffered a mixed-mode failure characterized by a fatigue region transitioning to final overload, with beach marks and striations indicating progressive crack growth originating near the shoulder fillet or hole surface [ntsb_18-061:p7:t4, ntsb_18-061:p5:t5, ntsb_18-061:p3:t2]. Ratchet marks were observed, confirming multiple fatigue origins within the stress concentration areas such as the corner radius or chamfer [ntsb_18-061:p7:t5, ntsb_18-061:p5:t5].",
+    "what_to_do": [
+     {
+      "action": "Replace the component immediately as it has failed due to fatigue crack growth.",
+      "sources": [
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p5:t5"
+      ],
+      "general": true
+     },
+     {
+      "action": "Inspect all similar components for early-stage fatigue cracks, specifically checking the shoulder fillet, hole edges, and corner radii where stress concentrations exist.",
+      "sources": [
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p5:t5",
+       "ntsb_18-061:p3:t2",
+       "ntsb_18-061:p7:t5"
+      ],
+      "general": true
+     },
+     {
+      "action": "Review design features to reduce stress concentrations at fillets and holes to prevent future fatigue initiation.",
+      "sources": [
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p5:t5"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p7:t5",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_24-013_fig05",
+   "tags": [
+    "overstress",
+    "photo"
+   ],
+   "latency_ms": 13514.8,
+   "correct": false,
+   "expected": "overstress",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": false,
+   "n_citations": 11,
+   "n_invalid": 1,
+   "grounded_actions": 2,
+   "n_actions": 3,
+   "model_seconds": 13.4,
+   "answer": {
+    "what_is_wrong": "The part failed due to fatigue originating from multiple sites at the corner radius between the hole bore and the main spar lower surface, as indicated by ratchet marks and striations [ntsb_18-061:p7:t5, ntsb_18-061:p5:t5, ntsb_18-061:p7:t4]. The fracture surface exhibited smooth features with curving crack arrest lines consistent with fatigue propagation [ntsb_18-061:p5:t5, ntsb_18-061:p7:t4].",
+    "what_to_do": [
+     {
+      "action": "Replace the component immediately as it has suffered a fatigue fracture.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Inspect similar components for multiple fatigue origins at hole corner radii and chamfers.",
+      "sources": [
+       "ntsb_18-061:p7:t5",
+       "ntsb_18-061:p5:t5",
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": false
+     },
+     {
+      "action": "Review design or manufacturing processes to mitigate stress concentrations at hole intersections with spar surfaces.",
+      "sources": [
+       "ntsb_18-061:p5:t5",
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": false
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t5",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t3",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t6",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_16-006_fig01",
+   "tags": [
+    "heat_damage",
+    "photo"
+   ],
+   "latency_ms": 9269.0,
+   "correct": false,
+   "expected": "heat_damage",
+   "predicted": "corrosion",
+   "look_mode": "corrosion",
+   "report_hit": false,
+   "n_citations": 2,
+   "n_invalid": 2,
+   "grounded_actions": 0,
+   "n_actions": 1,
+   "model_seconds": 9.1,
+   "answer": {
+    "what_is_wrong": "The flexible cable assembly exhibits significant discoloration, surface oxidation, and corrosion at the input end connector base and surrounding the output end sheathing [user_report].",
+    "what_to_do": [
+     {
+      "action": "Replace the flexible cable assembly immediately.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [],
+    "covered_by_reports": false
+   }
+  },
+  {
+   "id": "ntsb_16-006_fig02",
+   "tags": [
+    "heat_damage",
+    "photo"
+   ],
+   "latency_ms": 12444.2,
+   "correct": false,
+   "expected": "heat_damage",
+   "predicted": "corrosion",
+   "look_mode": "corrosion",
+   "report_hit": true,
+   "n_citations": 6,
+   "n_invalid": 4,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 12.3,
+   "answer": {
+    "what_is_wrong": "The housing exhibits severe corrosion and oxidation with flaking and pitting, while the lock coil is heavily corroded with rust-colored discoloration and loss of structural integrity [vision_step]. Additionally, corrosion was observed on the control tube in the area of the lock mechanism [ntsb_16-006:p4:t5].",
+    "what_to_do": [
+     {
+      "action": "Replace the corroded housing, lock coil, and control tube immediately.",
+      "sources": [
+       "ntsb_16-006:p4:t5"
+      ],
+      "general": true
+     },
+     {
+      "action": "Inspect the cable and conduit for damage due to proximity to corroded components.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Verify the integrity of the swivel tube and output rod, noting minor surface staining.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_16-006:p4:t5",
+      "report": "ntsb_16-006",
+      "page": 4,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_16-006_fig05",
+   "tags": [
+    "heat_damage",
+    "photo"
+   ],
+   "latency_ms": 9515.9,
+   "correct": false,
+   "expected": "heat_damage",
+   "predicted": "corrosion",
+   "look_mode": "corrosion",
+   "report_hit": false,
+   "n_citations": 3,
+   "n_invalid": 3,
+   "grounded_actions": 0,
+   "n_actions": 2,
+   "model_seconds": 9.4,
+   "answer": {
+    "what_is_wrong": "The part exhibits severe surface rust and oxidation across the entire visible length of the coil spring, with greenish-white corrosion products concentrated at the shaft interface [user_report]. The corrosion pattern is consistent with long-term exposure to a moisture and/or salt environment [user_report].",
+    "what_to_do": [
+     {
+      "action": "Replace the corroded lock coil spring and the tubular shaft assembly.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Inspect the pawl mechanism for integrity, noting it may be partially obscured by corrosion.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [],
+    "covered_by_reports": false
+   }
+  },
+  {
+   "id": "ntsb_16-006_fig06",
+   "tags": [
+    "heat_damage",
+    "photo"
+   ],
+   "latency_ms": 7610.3,
+   "correct": false,
+   "expected": "heat_damage",
+   "predicted": "corrosion",
+   "look_mode": "corrosion",
+   "report_hit": false,
+   "n_citations": 2,
+   "n_invalid": 2,
+   "grounded_actions": 0,
+   "n_actions": 1,
+   "model_seconds": 7.5,
+   "answer": {
+    "what_is_wrong": "The component exhibits severe surface rust and oxidation across its entire visible length, along with localized corrosion product buildup on the left end [vision_step].",
+    "what_to_do": [
+     {
+      "action": "Replace the helical coil spring immediately due to severe corrosion that compromises structural integrity.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [],
+    "covered_by_reports": false
+   }
+  },
+  {
+   "id": "ntsb_16-006_fig08",
+   "tags": [
+    "heat_damage",
+    "photo"
+   ],
+   "latency_ms": 13488.9,
+   "correct": false,
+   "expected": "heat_damage",
+   "predicted": "fatigue",
+   "look_mode": "corrosion",
+   "report_hit": false,
+   "n_citations": 7,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 13.4,
+   "answer": {
+    "what_is_wrong": "The part exhibits white crystalline deposits and rust staining consistent with corrosion, but the primary failure mechanism is fatigue indicated by the absence of plastic deformation and the presence of smooth fracture features with curving crack arrest lines and ratchet marks [ntsb_18-061:p3:t2, ntsb_18-061:p7:t4, ntsb_18-061:p5:t5]. Fatigue crack origins were located within the corner radius between the hole bore and the main spar lower surface, obscured by deposits and rubbing [ntsb_18-061:p3:t2, ntsb_18-061:p7:t4, ntsb_18-061:p5:t5].",
+    "what_to_do": [
+     {
+      "action": "Inspect the shaft surface for corrosion deposits and clean them to reveal underlying fracture features.",
+      "sources": [
+       "ntsb_18-061:p3:t2"
+      ],
+      "general": true
+     },
+     {
+      "action": "Examine the clamp points and swivel tube junctions for localized encrustation that may have obscured crack origins.",
+      "sources": [
+       "ntsb_18-061:p3:t2"
+      ],
+      "general": true
+     },
+     {
+      "action": "Replace the component if fatigue cracks are confirmed at the hole bore or lower surface corner radius.",
+      "sources": [
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p5:t5"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  }
+ ]
+}
