@@ -43,7 +43,9 @@ def _evaluators() -> dict[str, ComponentEval]:
     from .drawing_eval import DrawingEval  # each component's evaluator registers here
     from .retrieval_eval import RetrievalEval
     from .router_eval import RouterEval
-    return {e.component: e for e in (RouterEval(), DrawingEval(), RetrievalEval())}
+    from .diagnosis_eval import DiagnosisEval, ReportQAEval
+    return {e.component: e for e in (RouterEval(), DrawingEval(), RetrievalEval(),
+                                     DiagnosisEval(), ReportQAEval())}
 
 
 def run(component: str, version: str, n: int | None = None, seed: int = 0,

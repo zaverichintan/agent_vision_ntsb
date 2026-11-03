@@ -1,21 +1,18 @@
 """The agent: route each attachment, run the matching pipeline, trace every step.
 
-Drawing extraction is real; question answering and damage diagnosis are still stubs.
+All three pipelines are real: drawing extraction, damage diagnosis, report questions.
 """
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Callable
 
-from .registry import DEFAULT_DRAWING_EXTRACTOR, DEFAULT_ROUTER, DRAWING_EXTRACTORS, ROUTERS
+from .registry import (DEFAULT_DIAGNOSER, DEFAULT_DRAWING_EXTRACTOR, DEFAULT_ROUTER, DIAGNOSERS,
+                       DRAWING_EXTRACTORS, ROUTERS)
 from .router import Route
 from .tracing import Tracer
 
 Pipeline = Callable[[str | None, Path | None], dict]
-
-
-def _not_built(name: str) -> Pipeline:
-    return lambda text, file: {"status": "not_built", "pipeline": name}
 
 
 def _out_of_scope(text: str | None, file: Path | None) -> dict:
@@ -34,9 +31,11 @@ class Agent:
         self.router = ROUTERS[router_version]()
         self.drawing_version = drawing_version
         self._extractor = None  # built on first use, so routing works without a model server
+        self._answerer = None
+        self.diagnoser_version = DEFAULT_DIAGNOSER
         self.pipelines = {
-            Route.QUESTION: _not_built("report_qa"),
-            Route.DAMAGE_PHOTO: _not_built("damage_diagnosis"),
+            Route.QUESTION: self._answer_question,
+            Route.DAMAGE_PHOTO: self._diagnose,
             Route.DRAWING: self._extract_drawing,
             Route.OUT_OF_SCOPE: _out_of_scope,
         } | (pipelines or {})
@@ -67,3 +66,24 @@ class Agent:
                 results.append({"file": file.name if file else None, "route": decision.route.value, **out})
             req.output = results
             return {"trace_id": req.trace_id, "results": results}
+
+    def _get_answerer(self):
+        if self._answerer is None:
+            self._answerer = DIAGNOSERS[self.diagnoser_version]()
+        return self._answerer
+
+    def _diagnose(self, text: str | None, file: Path | None) -> dict:
+        image = file
+        if file is not None and file.suffix.lower() == ".pdf":  # a photo saved as PDF: use page 1
+            import pymupdf
+            image = Path("artifacts/tmp") / f"{file.stem}_page1.png"  # never write next to user files
+            image.parent.mkdir(parents=True, exist_ok=True)
+            pymupdf.open(file)[0].get_pixmap(dpi=150).save(image)
+        out, calls = self._get_answerer().diagnose(image, text)
+        return {"status": "ok", "diagnoser": self._answerer.describe(), "diagnosis": out,
+                "model_calls": calls}
+
+    def _answer_question(self, text: str | None, file: Path | None) -> dict:
+        out, calls = self._get_answerer().answer_question(text or "")
+        return {"status": "ok", "diagnoser": self._answerer.describe(), "answer": out,
+                "model_calls": calls}
