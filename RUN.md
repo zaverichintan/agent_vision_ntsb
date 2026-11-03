@@ -147,6 +147,8 @@ component, version, inputs, outputs, latency and error. Traces are stored in `tr
 
 ## 8. Validating a new version
 
+![How the evaluation works](docs/evaluation.svg)
+
 Each component has named versions in `src/docagent/registry.py`:
 
 | component           | versions                                            | test set                                       |
