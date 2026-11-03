@@ -42,6 +42,13 @@ Characteristic = Literal[
 ]
 
 
+GROUP = {"diameter": "size", "linear_dimension": "size", "radius": "size", "angle": "size",
+         "feature_control_frame": "frame",
+         "datum_feature": "label", "datum_target": "label", "between_points_label": "label",
+         "slope": "ratio", "conical_taper": "ratio",
+         "note": "text", "title_block": "text"}
+
+
 class DrawingValue(BaseModel):
     id: str
     page: int

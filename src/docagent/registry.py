@@ -22,6 +22,9 @@ DRAWING_EXTRACTORS = {
     "v0_qwen35": lambda: TileExtractor(version="v0_qwen35", model="qwen3.5:latest"),
     # 3.8B: small baseline that also runs (slowly) on the 4 GB laptop GPU
     "v0_qwen25vl3b": lambda: TileExtractor(version="v0_qwen25vl3b", model="qwen2.5vl:3b"),
+    # v1: notes/title block from the PDF text layer + merge fragments/duplicates + GD&T symbol guide
+    "v1_qwen35": lambda: TileExtractor(version="v1_qwen35", model="qwen3.5:latest", text_layer=True,
+                                       merge=True, symbol_guide=True),
 }
 
 DEFAULT_DRAWING_EXTRACTOR = "v0_qwen35"

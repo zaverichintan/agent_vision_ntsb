@@ -23,23 +23,18 @@ import re
 from difflib import SequenceMatcher
 from pathlib import Path
 
+from ..drawing_schema import GROUP
 from ..registry import DRAWING_EXTRACTORS
 
 MAX_DIST_PT = 120
 MISREAD_DIST_PT = 60
-
-GROUP = {"diameter": "size", "linear_dimension": "size", "radius": "size", "angle": "size",
-         "feature_control_frame": "frame",
-         "datum_feature": "label", "datum_target": "label", "between_points_label": "label",
-         "slope": "ratio", "conical_taper": "ratio",
-         "note": "text", "title_block": "text"}
 
 
 def _num_eq(a, b) -> bool:
     return a is not None and b is not None and abs(a - b) <= 1e-6 * max(1.0, abs(b))
 
 
-def norm_text(s: str) -> str:
+def norm_text(s: str) -> str:  # also used by the extractor's merge step
     s = s.lower()
     for a, b in (("φ", "ø"), ("⌀", "ø"), ("−", "-"), ("–", "-"), ("|", " ")):
         s = s.replace(a, b)
@@ -166,6 +161,8 @@ class DrawingEval:
         extraction, calls = impl.extract(Path(case["file"]))
         key = json.loads(Path(case["key"]).read_text())
         s = score(extraction.model_dump(mode="json"), key)
+        post = next((c for c in calls if c.get("step") == "post"), {})
+        calls = [c for c in calls if "latency_s" in c]  # model calls only; "post" is not one
         model_seconds = round(sum(c["latency_s"] for c in calls if not c["cache_hit"]), 1)
         return {
             "key_status": "verified" if key["status"].startswith("verified") else "unverified",
@@ -176,7 +173,8 @@ class DrawingEval:
             "model_calls": {"n": len(calls), "cache_hits": sum(c["cache_hit"] for c in calls),
                             "model_seconds": model_seconds,
                             "errors": [c["error"] for c in calls if c["error"]],
-                            "truncated_tiles": sum(c.get("truncated", False) for c in calls)},
+                            "truncated_tiles": sum(c.get("truncated", False) for c in calls),
+                            "merged_away": post.get("merged_away", 0)},
             "prediction": extraction.model_dump(mode="json"),
         }
 

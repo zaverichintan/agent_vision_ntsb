@@ -20,3 +20,8 @@ Working log: what I did at each step, and why.
    - Failure-type descriptions: both prompts now say what each failure type looks like, in the reports' own terms,
      so oxidised and discoloured metal is no longer read as corrosion when it's heat damage.
    - "No damage" stands: if the vision step sees no damage, the answer step can't turn the part into a failure.
+
+   Drawing extractor:
+   - Notes and title blocks come straight from the PDF's text layer, so they're exact.
+   - Fragments and duplicates are removed: fragments like a lone "M", and near-duplicates from overlapping tiles.
+     These were the main cause of v0's low precision.
