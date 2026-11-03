@@ -1,0 +1,144 @@
+{"id": "question_00", "text": "Why did the left wing main spar fracture on the Piper PA-28R?", "file": null, "expected": "question", "tags": ["text_only"]}
+{"id": "question_01", "text": "What caused the fuel servo throttle arm to break?", "file": null, "expected": "question", "tags": ["text_only"]}
+{"id": "question_02", "text": "Was there any evidence of preexisting cracks on the throttle arm?", "file": null, "expected": "question", "tags": ["text_only"]}
+{"id": "question_03", "text": "How many landing cycles did the spar have at the time of the accident?", "file": null, "expected": "question", "tags": ["text_only"]}
+{"id": "question_04", "text": "What does birdcage deformation of a control cable indicate?", "file": null, "expected": "question", "tags": ["text_only"]}
+{"id": "question_05", "text": "Were the throttle and mixture controls damaged by fire?", "file": null, "expected": "question", "tags": ["text_only"]}
+{"id": "question_06", "text": "What material is the main spar made of?", "file": null, "expected": "question", "tags": ["text_only"]}
+{"id": "question_07", "text": "How do you recognise fatigue on a fracture surface?", "file": null, "expected": "question", "tags": ["text_only"]}
+{"id": "question_08", "text": "What should be inspected on wing spar attachment bolt holes?", "file": null, "expected": "question", "tags": ["text_only"]}
+{"id": "question_09", "text": "What does a position tolerance of 0.75 relative to datums A, B and C mean?", "file": null, "expected": "question", "tags": ["text_only"]}
+{"id": "question_10", "text": "what is overstress", "file": null, "expected": "question", "tags": ["text_only"]}
+{"id": "question_11", "text": "Summarise the findings of report 18-061.", "file": null, "expected": "question", "tags": ["text_only"]}
+{"id": "drawing_pdf_nist_ctc_01_asme1_rd", "text": null, "file": "data/drawings/nist_ctc_01_asme1_rd.pdf", "expected": "drawing", "tags": ["drawing_pdf"]}
+{"id": "drawing_png_nist_ctc_01_asme1_rd_p001", "text": null, "file": "artifacts/parsed/nist_ctc_01_asme1_rd/pages/p001.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ctc_01_asme1_rd_p001", "text": null, "file": "artifacts/eval/router/nist_ctc_01_asme1_rd_p001_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_pdf_nist_ctc_02_asme1_rc", "text": null, "file": "data/drawings/nist_ctc_02_asme1_rc.pdf", "expected": "drawing", "tags": ["drawing_pdf"]}
+{"id": "drawing_png_nist_ctc_02_asme1_rc_p001", "text": null, "file": "artifacts/parsed/nist_ctc_02_asme1_rc/pages/p001.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ctc_02_asme1_rc_p001", "text": null, "file": "artifacts/eval/router/nist_ctc_02_asme1_rc_p001_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ctc_02_asme1_rc_p002", "text": null, "file": "artifacts/parsed/nist_ctc_02_asme1_rc/pages/p002.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ctc_02_asme1_rc_p002", "text": null, "file": "artifacts/eval/router/nist_ctc_02_asme1_rc_p002_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ctc_02_asme1_rc_p003", "text": null, "file": "artifacts/parsed/nist_ctc_02_asme1_rc/pages/p003.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ctc_02_asme1_rc_p003", "text": null, "file": "artifacts/eval/router/nist_ctc_02_asme1_rc_p003_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_pdf_nist_ctc_03_asme1_rc", "text": null, "file": "data/drawings/nist_ctc_03_asme1_rc.pdf", "expected": "drawing", "tags": ["drawing_pdf"]}
+{"id": "drawing_png_nist_ctc_03_asme1_rc_p001", "text": null, "file": "artifacts/parsed/nist_ctc_03_asme1_rc/pages/p001.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ctc_03_asme1_rc_p001", "text": null, "file": "artifacts/eval/router/nist_ctc_03_asme1_rc_p001_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_pdf_nist_ctc_04_asme1_rd", "text": null, "file": "data/drawings/nist_ctc_04_asme1_rd.pdf", "expected": "drawing", "tags": ["drawing_pdf"]}
+{"id": "drawing_png_nist_ctc_04_asme1_rd_p001", "text": null, "file": "artifacts/parsed/nist_ctc_04_asme1_rd/pages/p001.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ctc_04_asme1_rd_p001", "text": null, "file": "artifacts/eval/router/nist_ctc_04_asme1_rd_p001_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_pdf_nist_ctc_05_asme1_rd", "text": null, "file": "data/drawings/nist_ctc_05_asme1_rd.pdf", "expected": "drawing", "tags": ["drawing_pdf"]}
+{"id": "drawing_png_nist_ctc_05_asme1_rd_p001", "text": null, "file": "artifacts/parsed/nist_ctc_05_asme1_rd/pages/p001.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ctc_05_asme1_rd_p001", "text": null, "file": "artifacts/eval/router/nist_ctc_05_asme1_rd_p001_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ctc_05_asme1_rd_p002", "text": null, "file": "artifacts/parsed/nist_ctc_05_asme1_rd/pages/p002.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ctc_05_asme1_rd_p002", "text": null, "file": "artifacts/eval/router/nist_ctc_05_asme1_rd_p002_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_pdf_nist_ftc_06_asme1_rd", "text": null, "file": "data/drawings/nist_ftc_06_asme1_rd.pdf", "expected": "drawing", "tags": ["drawing_pdf"]}
+{"id": "drawing_png_nist_ftc_06_asme1_rd_p001", "text": null, "file": "artifacts/parsed/nist_ftc_06_asme1_rd/pages/p001.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_06_asme1_rd_p001", "text": null, "file": "artifacts/eval/router/nist_ftc_06_asme1_rd_p001_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_06_asme1_rd_p002", "text": null, "file": "artifacts/parsed/nist_ftc_06_asme1_rd/pages/p002.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_06_asme1_rd_p002", "text": null, "file": "artifacts/eval/router/nist_ftc_06_asme1_rd_p002_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_06_asme1_rd_p003", "text": null, "file": "artifacts/parsed/nist_ftc_06_asme1_rd/pages/p003.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_06_asme1_rd_p003", "text": null, "file": "artifacts/eval/router/nist_ftc_06_asme1_rd_p003_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_pdf_nist_ftc_07_asme1_rd", "text": null, "file": "data/drawings/nist_ftc_07_asme1_rd.pdf", "expected": "drawing", "tags": ["drawing_pdf"]}
+{"id": "drawing_png_nist_ftc_07_asme1_rd_p001", "text": null, "file": "artifacts/parsed/nist_ftc_07_asme1_rd/pages/p001.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_07_asme1_rd_p001", "text": null, "file": "artifacts/eval/router/nist_ftc_07_asme1_rd_p001_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_07_asme1_rd_p002", "text": null, "file": "artifacts/parsed/nist_ftc_07_asme1_rd/pages/p002.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_07_asme1_rd_p002", "text": null, "file": "artifacts/eval/router/nist_ftc_07_asme1_rd_p002_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_07_asme1_rd_p003", "text": null, "file": "artifacts/parsed/nist_ftc_07_asme1_rd/pages/p003.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_07_asme1_rd_p003", "text": null, "file": "artifacts/eval/router/nist_ftc_07_asme1_rd_p003_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_07_asme1_rd_p004", "text": null, "file": "artifacts/parsed/nist_ftc_07_asme1_rd/pages/p004.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_07_asme1_rd_p004", "text": null, "file": "artifacts/eval/router/nist_ftc_07_asme1_rd_p004_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_pdf_nist_ftc_08_asme1_rc", "text": null, "file": "data/drawings/nist_ftc_08_asme1_rc.pdf", "expected": "drawing", "tags": ["drawing_pdf"]}
+{"id": "drawing_png_nist_ftc_08_asme1_rc_p001", "text": null, "file": "artifacts/parsed/nist_ftc_08_asme1_rc/pages/p001.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_08_asme1_rc_p001", "text": null, "file": "artifacts/eval/router/nist_ftc_08_asme1_rc_p001_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_08_asme1_rc_p002", "text": null, "file": "artifacts/parsed/nist_ftc_08_asme1_rc/pages/p002.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_08_asme1_rc_p002", "text": null, "file": "artifacts/eval/router/nist_ftc_08_asme1_rc_p002_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_08_asme1_rc_p003", "text": null, "file": "artifacts/parsed/nist_ftc_08_asme1_rc/pages/p003.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_08_asme1_rc_p003", "text": null, "file": "artifacts/eval/router/nist_ftc_08_asme1_rc_p003_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_08_asme1_rc_p004", "text": null, "file": "artifacts/parsed/nist_ftc_08_asme1_rc/pages/p004.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_08_asme1_rc_p004", "text": null, "file": "artifacts/eval/router/nist_ftc_08_asme1_rc_p004_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_pdf_nist_ftc_09_asme1_rd", "text": null, "file": "data/drawings/nist_ftc_09_asme1_rd.pdf", "expected": "drawing", "tags": ["drawing_pdf"]}
+{"id": "drawing_png_nist_ftc_09_asme1_rd_p001", "text": null, "file": "artifacts/parsed/nist_ftc_09_asme1_rd/pages/p001.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_09_asme1_rd_p001", "text": null, "file": "artifacts/eval/router/nist_ftc_09_asme1_rd_p001_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_09_asme1_rd_p002", "text": null, "file": "artifacts/parsed/nist_ftc_09_asme1_rd/pages/p002.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_09_asme1_rd_p002", "text": null, "file": "artifacts/eval/router/nist_ftc_09_asme1_rd_p002_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_09_asme1_rd_p003", "text": null, "file": "artifacts/parsed/nist_ftc_09_asme1_rd/pages/p003.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_09_asme1_rd_p003", "text": null, "file": "artifacts/eval/router/nist_ftc_09_asme1_rd_p003_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_09_asme1_rd_p004", "text": null, "file": "artifacts/parsed/nist_ftc_09_asme1_rd/pages/p004.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_09_asme1_rd_p004", "text": null, "file": "artifacts/eval/router/nist_ftc_09_asme1_rd_p004_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_pdf_nist_ftc_10_asme1_rb", "text": null, "file": "data/drawings/nist_ftc_10_asme1_rb.pdf", "expected": "drawing", "tags": ["drawing_pdf"]}
+{"id": "drawing_png_nist_ftc_10_asme1_rb_p001", "text": null, "file": "artifacts/parsed/nist_ftc_10_asme1_rb/pages/p001.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_10_asme1_rb_p001", "text": null, "file": "artifacts/eval/router/nist_ftc_10_asme1_rb_p001_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_10_asme1_rb_p002", "text": null, "file": "artifacts/parsed/nist_ftc_10_asme1_rb/pages/p002.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_10_asme1_rb_p002", "text": null, "file": "artifacts/eval/router/nist_ftc_10_asme1_rb_p002_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_10_asme1_rb_p003", "text": null, "file": "artifacts/parsed/nist_ftc_10_asme1_rb/pages/p003.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_10_asme1_rb_p003", "text": null, "file": "artifacts/eval/router/nist_ftc_10_asme1_rb_p003_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_10_asme1_rb_p004", "text": null, "file": "artifacts/parsed/nist_ftc_10_asme1_rb/pages/p004.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_10_asme1_rb_p004", "text": null, "file": "artifacts/eval/router/nist_ftc_10_asme1_rb_p004_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_10_asme1_rb_p005", "text": null, "file": "artifacts/parsed/nist_ftc_10_asme1_rb/pages/p005.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_10_asme1_rb_p005", "text": null, "file": "artifacts/eval/router/nist_ftc_10_asme1_rb_p005_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_pdf_nist_ftc_11_asme1_rb", "text": null, "file": "data/drawings/nist_ftc_11_asme1_rb.pdf", "expected": "drawing", "tags": ["drawing_pdf"]}
+{"id": "drawing_png_nist_ftc_11_asme1_rb_p001", "text": null, "file": "artifacts/parsed/nist_ftc_11_asme1_rb/pages/p001.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_11_asme1_rb_p001", "text": null, "file": "artifacts/eval/router/nist_ftc_11_asme1_rb_p001_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "drawing_png_nist_ftc_11_asme1_rb_p002", "text": null, "file": "artifacts/parsed/nist_ftc_11_asme1_rb/pages/p002.png", "expected": "drawing", "tags": ["drawing_png"]}
+{"id": "drawing_jpg_nist_ftc_11_asme1_rb_p002", "text": null, "file": "artifacts/eval/router/nist_ftc_11_asme1_rb_p002_q40.jpg", "expected": "drawing", "tags": ["drawing_jpeg", "hard"]}
+{"id": "photo_ntsb_16-006_fig01", "text": null, "file": "artifacts/parsed/ntsb_16-006/figures/fig01_p006.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_16-006_fig02", "text": null, "file": "artifacts/parsed/ntsb_16-006/figures/fig02_p007.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_16-006_fig03", "text": null, "file": "artifacts/parsed/ntsb_16-006/figures/fig03_p008.png", "expected": "damage_photo", "tags": ["report_figure", "radiograph", "hard"]}
+{"id": "photo_ntsb_16-006_fig04", "text": null, "file": "artifacts/parsed/ntsb_16-006/figures/fig04_p009.png", "expected": "damage_photo", "tags": ["report_figure", "radiograph", "hard"]}
+{"id": "photo_ntsb_16-006_fig05", "text": null, "file": "artifacts/parsed/ntsb_16-006/figures/fig05_p009.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_16-006_fig06", "text": null, "file": "artifacts/parsed/ntsb_16-006/figures/fig06_p010.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_16-006_fig07", "text": null, "file": "artifacts/parsed/ntsb_16-006/figures/fig07_p010.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_16-006_fig08", "text": null, "file": "artifacts/parsed/ntsb_16-006/figures/fig08_p011.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_16-006_fig09", "text": null, "file": "artifacts/parsed/ntsb_16-006/figures/fig09_p012.png", "expected": "damage_photo", "tags": ["report_figure", "radiograph", "hard"]}
+{"id": "photo_ntsb_16-006_fig10", "text": null, "file": "artifacts/parsed/ntsb_16-006/figures/fig10_p013.png", "expected": "damage_photo", "tags": ["report_figure", "radiograph", "hard"]}
+{"id": "photo_ntsb_16-006_fig11", "text": null, "file": "artifacts/parsed/ntsb_16-006/figures/fig11_p013.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_16-006_fig12", "text": null, "file": "artifacts/parsed/ntsb_16-006/figures/fig12_p014.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "oos_report_pdf_ntsb_16-006", "text": null, "file": "data/reports/ntsb_16-006.pdf", "expected": "out_of_scope", "tags": ["report_pdf"]}
+{"id": "oos_textpage_ntsb_16-006_p002", "text": null, "file": "artifacts/eval/router/ntsb_16-006_textpage_p002.png", "expected": "out_of_scope", "tags": ["text_page_image", "hard"]}
+{"id": "oos_textpage_ntsb_16-006_p003", "text": null, "file": "artifacts/eval/router/ntsb_16-006_textpage_p003.png", "expected": "out_of_scope", "tags": ["text_page_image", "hard"]}
+{"id": "oos_textpage_ntsb_16-006_p004", "text": null, "file": "artifacts/eval/router/ntsb_16-006_textpage_p004.png", "expected": "out_of_scope", "tags": ["text_page_image", "hard"]}
+{"id": "photo_ntsb_18-061_fig01", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig01_p010.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig02", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig02_p011.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig03", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig03_p012.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig04", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig04_p012.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig05", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig05_p013.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig06", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig06_p014.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig07", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig07_p015.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig08", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig08_p016.png", "expected": "damage_photo", "tags": ["report_figure", "sem", "hard"]}
+{"id": "photo_ntsb_18-061_fig09", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig09_p017.png", "expected": "damage_photo", "tags": ["report_figure", "sem", "hard"]}
+{"id": "photo_ntsb_18-061_fig10", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig10_p018.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig11", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig11_p018.png", "expected": "damage_photo", "tags": ["report_figure", "sem", "hard"]}
+{"id": "photo_ntsb_18-061_fig12", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig12_p019.png", "expected": "damage_photo", "tags": ["report_figure", "sem", "hard"]}
+{"id": "photo_ntsb_18-061_fig13", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig13_p020.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig14", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig14_p021.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig15", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig15_p022.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig16", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig16_p023.png", "expected": "damage_photo", "tags": ["report_figure", "sem", "hard"]}
+{"id": "photo_ntsb_18-061_fig17", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig17_p024.png", "expected": "damage_photo", "tags": ["report_figure", "sem", "hard"]}
+{"id": "photo_ntsb_18-061_fig18", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig18_p025.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig19", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig19_p025.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig20", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig20_p026.png", "expected": "damage_photo", "tags": ["report_figure", "sem", "hard"]}
+{"id": "photo_ntsb_18-061_fig21", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig21_p027.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig22", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig22_p028.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig23", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig23_p029.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig24", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig24_p029.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig25", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig25_p030.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig26", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig26_p031.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig27", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig27_p031.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig28", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig28_p032.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_18-061_fig29", "text": null, "file": "artifacts/parsed/ntsb_18-061/figures/fig29_p033.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "oos_report_pdf_ntsb_18-061", "text": null, "file": "data/reports/ntsb_18-061.pdf", "expected": "out_of_scope", "tags": ["report_pdf"]}
+{"id": "oos_textpage_ntsb_18-061_p002", "text": null, "file": "artifacts/eval/router/ntsb_18-061_textpage_p002.png", "expected": "out_of_scope", "tags": ["text_page_image", "hard"]}
+{"id": "oos_textpage_ntsb_18-061_p003", "text": null, "file": "artifacts/eval/router/ntsb_18-061_textpage_p003.png", "expected": "out_of_scope", "tags": ["text_page_image", "hard"]}
+{"id": "oos_textpage_ntsb_18-061_p004", "text": null, "file": "artifacts/eval/router/ntsb_18-061_textpage_p004.png", "expected": "out_of_scope", "tags": ["text_page_image", "hard"]}
+{"id": "photo_ntsb_24-013_fig01", "text": null, "file": "artifacts/parsed/ntsb_24-013/figures/fig01_p004.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_24-013_fig02", "text": null, "file": "artifacts/parsed/ntsb_24-013/figures/fig02_p004.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_24-013_fig03", "text": null, "file": "artifacts/parsed/ntsb_24-013/figures/fig03_p005.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_24-013_fig04", "text": null, "file": "artifacts/parsed/ntsb_24-013/figures/fig04_p006.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "photo_ntsb_24-013_fig05", "text": null, "file": "artifacts/parsed/ntsb_24-013/figures/fig05_p006.png", "expected": "damage_photo", "tags": ["report_figure", "photo"]}
+{"id": "oos_report_pdf_ntsb_24-013", "text": null, "file": "data/reports/ntsb_24-013.pdf", "expected": "out_of_scope", "tags": ["report_pdf"]}
+{"id": "withtext_0_photo_ntsb_16-006_fig01", "text": "We found this part after the incident, what went wrong?", "file": "artifacts/parsed/ntsb_16-006/figures/fig01_p006.png", "expected": "damage_photo", "tags": ["report_figure", "photo", "with_text"]}
+{"id": "withtext_0_drawing_pdf_nist_ctc_01_asme1_rd", "text": "We found this part after the incident, what went wrong?", "file": "data/drawings/nist_ctc_01_asme1_rd.pdf", "expected": "drawing", "tags": ["drawing_pdf", "with_text"]}
+{"id": "withtext_1_photo_ntsb_16-006_fig01", "text": "Can you check this?", "file": "artifacts/parsed/ntsb_16-006/figures/fig01_p006.png", "expected": "damage_photo", "tags": ["report_figure", "photo", "with_text"]}
+{"id": "withtext_1_drawing_pdf_nist_ctc_01_asme1_rd", "text": "Can you check this?", "file": "data/drawings/nist_ctc_01_asme1_rd.pdf", "expected": "drawing", "tags": ["drawing_pdf", "with_text"]}
+{"id": "withtext_2_photo_ntsb_16-006_fig01", "text": "What is this?", "file": "artifacts/parsed/ntsb_16-006/figures/fig01_p006.png", "expected": "damage_photo", "tags": ["report_figure", "photo", "with_text"]}
+{"id": "withtext_2_drawing_pdf_nist_ctc_01_asme1_rd", "text": "What is this?", "file": "data/drawings/nist_ctc_01_asme1_rd.pdf", "expected": "drawing", "tags": ["drawing_pdf", "with_text"]}

@@ -130,8 +130,10 @@ def _figures_on_page(page: pymupdf.Page) -> list[Figure]:
     images = [pymupdf.Rect(i["bbox"]) for i in page.get_image_info()]
     groups: list[list[pymupdf.Rect]] = [[] for _ in captions]
     for r in images:
-        best = 0 if len(captions) == 1 else min(range(len(captions)),
-                                                 key=lambda i: _caption_distance(r, captions[i][2]))
+        if len(captions) == 1:
+            best = 0
+        else:
+            best = min(range(len(captions)), key=lambda i: _caption_distance(r, captions[i][2]))
         groups[best].append(r)
 
     figures, top = [], page.rect.y0

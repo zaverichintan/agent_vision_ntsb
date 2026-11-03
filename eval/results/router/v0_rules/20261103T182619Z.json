@@ -1,0 +1,1926 @@
+{
+ "component": "router",
+ "version": "v0_rules",
+ "created_at": "20261103T182619Z",
+ "dataset": "eval/datasets/router.jsonl",
+ "dataset_sha256": "2e2da3a7da3a047e",
+ "n": 144,
+ "seed": 0,
+ "metrics": {
+  "accuracy": 0.868,
+  "macro_f1": 0.812,
+  "per_class": {
+   "question": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 12
+   },
+   "damage_photo": {
+    "precision": 0.79,
+    "recall": 1.0,
+    "f1": 0.883,
+    "support": 49
+   },
+   "drawing": {
+    "precision": 0.91,
+    "recall": 0.824,
+    "f1": 0.865,
+    "support": 74
+   },
+   "out_of_scope": {
+    "precision": 1.0,
+    "recall": 0.333,
+    "f1": 0.5,
+    "support": 9
+   }
+  },
+  "per_tag_accuracy": {
+   "drawing_jpeg": 0.567,
+   "drawing_pdf": 1.0,
+   "drawing_png": 1.0,
+   "hard": 0.596,
+   "photo": 1.0,
+   "radiograph": 1.0,
+   "report_figure": 1.0,
+   "report_pdf": 1.0,
+   "sem": 1.0,
+   "text_only": 1.0,
+   "text_page_image": 0.0,
+   "with_text": 1.0
+  },
+  "confusion": {
+   "question": {
+    "question": 12,
+    "damage_photo": 0,
+    "drawing": 0,
+    "out_of_scope": 0,
+    "error": 0
+   },
+   "damage_photo": {
+    "question": 0,
+    "damage_photo": 49,
+    "drawing": 0,
+    "out_of_scope": 0,
+    "error": 0
+   },
+   "drawing": {
+    "question": 0,
+    "damage_photo": 13,
+    "drawing": 61,
+    "out_of_scope": 0,
+    "error": 0
+   },
+   "out_of_scope": {
+    "question": 0,
+    "damage_photo": 0,
+    "drawing": 6,
+    "out_of_scope": 3,
+    "error": 0
+   }
+  },
+  "errors": 0,
+  "latency_ms": {
+   "p50": 103.9,
+   "p95": 409.5
+  },
+  "expected_counts": {
+   "question": 12,
+   "drawing": 74,
+   "damage_photo": 49,
+   "out_of_scope": 9
+  }
+ },
+ "cases": [
+  {
+   "id": "question_00",
+   "tags": [
+    "text_only"
+   ],
+   "latency_ms": 0.2,
+   "expected": "question",
+   "predicted": "question",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "text only, no attachment"
+  },
+  {
+   "id": "question_01",
+   "tags": [
+    "text_only"
+   ],
+   "latency_ms": 0.0,
+   "expected": "question",
+   "predicted": "question",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "text only, no attachment"
+  },
+  {
+   "id": "question_02",
+   "tags": [
+    "text_only"
+   ],
+   "latency_ms": 0.0,
+   "expected": "question",
+   "predicted": "question",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "text only, no attachment"
+  },
+  {
+   "id": "question_03",
+   "tags": [
+    "text_only"
+   ],
+   "latency_ms": 0.0,
+   "expected": "question",
+   "predicted": "question",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "text only, no attachment"
+  },
+  {
+   "id": "question_04",
+   "tags": [
+    "text_only"
+   ],
+   "latency_ms": 0.0,
+   "expected": "question",
+   "predicted": "question",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "text only, no attachment"
+  },
+  {
+   "id": "question_05",
+   "tags": [
+    "text_only"
+   ],
+   "latency_ms": 0.0,
+   "expected": "question",
+   "predicted": "question",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "text only, no attachment"
+  },
+  {
+   "id": "question_06",
+   "tags": [
+    "text_only"
+   ],
+   "latency_ms": 0.0,
+   "expected": "question",
+   "predicted": "question",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "text only, no attachment"
+  },
+  {
+   "id": "question_07",
+   "tags": [
+    "text_only"
+   ],
+   "latency_ms": 0.0,
+   "expected": "question",
+   "predicted": "question",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "text only, no attachment"
+  },
+  {
+   "id": "question_08",
+   "tags": [
+    "text_only"
+   ],
+   "latency_ms": 0.0,
+   "expected": "question",
+   "predicted": "question",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "text only, no attachment"
+  },
+  {
+   "id": "question_09",
+   "tags": [
+    "text_only"
+   ],
+   "latency_ms": 0.0,
+   "expected": "question",
+   "predicted": "question",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "text only, no attachment"
+  },
+  {
+   "id": "question_10",
+   "tags": [
+    "text_only"
+   ],
+   "latency_ms": 0.0,
+   "expected": "question",
+   "predicted": "question",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "text only, no attachment"
+  },
+  {
+   "id": "question_11",
+   "tags": [
+    "text_only"
+   ],
+   "latency_ms": 0.0,
+   "expected": "question",
+   "predicted": "question",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "text only, no attachment"
+  },
+  {
+   "id": "drawing_pdf_nist_ctc_01_asme1_rd",
+   "tags": [
+    "drawing_pdf"
+   ],
+   "latency_ms": 229.3,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.95,
+   "reason": "vector PDF: median 1797 paths/page, no raster images"
+  },
+  {
+   "id": "drawing_png_nist_ctc_01_asme1_rd_p001",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 340.6,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.866,
+   "reason": "image file: top-4 colour share 0.957 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ctc_01_asme1_rd_p001",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 61.9,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.533,
+   "reason": "image file: top-4 colour share 0.823 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_pdf_nist_ctc_02_asme1_rc",
+   "tags": [
+    "drawing_pdf"
+   ],
+   "latency_ms": 597.2,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.95,
+   "reason": "vector PDF: median 1277 paths/page, no raster images"
+  },
+  {
+   "id": "drawing_png_nist_ctc_02_asme1_rc_p001",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 224.6,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.841,
+   "reason": "image file: top-4 colour share 0.946 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ctc_02_asme1_rc_p001",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 89.8,
+   "expected": "drawing",
+   "predicted": "damage_photo",
+   "correct": false,
+   "confidence": 0.64,
+   "reason": "image file: top-4 colour share 0.754 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "drawing_png_nist_ctc_02_asme1_rc_p002",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 179.0,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.867,
+   "reason": "image file: top-4 colour share 0.957 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ctc_02_asme1_rc_p002",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 86.9,
+   "expected": "drawing",
+   "predicted": "damage_photo",
+   "correct": false,
+   "confidence": 0.54,
+   "reason": "image file: top-4 colour share 0.794 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "drawing_png_nist_ctc_02_asme1_rc_p003",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 184.5,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.829,
+   "reason": "image file: top-4 colour share 0.942 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ctc_02_asme1_rc_p003",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 91.0,
+   "expected": "drawing",
+   "predicted": "damage_photo",
+   "correct": false,
+   "confidence": 0.682,
+   "reason": "image file: top-4 colour share 0.737 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "drawing_pdf_nist_ctc_03_asme1_rc",
+   "tags": [
+    "drawing_pdf"
+   ],
+   "latency_ms": 278.4,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.95,
+   "reason": "vector PDF: median 4049 paths/page, no raster images"
+  },
+  {
+   "id": "drawing_png_nist_ctc_03_asme1_rc_p001",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 177.5,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.865,
+   "reason": "image file: top-4 colour share 0.956 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ctc_03_asme1_rc_p001",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 74.3,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.596,
+   "reason": "image file: top-4 colour share 0.848 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_pdf_nist_ctc_04_asme1_rd",
+   "tags": [
+    "drawing_pdf"
+   ],
+   "latency_ms": 115.3,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.95,
+   "reason": "vector PDF: median 1217 paths/page, no raster images"
+  },
+  {
+   "id": "drawing_png_nist_ctc_04_asme1_rd_p001",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 163.1,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.837,
+   "reason": "image file: top-4 colour share 0.945 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ctc_04_asme1_rd_p001",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 77.0,
+   "expected": "drawing",
+   "predicted": "damage_photo",
+   "correct": false,
+   "confidence": 0.662,
+   "reason": "image file: top-4 colour share 0.745 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "drawing_pdf_nist_ctc_05_asme1_rd",
+   "tags": [
+    "drawing_pdf"
+   ],
+   "latency_ms": 227.8,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.95,
+   "reason": "vector PDF: median 2320 paths/page, no raster images"
+  },
+  {
+   "id": "drawing_png_nist_ctc_05_asme1_rd_p001",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 223.9,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.822,
+   "reason": "image file: top-4 colour share 0.939 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ctc_05_asme1_rd_p001",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 73.7,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.549,
+   "reason": "image file: top-4 colour share 0.829 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_png_nist_ctc_05_asme1_rd_p002",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 145.9,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.851,
+   "reason": "image file: top-4 colour share 0.950 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ctc_05_asme1_rd_p002",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 73.5,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.563,
+   "reason": "image file: top-4 colour share 0.835 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_pdf_nist_ftc_06_asme1_rd",
+   "tags": [
+    "drawing_pdf"
+   ],
+   "latency_ms": 409.5,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.95,
+   "reason": "vector PDF: median 1264 paths/page, no raster images"
+  },
+  {
+   "id": "drawing_png_nist_ftc_06_asme1_rd_p001",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 160.2,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.864,
+   "reason": "image file: top-4 colour share 0.956 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_06_asme1_rd_p001",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 79.0,
+   "expected": "drawing",
+   "predicted": "damage_photo",
+   "correct": false,
+   "confidence": 0.595,
+   "reason": "image file: top-4 colour share 0.772 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "drawing_png_nist_ftc_06_asme1_rd_p002",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 151.4,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.872,
+   "reason": "image file: top-4 colour share 0.959 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_06_asme1_rd_p002",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 71.4,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.612,
+   "reason": "image file: top-4 colour share 0.855 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_png_nist_ftc_06_asme1_rd_p003",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 141.4,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.911,
+   "reason": "image file: top-4 colour share 0.975 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_06_asme1_rd_p003",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 65.3,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.591,
+   "reason": "image file: top-4 colour share 0.846 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_pdf_nist_ftc_07_asme1_rd",
+   "tags": [
+    "drawing_pdf"
+   ],
+   "latency_ms": 891.5,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.95,
+   "reason": "vector PDF: median 568 paths/page, no raster images"
+  },
+  {
+   "id": "drawing_png_nist_ftc_07_asme1_rd_p001",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 181.9,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.882,
+   "reason": "image file: top-4 colour share 0.963 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_07_asme1_rd_p001",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 91.2,
+   "expected": "drawing",
+   "predicted": "damage_photo",
+   "correct": false,
+   "confidence": 0.639,
+   "reason": "image file: top-4 colour share 0.754 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "drawing_png_nist_ftc_07_asme1_rd_p002",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 177.1,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.885,
+   "reason": "image file: top-4 colour share 0.964 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_07_asme1_rd_p002",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 96.5,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.521,
+   "reason": "image file: top-4 colour share 0.818 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_png_nist_ftc_07_asme1_rd_p003",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 167.3,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.898,
+   "reason": "image file: top-4 colour share 0.969 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_07_asme1_rd_p003",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 80.4,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.677,
+   "reason": "image file: top-4 colour share 0.881 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_png_nist_ftc_07_asme1_rd_p004",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 261.9,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.901,
+   "reason": "image file: top-4 colour share 0.970 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_07_asme1_rd_p004",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 101.7,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.616,
+   "reason": "image file: top-4 colour share 0.857 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_pdf_nist_ftc_08_asme1_rc",
+   "tags": [
+    "drawing_pdf"
+   ],
+   "latency_ms": 1024.6,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.95,
+   "reason": "vector PDF: median 2679 paths/page, no raster images"
+  },
+  {
+   "id": "drawing_png_nist_ftc_08_asme1_rc_p001",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 366.5,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.812,
+   "reason": "image file: top-4 colour share 0.935 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_08_asme1_rc_p001",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 146.0,
+   "expected": "drawing",
+   "predicted": "damage_photo",
+   "correct": false,
+   "confidence": 0.7,
+   "reason": "image file: top-4 colour share 0.730 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "drawing_png_nist_ftc_08_asme1_rc_p002",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 330.6,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.819,
+   "reason": "image file: top-4 colour share 0.937 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_08_asme1_rc_p002",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 146.3,
+   "expected": "drawing",
+   "predicted": "damage_photo",
+   "correct": false,
+   "confidence": 0.638,
+   "reason": "image file: top-4 colour share 0.755 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "drawing_png_nist_ftc_08_asme1_rc_p003",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 347.7,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.831,
+   "reason": "image file: top-4 colour share 0.942 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_08_asme1_rc_p003",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 122.1,
+   "expected": "drawing",
+   "predicted": "damage_photo",
+   "correct": false,
+   "confidence": 0.578,
+   "reason": "image file: top-4 colour share 0.779 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "drawing_png_nist_ftc_08_asme1_rc_p004",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 332.4,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.787,
+   "reason": "image file: top-4 colour share 0.925 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_08_asme1_rc_p004",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 141.4,
+   "expected": "drawing",
+   "predicted": "damage_photo",
+   "correct": false,
+   "confidence": 0.653,
+   "reason": "image file: top-4 colour share 0.749 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "drawing_pdf_nist_ftc_09_asme1_rd",
+   "tags": [
+    "drawing_pdf"
+   ],
+   "latency_ms": 1661.1,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.95,
+   "reason": "vector PDF: median 5238 paths/page, no raster images"
+  },
+  {
+   "id": "drawing_png_nist_ftc_09_asme1_rd_p001",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 343.8,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.833,
+   "reason": "image file: top-4 colour share 0.943 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_09_asme1_rd_p001",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 150.0,
+   "expected": "drawing",
+   "predicted": "damage_photo",
+   "correct": false,
+   "confidence": 0.582,
+   "reason": "image file: top-4 colour share 0.777 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "drawing_png_nist_ftc_09_asme1_rd_p002",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 410.6,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.866,
+   "reason": "image file: top-4 colour share 0.957 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_09_asme1_rd_p002",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 165.5,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.574,
+   "reason": "image file: top-4 colour share 0.840 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_png_nist_ftc_09_asme1_rd_p003",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 296.9,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.758,
+   "reason": "image file: top-4 colour share 0.913 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_09_asme1_rd_p003",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 124.6,
+   "expected": "drawing",
+   "predicted": "damage_photo",
+   "correct": false,
+   "confidence": 0.645,
+   "reason": "image file: top-4 colour share 0.752 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "drawing_png_nist_ftc_09_asme1_rd_p004",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 299.3,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.848,
+   "reason": "image file: top-4 colour share 0.949 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_09_asme1_rd_p004",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 107.3,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.526,
+   "reason": "image file: top-4 colour share 0.821 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_pdf_nist_ftc_10_asme1_rb",
+   "tags": [
+    "drawing_pdf"
+   ],
+   "latency_ms": 1769.0,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.95,
+   "reason": "vector PDF: median 2273 paths/page, no raster images"
+  },
+  {
+   "id": "drawing_png_nist_ftc_10_asme1_rb_p001",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 409.7,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.75,
+   "reason": "image file: top-4 colour share 0.910 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_10_asme1_rb_p001",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 165.1,
+   "expected": "drawing",
+   "predicted": "damage_photo",
+   "correct": false,
+   "confidence": 0.577,
+   "reason": "image file: top-4 colour share 0.779 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "drawing_png_nist_ftc_10_asme1_rb_p002",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 360.0,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.851,
+   "reason": "image file: top-4 colour share 0.950 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_10_asme1_rb_p002",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 129.8,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.581,
+   "reason": "image file: top-4 colour share 0.843 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_png_nist_ftc_10_asme1_rb_p003",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 345.0,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.852,
+   "reason": "image file: top-4 colour share 0.951 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_10_asme1_rb_p003",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 137.6,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.609,
+   "reason": "image file: top-4 colour share 0.853 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_png_nist_ftc_10_asme1_rb_p004",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 318.8,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.917,
+   "reason": "image file: top-4 colour share 0.977 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_10_asme1_rb_p004",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 109.5,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.734,
+   "reason": "image file: top-4 colour share 0.904 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_png_nist_ftc_10_asme1_rb_p005",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 359.7,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.936,
+   "reason": "image file: top-4 colour share 0.984 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_10_asme1_rb_p005",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 118.5,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.836,
+   "reason": "image file: top-4 colour share 0.945 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_pdf_nist_ftc_11_asme1_rb",
+   "tags": [
+    "drawing_pdf"
+   ],
+   "latency_ms": 227.9,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.95,
+   "reason": "vector PDF: median 1370 paths/page, no raster images"
+  },
+  {
+   "id": "drawing_png_nist_ftc_11_asme1_rb_p001",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 326.9,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.798,
+   "reason": "image file: top-4 colour share 0.929 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_11_asme1_rb_p001",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 116.1,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.503,
+   "reason": "image file: top-4 colour share 0.811 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_png_nist_ftc_11_asme1_rb_p002",
+   "tags": [
+    "drawing_png"
+   ],
+   "latency_ms": 338.5,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.952,
+   "reason": "image file: top-4 colour share 0.991 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "drawing_jpg_nist_ftc_11_asme1_rb_p002",
+   "tags": [
+    "drawing_jpeg",
+    "hard"
+   ],
+   "latency_ms": 117.5,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.859,
+   "reason": "image file: top-4 colour share 0.953 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "photo_ntsb_16-006_fig01",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 76.8,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.203 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_16-006_fig02",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 90.2,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.244 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_16-006_fig03",
+   "tags": [
+    "report_figure",
+    "radiograph",
+    "hard"
+   ],
+   "latency_ms": 83.9,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 0.829,
+   "reason": "image file: top-4 colour share 0.678 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_16-006_fig04",
+   "tags": [
+    "report_figure",
+    "radiograph",
+    "hard"
+   ],
+   "latency_ms": 62.5,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 0.738,
+   "reason": "image file: top-4 colour share 0.715 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_16-006_fig05",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 60.0,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.134 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_16-006_fig06",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 53.5,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.192 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_16-006_fig07",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 51.5,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.152 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_16-006_fig08",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 96.3,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.180 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_16-006_fig09",
+   "tags": [
+    "report_figure",
+    "radiograph",
+    "hard"
+   ],
+   "latency_ms": 75.2,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.526 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_16-006_fig10",
+   "tags": [
+    "report_figure",
+    "radiograph",
+    "hard"
+   ],
+   "latency_ms": 56.3,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 0.949,
+   "reason": "image file: top-4 colour share 0.630 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_16-006_fig11",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 61.4,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.377 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_16-006_fig12",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 106.4,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.309 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "oos_report_pdf_ntsb_16-006",
+   "tags": [
+    "report_pdf"
+   ],
+   "latency_ms": 131.3,
+   "expected": "out_of_scope",
+   "predicted": "out_of_scope",
+   "correct": true,
+   "confidence": 0.8,
+   "reason": "text document: not a drawing and not a single photo"
+  },
+  {
+   "id": "oos_textpage_ntsb_16-006_p002",
+   "tags": [
+    "text_page_image",
+    "hard"
+   ],
+   "latency_ms": 87.2,
+   "expected": "out_of_scope",
+   "predicted": "drawing",
+   "correct": false,
+   "confidence": 0.729,
+   "reason": "image file: top-4 colour share 0.902 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "oos_textpage_ntsb_16-006_p003",
+   "tags": [
+    "text_page_image",
+    "hard"
+   ],
+   "latency_ms": 96.8,
+   "expected": "out_of_scope",
+   "predicted": "drawing",
+   "correct": false,
+   "confidence": 0.727,
+   "reason": "image file: top-4 colour share 0.901 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "oos_textpage_ntsb_16-006_p004",
+   "tags": [
+    "text_page_image",
+    "hard"
+   ],
+   "latency_ms": 90.1,
+   "expected": "out_of_scope",
+   "predicted": "drawing",
+   "correct": false,
+   "confidence": 0.749,
+   "reason": "image file: top-4 colour share 0.910 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig01",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 112.3,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.281 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig02",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 109.1,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.445 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig03",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 39.8,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.139 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig04",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 103.9,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.497 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig05",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 123.1,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.165 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig06",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 101.1,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.127 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig07",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 117.9,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.150 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig08",
+   "tags": [
+    "report_figure",
+    "sem",
+    "hard"
+   ],
+   "latency_ms": 93.9,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.542 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig09",
+   "tags": [
+    "report_figure",
+    "sem",
+    "hard"
+   ],
+   "latency_ms": 80.3,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.273 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig10",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 46.3,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.112 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig11",
+   "tags": [
+    "report_figure",
+    "sem",
+    "hard"
+   ],
+   "latency_ms": 54.8,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.327 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig12",
+   "tags": [
+    "report_figure",
+    "sem",
+    "hard"
+   ],
+   "latency_ms": 124.1,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.391 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig13",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 95.7,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.107 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig14",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 109.2,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.103 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig15",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 85.8,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.357 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig16",
+   "tags": [
+    "report_figure",
+    "sem",
+    "hard"
+   ],
+   "latency_ms": 98.1,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.453 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig17",
+   "tags": [
+    "report_figure",
+    "sem",
+    "hard"
+   ],
+   "latency_ms": 99.5,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.391 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig18",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 63.1,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.113 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig19",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 68.6,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.064 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig20",
+   "tags": [
+    "report_figure",
+    "sem",
+    "hard"
+   ],
+   "latency_ms": 82.0,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.256 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig21",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 76.6,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.061 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig22",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 123.4,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.067 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig23",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 46.1,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.075 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig24",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 96.8,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.088 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig25",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 116.1,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.075 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig26",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 32.6,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.104 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig27",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 78.1,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.052 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig28",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 94.1,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.034 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_18-061_fig29",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 109.5,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.074 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "oos_report_pdf_ntsb_18-061",
+   "tags": [
+    "report_pdf"
+   ],
+   "latency_ms": 154.3,
+   "expected": "out_of_scope",
+   "predicted": "out_of_scope",
+   "correct": true,
+   "confidence": 0.8,
+   "reason": "text document: not a drawing and not a single photo"
+  },
+  {
+   "id": "oos_textpage_ntsb_18-061_p002",
+   "tags": [
+    "text_page_image",
+    "hard"
+   ],
+   "latency_ms": 77.9,
+   "expected": "out_of_scope",
+   "predicted": "drawing",
+   "correct": false,
+   "confidence": 0.699,
+   "reason": "image file: top-4 colour share 0.889 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "oos_textpage_ntsb_18-061_p003",
+   "tags": [
+    "text_page_image",
+    "hard"
+   ],
+   "latency_ms": 79.2,
+   "expected": "out_of_scope",
+   "predicted": "drawing",
+   "correct": false,
+   "confidence": 0.728,
+   "reason": "image file: top-4 colour share 0.901 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "oos_textpage_ntsb_18-061_p004",
+   "tags": [
+    "text_page_image",
+    "hard"
+   ],
+   "latency_ms": 77.3,
+   "expected": "out_of_scope",
+   "predicted": "drawing",
+   "correct": false,
+   "confidence": 0.7,
+   "reason": "image file: top-4 colour share 0.890 >= 0.81 -> flat colours"
+  },
+  {
+   "id": "photo_ntsb_24-013_fig01",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 71.1,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.182 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_24-013_fig02",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 60.8,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.133 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_24-013_fig03",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 91.1,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.066 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_24-013_fig04",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 59.0,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.138 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "photo_ntsb_24-013_fig05",
+   "tags": [
+    "report_figure",
+    "photo"
+   ],
+   "latency_ms": 72.5,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.033 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "oos_report_pdf_ntsb_24-013",
+   "tags": [
+    "report_pdf"
+   ],
+   "latency_ms": 42.2,
+   "expected": "out_of_scope",
+   "predicted": "out_of_scope",
+   "correct": true,
+   "confidence": 0.8,
+   "reason": "text document: not a drawing and not a single photo"
+  },
+  {
+   "id": "withtext_0_photo_ntsb_16-006_fig01",
+   "tags": [
+    "report_figure",
+    "photo",
+    "with_text"
+   ],
+   "latency_ms": 72.1,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.203 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "withtext_0_drawing_pdf_nist_ctc_01_asme1_rd",
+   "tags": [
+    "drawing_pdf",
+    "with_text"
+   ],
+   "latency_ms": 208.6,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.95,
+   "reason": "vector PDF: median 1797 paths/page, no raster images"
+  },
+  {
+   "id": "withtext_1_photo_ntsb_16-006_fig01",
+   "tags": [
+    "report_figure",
+    "photo",
+    "with_text"
+   ],
+   "latency_ms": 81.4,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.203 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "withtext_1_drawing_pdf_nist_ctc_01_asme1_rd",
+   "tags": [
+    "drawing_pdf",
+    "with_text"
+   ],
+   "latency_ms": 249.0,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.95,
+   "reason": "vector PDF: median 1797 paths/page, no raster images"
+  },
+  {
+   "id": "withtext_2_photo_ntsb_16-006_fig01",
+   "tags": [
+    "report_figure",
+    "photo",
+    "with_text"
+   ],
+   "latency_ms": 81.3,
+   "expected": "damage_photo",
+   "predicted": "damage_photo",
+   "correct": true,
+   "confidence": 1.0,
+   "reason": "image file: top-4 colour share 0.203 < 0.81 -> continuous tones"
+  },
+  {
+   "id": "withtext_2_drawing_pdf_nist_ctc_01_asme1_rd",
+   "tags": [
+    "drawing_pdf",
+    "with_text"
+   ],
+   "latency_ms": 338.2,
+   "expected": "drawing",
+   "predicted": "drawing",
+   "correct": true,
+   "confidence": 0.95,
+   "reason": "vector PDF: median 1797 paths/page, no raster images"
+  }
+ ]
+}
