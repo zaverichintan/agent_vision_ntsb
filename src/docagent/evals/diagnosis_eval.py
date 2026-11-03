@@ -54,10 +54,12 @@ class DiagnosisEval:
         modes = sorted({r["expected"] for r in ok})
         hits = [r["report_hit"] for r in ok if r["report_hit"] is not None]
         n_act = sum(r["n_actions"] for r in ok)
+        recall = {m: round(sum(r["correct"] for r in ok if r["expected"] == m)
+                           / sum(1 for r in ok if r["expected"] == m), 3) for m in modes}
         return {
+            "macro_recall": round(sum(recall.values()) / len(recall), 3) if recall else 0.0,
             "accuracy": round(sum(r["correct"] for r in ok) / len(rows), 3) if rows else 0.0,
-            "recall_by_mode": {m: round(sum(r["correct"] for r in ok if r["expected"] == m)
-                                        / sum(1 for r in ok if r["expected"] == m), 3) for m in modes},
+            "recall_by_mode": recall,
             "look_only_accuracy": round(
                 sum(r["look_mode"] == r["expected"] for r in ok if r["expected"] != "none")
                 / max(1, sum(r["expected"] != "none" for r in ok)), 3),

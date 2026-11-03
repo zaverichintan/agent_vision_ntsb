@@ -14,3 +14,9 @@ Working log: what I did at each step, and why.
    - Damage diagnosis: 50% accuracy, about 22% recall averaged across failure types
    - Drawing extractor: annotation F1 0.48
 7. Created a simple UI to chat and to visualize the trace.
+8. Made changes to improve the retrieval part:
+   - Balanced search: search now returns the best two passages from each report, instead of the six best overall.
+     In v0, the fatigue report supplied two thirds of the search index, so almost every photo was diagnosed as fatigue.
+   - Failure-type descriptions: both prompts now say what each failure type looks like, in the reports' own terms,
+     so oxidised and discoloured metal is no longer read as corrosion when it's heat damage.
+   - "No damage" stands: if the vision step sees no damage, the answer step can't turn the part into a failure.

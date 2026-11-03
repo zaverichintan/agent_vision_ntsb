@@ -141,3 +141,14 @@ class Retriever:
 
     def search(self, query: str, k: int = 5) -> list[tuple[Chunk, float]]:
         return self.index.search(query, k=k, mode=self.mode)
+
+    def search_balanced(self, query: str, per_report: int = 2) -> list[tuple[Chunk, float]]:
+        """Top passages from EACH report. One report holds 109 of 164 chunks; plain top-k then
+        shows the answer step only that report's failure mode (diagnosis v0)."""
+        ranked = self.index.search(query, k=len(self.index.chunks), mode=self.mode)
+        out, seen = [], {}
+        for c, s in ranked:
+            if seen.get(c.report, 0) < per_report:
+                out.append((c, s))
+                seen[c.report] = seen.get(c.report, 0) + 1
+        return out

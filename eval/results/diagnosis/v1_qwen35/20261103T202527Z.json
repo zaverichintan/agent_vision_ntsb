@@ -1,0 +1,1436 @@
+{
+ "component": "diagnosis",
+ "version": "v1_qwen35",
+ "created_at": "20261103T202527Z",
+ "dataset": "eval/datasets/damage.jsonl",
+ "dataset_sha256": "56e8f04f11c83314",
+ "n": 28,
+ "seed": 0,
+ "impl": {
+  "version": "v1_qwen35",
+  "prompt_version": "d1",
+  "k": 6,
+  "balanced": true,
+  "mode_guide": true,
+  "keep_none": true,
+  "retriever": {
+   "version": "v0_hybrid",
+   "mode": "hybrid",
+   "embed_model": "nomic-embed-text",
+   "chunks": 164
+  },
+  "host": "http://gpu-server:11434",
+  "ollama_version": "0.20.6",
+  "model": "qwen3.5:latest",
+  "digest": "6488c96fa5fa"
+ },
+ "metrics": {
+  "macro_recall": 0.517,
+  "accuracy": 0.607,
+  "recall_by_mode": {
+   "fatigue": 0.75,
+   "heat_damage": 0.4,
+   "none": 0.667,
+   "overstress": 0.25
+  },
+  "look_only_accuracy": 0.6,
+  "report_hit": 0.8,
+  "citation_validity": 0.784,
+  "grounded_action_share": 0.033,
+  "errors": 0,
+  "model_seconds": 320.9
+ },
+ "cases": [
+  {
+   "id": "ntsb_18-061_fig02",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 16937.6,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 3,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 2,
+   "model_seconds": 15.0,
+   "answer": {
+    "what_is_wrong": "The part exhibits a clear fracture line with a mix of smooth and rough zones, consistent with progressive cracking under repeated load where the upper portion near doublers is smooth and the lower portion is irregular [ntsb_18-061:p3:t0]. Fatigue origins were noted on the lower sides of the doublers both forward and aft of the attachment holes, and fatigue features extended through the spar cap [ntsb_18-061:p3:t0].",
+    "what_to_do": [
+     {
+      "action": "Remove the component from service immediately and inspect for further crack propagation or structural integrity loss.",
+      "sources": [
+       "ntsb_18-061:p3:t0"
+      ],
+      "general": true
+     },
+     {
+      "action": "Replace the aircraft main spar with a serviceable part, as the fatigue fracture indicates the structural limit has been exceeded.",
+      "sources": [
+       "ntsb_18-061:p3:t0"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p3:t0",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig03",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 13438.2,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 8,
+   "n_invalid": 5,
+   "grounded_actions": 2,
+   "n_actions": 3,
+   "model_seconds": 13.3,
+   "answer": {
+    "what_is_wrong": "The forward doubler exhibits a distinct crack originating from its inner edge and propagating inward, consistent with a fatigue origin based on the smooth fracture surface observed [user_observations]. Although no clear propagation features like beach marks or striations are visible in this specific view, the smooth surface suggests a fatigue mechanism [user_observations], supported by general knowledge that fatigue cracks often originate at edges or holes [ntsb_18-061:p5:t5].",
+    "what_to_do": [
+     {
+      "action": "Immediately remove the component from service and inspect the entire assembly for additional cracks or damage.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Perform a detailed fracture surface analysis (e.g., SEM or dye penetrant) to identify beach marks, striations, or ratchet marks to confirm the fatigue propagation path.",
+      "sources": [
+       "ntsb_18-061:p5:t5"
+      ],
+      "general": false
+     },
+     {
+      "action": "Inspect the aft doubler and surrounding structure for similar cracking or corrosion, as fatigue origins were noted on lower sides of doublers in similar cases.",
+      "sources": [
+       "ntsb_18-061:p3:t1"
+      ],
+      "general": false
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p3:t1",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig04",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 11508.6,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 6,
+   "n_invalid": 3,
+   "grounded_actions": 0,
+   "n_actions": 2,
+   "model_seconds": 11.3,
+   "answer": {
+    "what_is_wrong": "The part exhibits a fatigue crack originating at or near rivet holes, characterized by smooth fatigue zones adjacent to rougher final-fracture zones and ratchet marks consistent with multiple fatigue origins [ntsb_18-061:p3:t2, ntsb_18-061:p5:t5]. The failure was followed by rapid overload, but no significant plastic deformation or corrosion was observed [ntsb_18-061:p3:t2, user_observations].",
+    "what_to_do": [
+     {
+      "action": "Replace the damaged wing spar cap and doubler sections immediately as they are structurally compromised.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Inspect adjacent rivet holes and structural members for similar fatigue cracks or stress concentrations.",
+      "sources": [
+       "ntsb_18-061:p3:t2"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig05",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 10229.3,
+   "correct": false,
+   "expected": "fatigue",
+   "predicted": "corrosion",
+   "look_mode": "corrosion",
+   "report_hit": false,
+   "n_citations": 3,
+   "n_invalid": 3,
+   "grounded_actions": 0,
+   "n_actions": 2,
+   "model_seconds": 10.1,
+   "answer": {
+    "what_is_wrong": "The part exhibits visible surface discoloration, oxidation, and multiple small pits or craters, particularly near corners and along curved sections, indicating material loss due to chemical attack [user_step].",
+    "what_to_do": [
+     {
+      "action": "Replace the component immediately as it has suffered significant material loss and degradation.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Inspect adjacent components for similar corrosion patterns, especially in recessed areas or contact zones.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [],
+    "covered_by_reports": false
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig06",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 10835.1,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 3,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 1,
+   "model_seconds": 10.7,
+   "answer": {
+    "what_is_wrong": "The part exhibits extensive cracking originating from multiple points along the edge with a rough fracture surface, consistent with fatigue failure despite the absence of distinct beach marks or striations in this specific view. This assessment is supported by the observation of cracks propagating from edge origins [ntsb_18-061:p7:t4] and the general description of fatigue features such as crack arrest lines and ratchet marks found in similar fracture examinations [ntsb_18-061:p7:t4].",
+    "what_to_do": [
+     {
+      "action": "Remove the component from service immediately and replace it with a new part.",
+      "sources": [
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig07",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 13754.3,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 8,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 13.6,
+   "answer": {
+    "what_is_wrong": "The part exhibits a fracture originating at an edge or corner with a smooth fatigue zone containing striations and a rougher final-fracture zone, consistent with progressive cracking under repeated load [ntsb_18-061:p5:t5, ntsb_18-061:p7:t4]. Visible plastic deformation at the initiation site suggests the crack started under stress concentration before propagating [ntsb_18-061:p5:t5].",
+    "what_to_do": [
+     {
+      "action": "Replace the component immediately as it has fractured and lost structural integrity.",
+      "sources": [
+       "ntsb_18-061:p5:t5",
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     },
+     {
+      "action": "Inspect adjacent components for similar fatigue origins, striations, or ratchet marks to identify other parts affected by repeated loading.",
+      "sources": [
+       "ntsb_18-061:p5:t5",
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     },
+     {
+      "action": "Review the service history and loading conditions of the component to determine if the design or operational limits were exceeded.",
+      "sources": [
+       "ntsb_18-061:p5:t5",
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig08",
+   "tags": [
+    "fatigue",
+    "sem"
+   ],
+   "latency_ms": 10301.6,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 4,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 1,
+   "model_seconds": 10.2,
+   "answer": {
+    "what_is_wrong": "The part exhibits a fracture surface with a smooth zone adjacent to the hole and a rougher final-fracture zone, indicating progressive crack growth emanating from the lower surface near the hole [ntsb_18-061:p3:t2, ntsb_18-061:fig11].",
+    "what_to_do": [
+     {
+      "action": "Replace the component immediately as it has failed due to fatigue cracking.",
+      "sources": [
+       "ntsb_18-061:p3:t2",
+       "ntsb_18-061:fig11"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:fig11",
+      "report": "ntsb_18-061",
+      "page": 18,
+      "figure": 11
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig09",
+   "tags": [
+    "fatigue",
+    "sem"
+   ],
+   "latency_ms": 13174.6,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 7,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 13.1,
+   "answer": {
+    "what_is_wrong": "The part exhibits progressive cracking characterized by fine, parallel striations radiating from multiple initiation points and a rough central fracture zone, which are features consistent with fatigue failure [ntsb_18-061:p7:t4]. The absence of melting, oxidation, or significant plastic deformation rules out heat damage and overstress, respectively [ntsb_18-061:p7:t4; ntsb_24-013:p3:t1].",
+    "what_to_do": [
+     {
+      "action": "Immediately remove the component from service and quarantine it for further metallurgical analysis to determine the root cause of the multiple crack origins.",
+      "sources": [
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p3:t2"
+      ],
+      "general": true
+     },
+     {
+      "action": "Inspect all similar components in the fleet for early-stage striations or crack initiation sites, particularly near holes or edges where stress concentrations exist.",
+      "sources": [
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p3:t2"
+      ],
+      "general": true
+     },
+     {
+      "action": "Review the operational history and loading cycles of the affected aircraft to identify if repeated loads exceeded design limits or if maintenance intervals were missed.",
+      "sources": [
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_24-013:p3:t1",
+      "report": "ntsb_24-013",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig10",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 14492.1,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 8,
+   "n_invalid": 4,
+   "grounded_actions": 0,
+   "n_actions": 4,
+   "model_seconds": 14.3,
+   "answer": {
+    "what_is_wrong": "The component exhibits a visible crack or fracture line running vertically through the material in the 'LD-1' region, which is consistent with fatigue failure features emanating from an origin area [ntsb_18-061:p3:t2, ntsb_18-061:p18:t0]. The surface shows signs of wear and minor discoloration consistent with service exposure, but no evidence of melting, flow, or severe oxidation indicative of heat damage is present [user_input].",
+    "what_to_do": [
+     {
+      "action": "Immediately remove the component from service to prevent catastrophic failure under continued loading.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Inspect the 'LC-1' region for the small depressions or indentations noted by arrows, as these may represent secondary initiation sites or stress concentrators contributing to the fatigue process.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Perform a detailed fracture surface analysis (e.g., SEM) to identify the specific fatigue origin and direction of crack propagation, as the origin areas may be obscured by deposits or rubbing.",
+      "sources": [
+       "ntsb_18-061:p3:t2",
+       "ntsb_18-061:p18:t0"
+      ],
+      "general": true
+     },
+     {
+      "action": "Review the service history and loading conditions of the component to determine if the applied loads exceeded design limits or if there were repeated cyclic loads that initiated the fatigue crack.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p18:t0",
+      "report": "ntsb_18-061",
+      "page": 18,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig11",
+   "tags": [
+    "fatigue",
+    "sem"
+   ],
+   "latency_ms": 9942.6,
+   "correct": false,
+   "expected": "fatigue",
+   "predicted": "overstress",
+   "look_mode": "overstress",
+   "report_hit": true,
+   "n_citations": 4,
+   "n_invalid": 2,
+   "grounded_actions": 0,
+   "n_actions": 2,
+   "model_seconds": 9.8,
+   "answer": {
+    "what_is_wrong": "The part failed due to a single overload event, evidenced by a rough, fibrous fracture surface with no smooth fatigue zone, beach marks, or striations [ntsb_18-061:p3:t2]. The fracture appears sudden and brittle-like, consistent with bending overstress where no preexisting cracks were found [ntsb_24-013:p3:t1].",
+    "what_to_do": [
+     {
+      "action": "Replace the fractured component immediately as it has suffered a catastrophic failure.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Inspect the attachment hardware and surrounding structure for any signs of distortion or damage caused by the sudden failure.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_24-013:p3:t1",
+      "report": "ntsb_24-013",
+      "page": 3,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig12",
+   "tags": [
+    "fatigue",
+    "sem"
+   ],
+   "latency_ms": 10171.2,
+   "correct": false,
+   "expected": "fatigue",
+   "predicted": "overstress",
+   "look_mode": "overstress",
+   "report_hit": true,
+   "n_citations": 5,
+   "n_invalid": 2,
+   "grounded_actions": 0,
+   "n_actions": 2,
+   "model_seconds": 10.1,
+   "answer": {
+    "what_is_wrong": "The part exhibits plastic deformation, a deformed lip, and a rough, fibrous fracture surface with no evidence of preexisting cracks, which is consistent with bending overstress [ntsb_24-013:p3:t1, ntsb_24-013:p3:t0, ntsb_18-061:p3:t5].",
+    "what_to_do": [
+     {
+      "action": "Replace the fractured component immediately as it has failed due to overload.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Inspect adjacent components for similar plastic deformation or damage caused by the same overload event.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_24-013:p3:t1",
+      "report": "ntsb_24-013",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_24-013:p3:t0",
+      "report": "ntsb_24-013",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p3:t5",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig15",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 11803.8,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 4,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 2,
+   "model_seconds": 11.7,
+   "answer": {
+    "what_is_wrong": "The part exhibits a distinct smooth fatigue zone adjacent to a rougher final-fracture zone, consistent with progressive cracking under repeated load [ntsb_18-061:p7:t4]. Visible plastic deformation around the pin/bushing area indicates the final failure occurred after significant crack growth [ntsb_18-061:p7:t4].",
+    "what_to_do": [
+     {
+      "action": "Replace the component immediately as it has failed due to fatigue.",
+      "sources": [
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     },
+     {
+      "action": "Inspect the installation site for other parts with similar U-shaped profiles or cylindrical pins to check for preexisting cracks or ratchet marks.",
+      "sources": [
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig16",
+   "tags": [
+    "fatigue",
+    "sem"
+   ],
+   "latency_ms": 12913.9,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 8,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 12.8,
+   "answer": {
+    "what_is_wrong": "The part exhibits a fracture surface with striations and beach marks, indicating progressive cracking under repeated load, with the crack originating near a structural feature or edge [ntsb_18-061:p3:t2, ntsb_18-061:p5:t3]. The smooth fatigue zone is adjacent to a rougher final-fracture zone, confirming the failure mechanism [ntsb_18-061:p3:t2, ntsb_18-061:p5:t3].",
+    "what_to_do": [
+     {
+      "action": "Replace the lower spar cap immediately as it has failed due to fatigue.",
+      "sources": [
+       "ntsb_18-061:p3:t2",
+       "ntsb_18-061:p5:t3"
+      ],
+      "general": true
+     },
+     {
+      "action": "Inspect other similar lower spar caps for preexisting cracks or fatigue features, especially near holes or edges.",
+      "sources": [
+       "ntsb_18-061:p3:t2",
+       "ntsb_18-061:p5:t3"
+      ],
+      "general": true
+     },
+     {
+      "action": "Review maintenance records for the aircraft to identify any history of repeated loading or damage that may have contributed to the fatigue failure.",
+      "sources": [
+       "ntsb_18-061:p3:t2",
+       "ntsb_18-061:p5:t3"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t3",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig17",
+   "tags": [
+    "fatigue",
+    "sem"
+   ],
+   "latency_ms": 13717.1,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 5,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 2,
+   "model_seconds": 13.5,
+   "answer": {
+    "what_is_wrong": "The part exhibits a crack originating at an edge with a smooth fracture zone and features consistent with fatigue, such as curving crack arrest lines and ratchet marks indicating multiple origins [ntsb_18-061:p7:t4]. Although the optical image shows bright deposits that may obscure details, the underlying fracture features support a fatigue failure rather than overstress, heat damage, or corrosion [ntsb_18-061:p3:t2].",
+    "what_to_do": [
+     {
+      "action": "Remove the part from service immediately and inspect for additional cracks or damage.",
+      "sources": [
+       "ntsb_18-061:p3:t2",
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     },
+     {
+      "action": "Replace the component with a serviceable part, as fatigue cracks can propagate under repeated load.",
+      "sources": [
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig19",
+   "tags": [
+    "fatigue",
+    "photo"
+   ],
+   "latency_ms": 12382.1,
+   "correct": false,
+   "expected": "fatigue",
+   "predicted": "unknown",
+   "look_mode": "unknown",
+   "report_hit": true,
+   "n_citations": 6,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 12.3,
+   "answer": {
+    "what_is_wrong": "The part exhibits fine linear striations and feather-like patterns consistent with machining marks rather than distinct fatigue features like beach marks or a clear crack origin. The vision step notes the absence of plastic deformation, melting, discoloration, or corrosion products, which rules out overstress, heat damage, and corrosion. Since the observed features are attributed to machining-induced texture and no definitive failure evidence is present, the condition cannot be classified as a specific failure mode based on the provided passages.",
+    "what_to_do": [
+     {
+      "action": "Perform a detailed visual inspection to distinguish between machining striations and fatigue striations (beach marks).",
+      "sources": [
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     },
+     {
+      "action": "Use non-destructive testing (NDT) methods such as dye penetrant inspection or ultrasonic testing to check for subsurface cracks originating from the curved edge or hole.",
+      "sources": [
+       "ntsb_18-061:p7:t4"
+      ],
+      "general": true
+     },
+     {
+      "action": "If no crack is found and the part is intact, classify the part as 'none' (intact) or 'unknown' pending further analysis.",
+      "sources": [
+       "ntsb_24-013:p3:t1"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_24-013:p3:t1",
+      "report": "ntsb_24-013",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_16-006:p1:t1",
+      "report": "ntsb_16-006",
+      "page": 1,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": false
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig20",
+   "tags": [
+    "fatigue",
+    "sem"
+   ],
+   "latency_ms": 9752.9,
+   "correct": true,
+   "expected": "fatigue",
+   "predicted": "fatigue",
+   "look_mode": "fatigue",
+   "report_hit": true,
+   "n_citations": 4,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 1,
+   "model_seconds": 9.6,
+   "answer": {
+    "what_is_wrong": "The part exhibits a smooth fatigue zone with beach marks or striations transitioning into a rougher final-fracture zone, indicating progressive cracking under repeated load [ntsb_18-061:p7:t4, ntsb_18-061:p5:t5].",
+    "what_to_do": [
+     {
+      "action": "Replace the component immediately as it has failed due to fatigue.",
+      "sources": [
+       "ntsb_18-061:p7:t4",
+       "ntsb_18-061:p5:t5"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p7:t4",
+      "report": "ntsb_18-061",
+      "page": 7,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig26",
+   "tags": [
+    "none",
+    "photo"
+   ],
+   "latency_ms": 9118.4,
+   "correct": true,
+   "expected": "none",
+   "predicted": "none",
+   "look_mode": "none",
+   "report_hit": null,
+   "n_citations": 2,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 1,
+   "model_seconds": 9.0,
+   "answer": {
+    "what_is_wrong": "The specimens appear to be intact with no visible cracks, fractures, deformation, discoloration, corrosion, or other damage features [ntsb_18-061:p35:t0]. The surfaces are smooth and metallic, showing no signs of fatigue striations, beach marks, or other failure indicators [ntsb_18-061:p35:t0].",
+    "what_to_do": [
+     {
+      "action": "No immediate repair or replacement is required as the part shows no visible damage.",
+      "sources": [
+       "ntsb_18-061:p35:t0"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p35:t0",
+      "report": "ntsb_18-061",
+      "page": 35,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig28",
+   "tags": [
+    "none",
+    "micrograph"
+   ],
+   "latency_ms": 11449.9,
+   "correct": true,
+   "expected": "none",
+   "predicted": "none",
+   "look_mode": "none",
+   "report_hit": null,
+   "n_citations": 4,
+   "n_invalid": 4,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 11.3,
+   "answer": {
+    "what_is_wrong": "The part shows white powdery residue and an orange-brown discoloration consistent with corrosion products and surface oxidation, as described in the observations. While the part appears intact without a fracture, the presence of these chemical attack indicators suggests material degradation.",
+    "what_to_do": [
+     {
+      "action": "Inspect the part closely to determine if the white powdery residue and orange-brown discoloration are active corrosion or benign deposits like salt or paint.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "If active corrosion is confirmed, clean the part to remove the corrosion products and assess for material loss or pitting.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Replace the part if significant material loss, pitting, or structural integrity is compromised by the corrosion.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [],
+    "covered_by_reports": false
+   }
+  },
+  {
+   "id": "ntsb_18-061_fig29",
+   "tags": [
+    "none",
+    "micrograph"
+   ],
+   "latency_ms": 10858.8,
+   "correct": false,
+   "expected": "none",
+   "predicted": "corrosion",
+   "look_mode": "corrosion",
+   "report_hit": null,
+   "n_citations": 5,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 10.8,
+   "answer": {
+    "what_is_wrong": "The part exhibits visible corrosion products including yellowish-brown rust and bluish-white deposits, along with material loss due to chemical attack and an irregular, pitted surface texture. These observations are consistent with degradation from chemical attack rather than fatigue, overstress, or heat damage.",
+    "what_to_do": [
+     {
+      "action": "Remove the corroded part from service immediately to prevent further structural degradation or failure.",
+      "sources": [
+       "ntsb_16-006:p4:t5"
+      ],
+      "general": true
+     },
+     {
+      "action": "Inspect adjacent components for similar corrosion patterns, as the observed deposits suggest localized chemical attack.",
+      "sources": [
+       "ntsb_16-006:p4:t5"
+      ],
+      "general": true
+     },
+     {
+      "action": "Replace the corroded part with a new component that has been verified to be free of corrosion.",
+      "sources": [
+       "ntsb_16-006:p4:t5"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_16-006:p4:t5",
+      "report": "ntsb_16-006",
+      "page": 4,
+      "figure": null
+     },
+     {
+      "id": "ntsb_16-006:p1:t0",
+      "report": "ntsb_16-006",
+      "page": 1,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_24-013_fig02",
+   "tags": [
+    "overstress",
+    "photo"
+   ],
+   "latency_ms": 9300.4,
+   "correct": false,
+   "expected": "overstress",
+   "predicted": "none",
+   "look_mode": "none",
+   "report_hit": true,
+   "n_citations": 4,
+   "n_invalid": 1,
+   "grounded_actions": 0,
+   "n_actions": 1,
+   "model_seconds": 9.2,
+   "answer": {
+    "what_is_wrong": "The part shows no visible cracks, fractures, or deformation, and lacks indicators of fatigue, overstress, heat damage, or corrosion [ntsb_18-061:p4:t4], [ntsb_24-013:p3:t1], [ntsb_24-013:p5:t0].",
+    "what_to_do": [
+     {
+      "action": "No immediate repair or replacement is required as the part appears intact and undamaged.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p4:t4",
+      "report": "ntsb_18-061",
+      "page": 4,
+      "figure": null
+     },
+     {
+      "id": "ntsb_24-013:p3:t1",
+      "report": "ntsb_24-013",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_24-013:p5:t0",
+      "report": "ntsb_24-013",
+      "page": 5,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": false
+   }
+  },
+  {
+   "id": "ntsb_24-013_fig03",
+   "tags": [
+    "overstress",
+    "photo"
+   ],
+   "latency_ms": 10959.8,
+   "correct": false,
+   "expected": "overstress",
+   "predicted": "none",
+   "look_mode": "none",
+   "report_hit": false,
+   "n_citations": 4,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 10.9,
+   "answer": {
+    "what_is_wrong": "The bolt exhibits signs of wear and possible corrosion or dirt accumulation on the head, with threads partially obscured by debris or corrosion products [ntsb_16-006:p4:t5].",
+    "what_to_do": [
+     {
+      "action": "Inspect the bolt for pitting, rust, or material loss consistent with chemical attack.",
+      "sources": [
+       "ntsb_16-006:p4:t5"
+      ],
+      "general": true
+     },
+     {
+      "action": "Clean the bolt to remove debris and corrosion products to assess the extent of damage.",
+      "sources": [
+       "ntsb_16-006:p4:t5"
+      ],
+      "general": true
+     },
+     {
+      "action": "Replace the bolt if corrosion has caused significant material loss or if the threads are compromised.",
+      "sources": [
+       "ntsb_16-006:p4:t5"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_16-006:p4:t5",
+      "report": "ntsb_16-006",
+      "page": 4,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_24-013_fig04",
+   "tags": [
+    "overstress",
+    "photo"
+   ],
+   "latency_ms": 12144.7,
+   "correct": true,
+   "expected": "overstress",
+   "predicted": "overstress",
+   "look_mode": "overstress",
+   "report_hit": true,
+   "n_citations": 5,
+   "n_invalid": 1,
+   "grounded_actions": 0,
+   "n_actions": 2,
+   "model_seconds": 12.0,
+   "answer": {
+    "what_is_wrong": "The part failed due to a single overload event causing ductile fracture, evidenced by a rough, granular fracture surface and the absence of beach marks or striations typical of fatigue [ntsb_24-013:p3:t1]. The fracture originated at the shoulder fillet, a stress concentration point, without signs of preexisting cracks, plastic deformation, or heat damage [ntsb_18-061:p5:t5].",
+    "what_to_do": [
+     {
+      "action": "Replace the component immediately as it has suffered a complete structural failure.",
+      "sources": [
+       "ntsb_24-013:p3:t1",
+       "ntsb_18-061:p5:t5"
+      ],
+      "general": true
+     },
+     {
+      "action": "Inspect the mating components and the installation environment for abrasive particles that may have contributed to stress concentrations or surface damage.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_24-013:p3:t1",
+      "report": "ntsb_24-013",
+      "page": 3,
+      "figure": null
+     },
+     {
+      "id": "ntsb_18-061:p5:t5",
+      "report": "ntsb_18-061",
+      "page": 5,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_24-013_fig05",
+   "tags": [
+    "overstress",
+    "photo"
+   ],
+   "latency_ms": 12735.8,
+   "correct": false,
+   "expected": "overstress",
+   "predicted": "unknown",
+   "look_mode": "unknown",
+   "report_hit": false,
+   "n_citations": 8,
+   "n_invalid": 2,
+   "grounded_actions": 0,
+   "n_actions": 2,
+   "model_seconds": 12.5,
+   "answer": {
+    "what_is_wrong": "The part exhibits a distinct crack or separation on the inner insert where the dark material has pulled away from the metal ring, with a smooth and clean edge suggesting brittle fracture rather than ductile tearing. No beach marks, striations, ratchet marks, or progressive fatigue features are visible, and there is no evidence of plastic deformation, heat damage, or corrosion. The specific cause of the separation cannot be determined from the provided observations.",
+    "what_to_do": [
+     {
+      "action": "Inspect the component for hidden cracks or material degradation that may not be visible on the surface.",
+      "sources": [],
+      "general": true
+     },
+     {
+      "action": "Replace the component if the separation is deemed unsafe for continued operation.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_18-061:p3:t2",
+      "report": "ntsb_18-061",
+      "page": 3,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": false
+   }
+  },
+  {
+   "id": "ntsb_16-006_fig01",
+   "tags": [
+    "heat_damage",
+    "photo"
+   ],
+   "latency_ms": 9009.6,
+   "correct": true,
+   "expected": "heat_damage",
+   "predicted": "heat_damage",
+   "look_mode": "heat_damage",
+   "report_hit": false,
+   "n_citations": 2,
+   "n_invalid": 2,
+   "grounded_actions": 0,
+   "n_actions": 1,
+   "model_seconds": 8.9,
+   "answer": {
+    "what_is_wrong": "The flexible cable assembly exhibits significant discoloration, darkening, and surface degradation consistent with oxidation or heat exposure, while showing no evidence of mechanical failure features like cracks or plastic deformation [vision_step].",
+    "what_to_do": [
+     {
+      "action": "Replace the cable assembly immediately as it has suffered thermal degradation.",
+      "sources": [],
+      "general": true
+     }
+    ],
+    "citations": [],
+    "covered_by_reports": false
+   }
+  },
+  {
+   "id": "ntsb_16-006_fig02",
+   "tags": [
+    "heat_damage",
+    "photo"
+   ],
+   "latency_ms": 13705.9,
+   "correct": true,
+   "expected": "heat_damage",
+   "predicted": "heat_damage",
+   "look_mode": "heat_damage",
+   "report_hit": true,
+   "n_citations": 4,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 13.5,
+   "answer": {
+    "what_is_wrong": "The part exhibits severe discoloration, charring, melted material, soot, and carbonization consistent with exposure to fire or high heat [ntsb_16-006:p3:t2]. Additionally, the lock coil is heavily oxidized and disintegrated, while the control tube shows structural distortion and the conduit liner was melted [ntsb_16-006:p3:t2].",
+    "what_to_do": [
+     {
+      "action": "Replace the entire cable assembly immediately as the housing, lock coil, and conduit have suffered catastrophic thermal degradation and structural distortion.",
+      "sources": [
+       "ntsb_16-006:p3:t2"
+      ],
+      "general": true
+     },
+     {
+      "action": "Do not attempt to repair or reuse the part, as the material has melted, flowed, or disintegrated due to extreme heat.",
+      "sources": [
+       "ntsb_16-006:p3:t2"
+      ],
+      "general": true
+     },
+     {
+      "action": "Investigate the source of the fire or heat event to prevent recurrence.",
+      "sources": [
+       "ntsb_16-006:p3:t2"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_16-006:p3:t2",
+      "report": "ntsb_16-006",
+      "page": 3,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_16-006_fig05",
+   "tags": [
+    "heat_damage",
+    "photo"
+   ],
+   "latency_ms": 12572.1,
+   "correct": false,
+   "expected": "heat_damage",
+   "predicted": "corrosion",
+   "look_mode": "corrosion",
+   "report_hit": false,
+   "n_citations": 4,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 3,
+   "model_seconds": 12.4,
+   "answer": {
+    "what_is_wrong": "The part exhibits severe rust, oxidation, and material loss with pitting covering the entire visible surface of the coil spring and adjacent tube [ntsb_24-013:p3:t1]. There is also evidence of greenish-white corrosion products at the interface between the spring and the shaft [ntsb_24-013:p3:t1].",
+    "what_to_do": [
+     {
+      "action": "Replace the corroded lock coil spring and the adjacent tubular shaft immediately, as the material loss and pitting compromise structural integrity.",
+      "sources": [
+       "ntsb_24-013:p3:t1"
+      ],
+      "general": true
+     },
+     {
+      "action": "Inspect the pawl mechanism for hidden corrosion or damage, as the pawl appears intact but heavily corroded in the current state.",
+      "sources": [
+       "ntsb_24-013:p3:t1"
+      ],
+      "general": true
+     },
+     {
+      "action": "Clean or replace any adjacent components showing greenish-white corrosion products to prevent galvanic corrosion or further degradation.",
+      "sources": [
+       "ntsb_24-013:p3:t1"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_24-013:p3:t1",
+      "report": "ntsb_24-013",
+      "page": 3,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  },
+  {
+   "id": "ntsb_16-006_fig06",
+   "tags": [
+    "heat_damage",
+    "photo"
+   ],
+   "latency_ms": 8777.9,
+   "correct": false,
+   "expected": "heat_damage",
+   "predicted": "corrosion",
+   "look_mode": "corrosion",
+   "report_hit": true,
+   "n_citations": 4,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 1,
+   "model_seconds": 8.7,
+   "answer": {
+    "what_is_wrong": "The part exhibits extensive surface rust, oxidation, and flaking material, which are characteristic signs of corrosion. The dark discoloration observed may also indicate heat damage or soot, but the primary failure mode is corrosion based on the visible material loss and chemical attack.",
+    "what_to_do": [
+     {
+      "action": "Replace the component immediately as it has suffered extensive corrosion and material loss.",
+      "sources": [
+       "ntsb_16-006:p4:t5",
+       "ntsb_24-013:p3:t0"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_16-006:p4:t5",
+      "report": "ntsb_16-006",
+      "page": 4,
+      "figure": null
+     },
+     {
+      "id": "ntsb_24-013:p3:t0",
+      "report": "ntsb_24-013",
+      "page": 3,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": false
+   }
+  },
+  {
+   "id": "ntsb_16-006_fig08",
+   "tags": [
+    "heat_damage",
+    "photo"
+   ],
+   "latency_ms": 10465.8,
+   "correct": false,
+   "expected": "heat_damage",
+   "predicted": "corrosion",
+   "look_mode": "corrosion",
+   "report_hit": true,
+   "n_citations": 2,
+   "n_invalid": 0,
+   "grounded_actions": 0,
+   "n_actions": 1,
+   "model_seconds": 10.3,
+   "answer": {
+    "what_is_wrong": "The part exhibits significant surface rust, oxidation, and white powdery corrosion products, particularly near clamp points and threaded areas [ntsb_16-006:p4:t5]. The overall appearance is consistent with environmental degradation rather than mechanical overload or fatigue [ntsb_16-006:p4:t5].",
+    "what_to_do": [
+     {
+      "action": "Replace the component immediately as corrosion compromises structural integrity and mechanical function.",
+      "sources": [
+       "ntsb_16-006:p4:t5"
+      ],
+      "general": true
+     }
+    ],
+    "citations": [
+     {
+      "id": "ntsb_16-006:p4:t5",
+      "report": "ntsb_16-006",
+      "page": 4,
+      "figure": null
+     }
+    ],
+    "covered_by_reports": true
+   }
+  }
+ ]
+}

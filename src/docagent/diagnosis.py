@@ -22,6 +22,18 @@ from .registry import REPORT_RETRIEVERS
 MODES = ["fatigue", "overstress", "heat_damage", "corrosion", "none", "unknown"]
 PROMPT_VERSION = "d1"  # d1: capped list/string lengths
 
+# v1: what each failure mode looks like, in the words the reports use for their findings
+MODE_GUIDE = """Failure modes and how they look:
+- fatigue: progressive cracking under repeated load. Beach marks, striations, ratchet marks, a crack
+  origin at a hole or edge, a smooth fatigue zone next to a rougher final-fracture zone.
+- overstress: a single overload. Plastic deformation, bending, necking, a rough or fibrous fracture,
+  no evidence of preexisting cracks.
+- heat_damage: exposure to fire or high heat. Discoloration, oxidation, soot, distorted parts,
+  aluminium that has melted, flowed or is missing.
+- corrosion: pitting, rust or white corrosion products, material loss by chemical attack.
+- none: an intact part with no visible damage (e.g. a new part, or a polished cross-section).
+- unknown: cannot tell from the photo."""
+
 LOOK_PROMPT = """You are a failure analyst. Look at this photo of an aircraft or machine part.
 Describe only what is visible: the component, the material appearance, and any damage features
 (e.g. beach marks, striations, ratchet marks, crack origins at holes, smooth vs rough fracture zones,
@@ -66,22 +78,31 @@ class ReportAnswerer:
     component = "diagnosis"
 
     def __init__(self, version: str, model: str, retriever: str = "v0_hybrid", k: int = 6,
+                 balanced: bool = False, mode_guide: bool = False, keep_none: bool = False,
                  client: OllamaClient | None = None):
         self.version, self.model, self.k = version, model, k
+        # v1 switches: balanced search per report, failure-mode guide in prompts, "none" kept
+        self.balanced, self.mode_guide, self.keep_none = balanced, mode_guide, keep_none
         self.retriever = REPORT_RETRIEVERS[retriever]()
         self.client = client or OllamaClient()
 
     def describe(self) -> dict:
         return {"version": self.version, "prompt_version": PROMPT_VERSION, "k": self.k,
+                "balanced": self.balanced, "mode_guide": self.mode_guide, "keep_none": self.keep_none,
                 "retriever": self.retriever.describe(), **self.client.describe(self.model)}
 
     def _answer(self, task: str, query: str, calls: list) -> dict:
-        hits = self.retriever.search(query, k=self.k)
+        if self.balanced:
+            hits = self.retriever.search_balanced(query, per_report=max(1, self.k // 3))
+        else:
+            hits = self.retriever.search(query, k=self.k)
         ids = {c.id: c for c, _ in hits}
         passages = "\n\n".join(
             f"[{c.id}] ({c.report} page {c.page}{', figure ' + str(c.figure) if c.figure else ''}) {c.text}"
             for c, _ in hits)
         prompt = ANSWER_PROMPT.format(task=task, modes=", ".join(MODES), passages=passages)
+        if self.mode_guide:
+            prompt = MODE_GUIDE + "\n\n" + prompt
         res = self.client.generate(self.model, prompt, schema=ANSWER_SCHEMA)
         calls.append({"step": "answer", "latency_s": res.latency_s, "cache_hit": res.cache_hit})
         ans = json.loads(res.text)
@@ -108,7 +129,8 @@ class ReportAnswerer:
 
     def diagnose(self, image: Path, text: str | None = None) -> tuple[dict, list[dict]]:
         calls: list[dict] = []
-        res = self.client.generate(self.model, LOOK_PROMPT + (f"\nThe user says: {text}" if text else ""),
+        look_prompt = LOOK_PROMPT + ("\n\n" + MODE_GUIDE if self.mode_guide else "")
+        res = self.client.generate(self.model, look_prompt + (f"\nThe user says: {text}" if text else ""),
                                    images=[image.read_bytes()], schema=LOOK_SCHEMA)
         calls.append({"step": "look", "latency_s": res.latency_s, "cache_hit": res.cache_hit})
         look = json.loads(res.text)
@@ -116,6 +138,11 @@ class ReportAnswerer:
                 f"observations = {'; '.join(look['observations'])}; first guess = {look['failure_mode']}.\n"
                 "Say what is wrong with the part and what to do.")
         ans = self._answer(task, f"{look['search_query']} {' '.join(look['observations'])}", calls)
+        if self.keep_none and look["failure_mode"] == "none" and ans["failure_mode"] != "none":
+            # the reports hold failures only: passages "about" a failure must not turn an
+            # intact part into a broken one (diagnosis v0 did this on 2 of 3 intact parts)
+            ans["overruled_failure_mode"] = ans["failure_mode"]
+            ans["failure_mode"] = "none"
         return {"look": look, **ans}, calls
 
     def answer_question(self, question: str) -> tuple[dict, list[dict]]:

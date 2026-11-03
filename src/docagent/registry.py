@@ -36,15 +36,18 @@ REPORT_RETRIEVERS = {
 DEFAULT_RETRIEVER = "v0_hybrid"
 
 
-def _answerer(version: str, model: str):
+def _answerer(version: str, model: str, **kw):
     from .diagnosis import ReportAnswerer  # imported late: diagnosis itself uses this registry
-    return ReportAnswerer(version=version, model=model)
+    return ReportAnswerer(version=version, model=model, **kw)
 
 
 # Damage diagnosis and text questions: look (vision) -> hybrid search -> cited answer
 DIAGNOSERS = {
     "v0_qwen35": lambda: _answerer("v0_qwen35", "qwen3.5:latest"),
     "v0_qwen25vl3b": lambda: _answerer("v0_qwen25vl3b", "qwen2.5vl:3b"),
+    # v1: balanced search per report + failure-mode guide + an intact part stays intact
+    "v1_qwen35": lambda: _answerer("v1_qwen35", "qwen3.5:latest", balanced=True, mode_guide=True,
+                                   keep_none=True),
 }
 
 DEFAULT_DIAGNOSER = "v0_qwen35"
