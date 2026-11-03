@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1215" width="1400" height="1215"
+     font-family="Inter, Helvetica, Arial, sans-serif">
+  <title>docagent: how a request flows</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="1215" fill="#f8fafc"/>
+
+  <!-- title -->
+  <text x="40" y="44" font-size="24" font-weight="700" fill="#0f172a">docagent: how a request flows</text>
+  <text x="40" y="68" fill="#475569" font-size="13">Each file is routed on its own. Every step is traced. Every component has versions you can evaluate and compare.</text>
+
+  <!-- entry points -->
+  <text x="700" y="100" font-size="13" font-weight="700" fill="#334155" letter-spacing="0.8" text-anchor="middle">INPUT: TEXT, A PHOTO, A PDF, OR MANY FILES AT ONCE</text>
+  <rect x="330" y="112" width="230" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="445" y="134" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Chat UI</text>
+  <text x="445" y="152" font-size="12" fill="#475569" text-anchor="middle">Gradio, 127.0.0.1 only</text>
+  <rect x="585" y="112" width="230" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="700" y="134" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">chat.py</text>
+  <text x="700" y="152" font-size="12" fill="#475569" text-anchor="middle">terminal chat</text>
+  <rect x="840" y="112" width="230" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="955" y="134" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">bulk.py</text>
+  <text x="955" y="152" font-size="12" fill="#475569" text-anchor="middle">folders, parallel, sha256 skip</text>
+
+  <!-- in-house boundary -->
+  <rect x="30" y="190" width="1340" height="810" rx="14" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <rect x="48" y="181" width="590" height="20" fill="#f8fafc"/>
+  <text x="56" y="196" font-size="13" font-weight="700" fill="#334155" letter-spacing="0.8">IN-HOUSE · network guard allows only the model host and localhost</text>
+
+  <path d="M445,164 L620,222" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <path d="M700,164 L700,222" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <path d="M955,164 L780,222" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+
+  <!-- router -->
+  <rect x="380" y="224" width="640" height="86" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="700" y="250" font-weight="600" fill="#0f172a" text-anchor="middle" font-size="15">1 · Route each file (rules, no model call)</text>
+  <text x="700" y="272" font-size="12" fill="#475569" text-anchor="middle">PDF with many vector strokes and few images → drawing · image-only PDF → photo</text>
+  <text x="700" y="292" font-size="12" fill="#475569" text-anchor="middle">image → photo or drawing by colour spread · text only → question · else → out of scope</text>
+
+  <path d="M520,310 L225,352" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <path d="M640,310 L575,352" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <path d="M760,310 L900,352" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <path d="M880,310 L1200,352" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+
+  <!-- ===== lane A: drawing ===== -->
+  <rect x="60" y="354" width="330" height="446" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <rect x="60" y="354" width="330" height="40" rx="10" fill="#2563eb"/>
+  <rect x="60" y="380" width="330" height="14" fill="#2563eb"/>
+  <text x="225" y="380" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Technical drawing</text>
+
+  <g>
+    <rect x="75" y="406" width="300" height="52" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="90" y="428" font-size="14" font-weight="600" fill="#0f172a">Text layer</text>
+    <text x="90" y="446" font-size="12" fill="#475569">notes and title block, exact PDF text</text>
+    <rect x="75" y="472" width="300" height="52" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="90" y="494" font-size="14" font-weight="600" fill="#0f172a">Tile the page</text>
+    <text x="90" y="512" font-size="12" fill="#475569">6 overlapping tiles per page, 180 dpi</text>
+    <rect x="75" y="538" width="300" height="52" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="90" y="560" font-size="14" font-weight="600" fill="#0f172a">Read each tile · qwen3.5 vision</text>
+    <text x="90" y="578" font-size="12" fill="#475569">JSON by schema; cut-off JSON recovered</text>
+    <rect x="75" y="604" width="300" height="52" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="90" y="626" font-size="14" font-weight="600" fill="#0f172a">Keep each tile's core</text>
+    <text x="90" y="644" font-size="12" fill="#475569">a value in an overlap is counted once</text>
+    <rect x="75" y="670" width="300" height="52" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="90" y="692" font-size="14" font-weight="600" fill="#0f172a">Merge fragments</text>
+    <text x="90" y="710" font-size="12" fill="#475569">join values split by tile borders</text>
+    <rect x="75" y="736" width="300" height="52" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="90" y="758" font-size="14" font-weight="600" fill="#0f172a">→ outputs/&lt;drawing&gt;.json</text>
+    <text x="90" y="776" font-size="12" fill="#475569">each value: what it belongs to, what it means</text>
+    <path d="M225,458 L225,470" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/><path d="M225,524 L225,536" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+    <path d="M225,590 L225,602" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/><path d="M225,656 L225,668" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+    <path d="M225,722 L225,734" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- ===== lane B: damage photo ===== -->
+  <rect x="410" y="354" width="330" height="446" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <rect x="410" y="354" width="330" height="40" rx="10" fill="#ea580c"/>
+  <rect x="410" y="380" width="330" height="14" fill="#ea580c"/>
+  <text x="575" y="380" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Damage photo</text>
+
+  <g>
+    <rect x="425" y="406" width="300" height="52" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="440" y="428" font-size="14" font-weight="600" fill="#0f172a">Look · qwen3.5 vision</text>
+    <text x="440" y="446" font-size="12" fill="#475569">component, observations, mode, query</text>
+    <rect x="425" y="472" width="300" height="52" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="440" y="494" font-size="14" font-weight="600" fill="#0f172a">Search the reports</text>
+    <text x="440" y="512" font-size="12" fill="#475569">keywords + embeddings, fused, per report</text>
+    <rect x="425" y="538" width="300" height="52" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="440" y="560" font-size="14" font-weight="600" fill="#0f172a">Answer from the passages</text>
+    <text x="440" y="578" font-size="12" fill="#475569">what is wrong, what to do, cites passage ids</text>
+    <rect x="425" y="604" width="300" height="52" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="440" y="626" font-size="14" font-weight="600" fill="#0f172a">Check citations</text>
+    <text x="440" y="644" font-size="12" fill="#475569">bad ids dropped; unsupported = "general"</text>
+    <rect x="425" y="670" width="300" height="52" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="440" y="692" font-size="14" font-weight="600" fill="#0f172a">Intact stays intact</text>
+    <text x="440" y="710" font-size="12" fill="#475569">"no damage" from the look is not overruled</text>
+    <rect x="425" y="736" width="300" height="52" rx="7" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+    <text x="440" y="758" font-size="14" font-weight="600" fill="#0f172a">→ diagnosis + sources</text>
+    <text x="440" y="776" font-size="12" fill="#475569">report, page and figure for each statement</text>
+    <path d="M575,458 L575,470" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/><path d="M575,524 L575,536" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+    <path d="M575,590 L575,602" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/><path d="M575,656 L575,668" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+    <path d="M575,722 L575,734" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- ===== lane C: question ===== -->
+  <rect x="760" y="354" width="280" height="446" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <rect x="760" y="354" width="280" height="40" rx="10" fill="#16a34a"/>
+  <rect x="760" y="380" width="280" height="14" fill="#16a34a"/>
+  <text x="900" y="380" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Question</text>
+
+  <g>
+    <rect x="775" y="406" width="250" height="52" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="790" y="428" font-size="14" font-weight="600" fill="#0f172a">Search the reports</text>
+    <text x="790" y="446" font-size="12" fill="#475569">same hybrid search</text>
+    <rect x="775" y="472" width="250" height="52" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="790" y="494" font-size="14" font-weight="600" fill="#0f172a">Answer from the passages</text>
+    <text x="790" y="512" font-size="12" fill="#475569">cited, or "not covered"</text>
+    <rect x="775" y="538" width="250" height="52" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="790" y="560" font-size="14" font-weight="600" fill="#0f172a">Check citations</text>
+    <text x="790" y="578" font-size="12" fill="#475569">ids not retrieved are dropped</text>
+    <rect x="775" y="604" width="250" height="52" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="790" y="626" font-size="14" font-weight="600" fill="#0f172a">→ answer + pages</text>
+    <text x="790" y="644" font-size="12" fill="#475569">report and page for each claim</text>
+    <path d="M900,458 L900,470" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/><path d="M900,524 L900,536" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+    <path d="M900,590 L900,602" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- ===== lane D: out of scope ===== -->
+  <rect x="1060" y="354" width="280" height="446" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="1060" y="354" width="280" height="40" rx="10" fill="#64748b"/>
+  <rect x="1060" y="380" width="280" height="14" fill="#64748b"/>
+  <text x="1200" y="380" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Out of scope</text>
+
+  <g>
+    <rect x="1075" y="406" width="250" height="52" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="1090" y="428" font-size="14" font-weight="600" fill="#0f172a">Say what it can handle</text>
+    <text x="1090" y="446" font-size="12" fill="#475569">no model call</text>
+    <rect x="1075" y="472" width="250" height="52" rx="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6"/>
+    <text x="1090" y="494" font-size="14" font-weight="600" fill="#0f172a">→ short reply</text>
+    <text x="1090" y="512" font-size="12" fill="#475569">drawings, damage photos, questions</text>
+    <path d="M1200,458 L1200,470" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- tracer -->
+  <path d="M225,800 L225,826" stroke="#94a3b8" stroke-width="1.2" fill="none" stroke-dasharray="4 4" marker-end="url(#arrl)"/>
+  <path d="M575,800 L575,826" stroke="#94a3b8" stroke-width="1.2" fill="none" stroke-dasharray="4 4" marker-end="url(#arrl)"/>
+  <path d="M900,800 L900,826" stroke="#94a3b8" stroke-width="1.2" fill="none" stroke-dasharray="4 4" marker-end="url(#arrl)"/>
+  <path d="M1200,800 L1200,826" stroke="#94a3b8" stroke-width="1.2" fill="none" stroke-dasharray="4 4" marker-end="url(#arrl)"/>
+  <rect x="60" y="828" width="1280" height="54" rx="9" fill="#faf5ff" stroke="#a855f7" stroke-width="1.4"/>
+  <text x="80" y="851" font-size="14" font-weight="600" fill="#0f172a">Tracer · traces/traces.db (SQLite)</text>
+  <text x="80" y="870" font-size="12" fill="#475569">every request and every step: name, component, version, inputs, outputs, latency, errors · route included</text>
+
+  <!-- shared services -->
+  <rect x="60" y="900" width="400" height="80" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="80" y="926" font-size="14" font-weight="600" fill="#0f172a">Ollama on the GPU host</text>
+  <text x="80" y="946" font-size="12" fill="#475569">qwen3.5 (9.7B, vision) for reading and answering</text>
+  <text x="80" y="964" font-size="12" fill="#475569">nomic-embed-text for search embeddings</text>
+  <rect x="490" y="900" width="400" height="80" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="510" y="926" font-size="14" font-weight="600" fill="#0f172a">Model-call cache (on disk)</text>
+  <text x="510" y="946" font-size="12" fill="#475569">key: model digest + prompt + schema + image hash</text>
+  <text x="510" y="964" font-size="12" fill="#475569">re-runs and evaluations reuse answers</text>
+  <rect x="920" y="900" width="420" height="80" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="940" y="926" font-size="14" font-weight="600" fill="#0f172a">Report index</text>
+  <text x="940" y="946" font-size="12" fill="#475569">164 passages from 3 NTSB reports, with figure captions</text>
+  <text x="940" y="964" font-size="12" fill="#475569">numpy + JSON files; swap for a vector DB at scale</text>
+
+  <!-- ===== evaluation loop ===== -->
+  <text x="40" y="1036" font-size="13" font-weight="700" fill="#334155" letter-spacing="0.8">VALIDATING A NEW VERSION</text>
+  <g>
+    <rect x="40" y="1050" width="240" height="70" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="58" y="1076" font-size="14" font-weight="600" fill="#0f172a">Registry</text>
+    <text x="58" y="1096" font-size="12" fill="#475569">versions per component:</text>
+    <text x="58" y="1112" font-size="12" fill="#475569">router, extractor, search, diagnosis</text>
+    <rect x="310" y="1050" width="260" height="70" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="328" y="1076" font-size="14" font-weight="600" fill="#0f172a">Run on N cases</text>
+    <text x="328" y="1096" font-size="12" fill="#475569">eval.py run &lt;component&gt; &lt;version&gt;</text>
+    <text x="328" y="1112" font-size="12" fill="#475569">--n N --seed S</text>
+    <rect x="600" y="1050" width="270" height="70" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="618" y="1076" font-size="14" font-weight="600" fill="#0f172a">Results file</text>
+    <text x="618" y="1096" font-size="12" fill="#475569">eval/results/&lt;comp&gt;/&lt;version&gt;/*.json</text>
+    <text x="618" y="1112" font-size="12" fill="#475569">what ran, metrics, every case</text>
+    <rect x="900" y="1050" width="230" height="70" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="918" y="1076" font-size="14" font-weight="600" fill="#0f172a">Compare A vs B</text>
+    <text x="918" y="1096" font-size="12" fill="#475569">metric changes,</text>
+    <text x="918" y="1112" font-size="12" fill="#475569">cases fixed and broken</text>
+    <rect x="1160" y="1050" width="200" height="70" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="1178" y="1076" font-size="14" font-weight="600" fill="#0f172a">See it</text>
+    <text x="1178" y="1096" font-size="12" fill="#475569">UI: Evaluation, Traces</text>
+    <text x="1178" y="1112" font-size="12" fill="#475569">trace.py list / show</text>
+    <path d="M280,1085 L308,1085" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+    <path d="M570,1085 L598,1085" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+    <path d="M870,1085 L898,1085" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+    <path d="M1130,1085 L1158,1085" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  </g>
+
+  <rect x="40" y="1140" width="1320" height="50" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="58" y="1162" font-weight="600" fill="#0f172a" font-size="13">Latest results</text>
+  <text x="58" y="1180" font-size="12" fill="#475569">router v0: 86.8% correct · drawing v1: all-values F1 0.587, annotations 0.498 · damage v1: macro recall 0.517 (v0 ~0.22) · report questions v0: right page cited 95.8%</text>
+</svg>
