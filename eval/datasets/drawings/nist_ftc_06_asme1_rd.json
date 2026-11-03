@@ -1,0 +1,1598 @@
+{
+ "drawing_id": "nist_ftc_06_asme1_rd",
+ "units": "in (stated on the sheet: note 5, UNITS: INCHES)",
+ "status": "unverified (silver): drafted by an AI assistant, not checked by a human. Scores against this key measure agreement with that reference, not accuracy; report them separately from human-verified keys",
+ "drafted_by": "AI assistant (Claude), read from 220 dpi renders and the PDF text layer; the model under test was not used",
+ "verified_by": null,
+ "notes": [
+  "approx_xy = approximate centre of the annotation in page points (page 792 x 612, origin top left), only to help checking",
+  "each row of a composite frame is its own value (modifiers composite_upper / composite_lower)",
+  "counterbore diameter and depth are separate values from the hole they belong to"
+ ],
+ "values": [
+  {
+   "id": "v01",
+   "page": 1,
+   "raw": "NOTES (UNLESS OTHERWISE SPECIFIED): 1. CAD MODEL ___________ REV. __ IS REQUIRED TO COMPLETE PRODUCT DEFINITION.",
+   "kind": "note",
+   "belongs_to": "general notes, note 1",
+   "meaning": "The CAD model (number and revision left blank on the sheet) is part of the product definition.",
+   "approx_xy": [
+    46,
+    77
+   ],
+   "verified": false
+  },
+  {
+   "id": "v02",
+   "page": 1,
+   "raw": "2. DIRECTLY-TOLERANCED DIMENSIONS AND BASIC DIMENSIONS DEFINED ON THE DRAWING TAKE PRECEDENCE OVER DIMENSIONAL DATA DEFINED BY THE MODEL. OBTAIN ALL OTHER DIMENSIONAL DATA FROM THE MODEL. THE MODEL REPRESENTS BASIC DIMENSIONAL DATA UNLESS OTHERWISE SPECIFIED.",
+   "kind": "note",
+   "belongs_to": "general notes, note 2",
+   "meaning": "Sizes printed on the drawing win over the model; every size not printed is taken from the model as basic.",
+   "approx_xy": [
+    46,
+    110
+   ],
+   "verified": false
+  },
+  {
+   "id": "v03",
+   "page": 1,
+   "raw": "3. APPLICABLE STANDARDS: ASME Y14.41-2003 APPLIES TO DATASET. ASME Y14.5M-1994 APPLIES TO DIMENSIONING AND TOLERANCING.",
+   "kind": "note",
+   "belongs_to": "general notes, note 3",
+   "meaning": "Annotations follow ASME Y14.41-2003 (model-based definition) and ASME Y14.5M-1994 (GD&T).",
+   "approx_xy": [
+    46,
+    196
+   ],
+   "verified": false
+  },
+  {
+   "id": "v04",
+   "page": 1,
+   "raw": "4. ⌓ .05 | A | B | C APPLIES TO ALL UNTOLERANCED SURFACES.",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "profile_of_a_surface",
+   "tolerance": 0.05,
+   "datums": [
+    "A",
+    "B",
+    "C"
+   ],
+   "belongs_to": "every surface without its own tolerance (general note 4)",
+   "meaning": "Any surface not toleranced elsewhere must lie in a .05 in wide zone around the true CAD shape, located from datums A, B and C.",
+   "approx_xy": [
+    95,
+    250
+   ],
+   "verified": false
+  },
+  {
+   "id": "v05",
+   "page": 1,
+   "raw": "5. UNITS: INCHES",
+   "kind": "note",
+   "belongs_to": "general notes, note 5",
+   "meaning": "All sizes on this drawing are in inches.",
+   "approx_xy": [
+    85,
+    284
+   ],
+   "verified": false
+  },
+  {
+   "id": "v06",
+   "page": 1,
+   "raw": "Feature and Specification Index nist_ftc_06_asme1_rd_fsi.pdf",
+   "kind": "note",
+   "belongs_to": "box at top right",
+   "meaning": "Name of the companion document that indexes the features and specifications.",
+   "approx_xy": [
+    674,
+    60
+   ],
+   "verified": false
+  },
+  {
+   "id": "v07",
+   "page": 1,
+   "raw": "2X CR.50 ±.02",
+   "kind": "radius",
+   "count": 2,
+   "unit": "in",
+   "nominal": 0.5,
+   "plus": 0.02,
+   "minus": -0.02,
+   "lower": 0.48,
+   "upper": 0.52,
+   "modifiers": [
+    "controlled_radius"
+   ],
+   "belongs_to": "the 2 rounded top edges of the upright lugs",
+   "meaning": "Controlled radius .50 in, from .48 to .52, with no flats or reversals along the curve.",
+   "approx_xy": [
+    540,
+    124
+   ],
+   "verified": false
+  },
+  {
+   "id": "v08",
+   "page": 1,
+   "raw": "24X R.125 ±.020",
+   "kind": "radius",
+   "count": 24,
+   "unit": "in",
+   "nominal": 0.125,
+   "plus": 0.02,
+   "minus": -0.02,
+   "lower": 0.105,
+   "upper": 0.145,
+   "belongs_to": "24 fillets, e.g. where the lugs meet the top face",
+   "meaning": "Fillet radius .125 in, from .105 to .145, in 24 places.",
+   "approx_xy": [
+    550,
+    139
+   ],
+   "verified": false
+  },
+  {
+   "id": "v09",
+   "page": 1,
+   "raw": "(SR.500)",
+   "kind": "radius",
+   "unit": "in",
+   "nominal": 0.5,
+   "modifiers": [
+    "spherical",
+    "reference"
+   ],
+   "belongs_to": "spherical seat at the bottom of the hole in the top of the left block",
+   "meaning": "Reference spherical radius .500 in: for information only, not to be inspected.",
+   "approx_xy": [
+    334,
+    171
+   ],
+   "verified": false,
+   "check_hint": "leader ends inside that hole; check what the spherical radius belongs to"
+  },
+  {
+   "id": "v10",
+   "page": 1,
+   "raw": "2X SØ1.250 ±.008",
+   "kind": "diameter",
+   "count": 2,
+   "unit": "in",
+   "nominal": 1.25,
+   "plus": 0.008,
+   "minus": -0.008,
+   "lower": 1.242,
+   "upper": 1.258,
+   "modifiers": [
+    "spherical"
+   ],
+   "belongs_to": "the 2 balls (spheres)",
+   "meaning": "Ball diameter 1.250 in, from 1.242 to 1.258, on both balls.",
+   "approx_xy": [
+    579,
+    169
+   ],
+   "verified": false
+  },
+  {
+   "id": "v11",
+   "page": 1,
+   "raw": "⌖ SØ.025 | D | B | C",
+   "kind": "feature_control_frame",
+   "count": 2,
+   "unit": "in",
+   "characteristic": "position",
+   "tolerance": 0.025,
+   "datums": [
+    "D",
+    "B",
+    "C"
+   ],
+   "modifiers": [
+    "spherical_diameter_zone"
+   ],
+   "belongs_to": "centres of the 2 balls",
+   "meaning": "Each ball's centre must lie inside a sphere of diameter .025 in around its true position from D, B, C.",
+   "approx_xy": [
+    592,
+    191
+   ],
+   "verified": false
+  },
+  {
+   "id": "v12",
+   "page": 1,
+   "raw": "⌓ .02 | A | B | C",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "profile_of_a_surface",
+   "tolerance": 0.02,
+   "datums": [
+    "A",
+    "B",
+    "C"
+   ],
+   "belongs_to": "top face around the cylinder bosses (the face that is datum feature D)",
+   "meaning": "The face must lie in a .02 in wide zone around the true CAD shape, located from datums A, B and C.",
+   "approx_xy": [
+    632,
+    213
+   ],
+   "verified": false,
+   "check_hint": "upper of two stacked frames; the lower one is the flatness .01"
+  },
+  {
+   "id": "v13",
+   "page": 1,
+   "raw": "▱ .01",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "flatness",
+   "tolerance": 0.01,
+   "datums": [],
+   "belongs_to": "same face as the profile .02 above (datum feature D)",
+   "meaning": "The face must lie between two parallel planes .01 in apart.",
+   "approx_xy": [
+    625,
+    224
+   ],
+   "verified": false
+  },
+  {
+   "id": "v14",
+   "page": 1,
+   "raw": "D",
+   "kind": "datum_feature",
+   "label": "D",
+   "belongs_to": "top face around the cylinder bosses",
+   "meaning": "This face is datum feature D.",
+   "approx_xy": [
+    622,
+    252
+   ],
+   "verified": false
+  },
+  {
+   "id": "v15",
+   "page": 1,
+   "raw": "2X Ø.562 ±.008",
+   "kind": "diameter",
+   "count": 2,
+   "unit": "in",
+   "nominal": 0.562,
+   "plus": 0.008,
+   "minus": -0.008,
+   "lower": 0.554,
+   "upper": 0.57,
+   "belongs_to": "2 counterbored holes in the end blocks",
+   "meaning": "Hole diameter .562 in, from .554 to .570, in 2 places.",
+   "approx_xy": [
+    190,
+    314
+   ],
+   "verified": false,
+   "check_hint": "leader goes to the hole in the left end block; the second hole is on the far side"
+  },
+  {
+   "id": "v16",
+   "page": 1,
+   "raw": "⌖ Ø.015 | C | A | B",
+   "kind": "feature_control_frame",
+   "count": 2,
+   "unit": "in",
+   "characteristic": "position",
+   "tolerance": 0.015,
+   "datums": [
+    "C",
+    "A",
+    "B"
+   ],
+   "modifiers": [
+    "diameter_zone"
+   ],
+   "belongs_to": "axes of the 2 Ø.562 holes",
+   "meaning": "Each hole axis must lie in a cylinder of diameter .015 in around its true position from C, A, B.",
+   "approx_xy": [
+    180,
+    335
+   ],
+   "verified": false
+  },
+  {
+   "id": "v17",
+   "page": 1,
+   "raw": "2X ⌴ Ø.812 ±.020",
+   "kind": "diameter",
+   "count": 2,
+   "unit": "in",
+   "nominal": 0.812,
+   "plus": 0.02,
+   "minus": -0.02,
+   "lower": 0.792,
+   "upper": 0.832,
+   "modifiers": [
+    "counterbore"
+   ],
+   "belongs_to": "counterbores of the 2 Ø.562 holes",
+   "meaning": "Counterbore diameter .812 in, from .792 to .832.",
+   "approx_xy": [
+    164,
+    367
+   ],
+   "verified": false
+  },
+  {
+   "id": "v18",
+   "page": 1,
+   "raw": "↧ .56 ±.02",
+   "kind": "linear_dimension",
+   "count": 2,
+   "unit": "in",
+   "nominal": 0.56,
+   "plus": 0.02,
+   "minus": -0.02,
+   "lower": 0.54,
+   "upper": 0.58,
+   "modifiers": [
+    "depth"
+   ],
+   "belongs_to": "depth of the 2 Ø.812 counterbores",
+   "meaning": "Counterbore depth .56 in, from .54 to .58.",
+   "approx_xy": [
+    209,
+    344
+   ],
+   "verified": false
+  },
+  {
+   "id": "v19",
+   "page": 1,
+   "raw": "⌖ Ø.025Ⓜ | C | A | B",
+   "kind": "feature_control_frame",
+   "count": 2,
+   "unit": "in",
+   "characteristic": "position",
+   "tolerance": 0.025,
+   "datums": [
+    "C",
+    "A",
+    "B"
+   ],
+   "modifiers": [
+    "diameter_zone",
+    "MMC"
+   ],
+   "belongs_to": "axes of the 2 Ø.812 counterbores",
+   "meaning": "Each counterbore axis must lie in a Ø.025 in zone around its true position from C, A, B; the zone grows as the counterbore departs from its smallest size (MMC).",
+   "approx_xy": [
+    187,
+    380
+   ],
+   "verified": false
+  },
+  {
+   "id": "v20",
+   "page": 1,
+   "raw": "4X Ø.415 ±.008",
+   "kind": "diameter",
+   "count": 4,
+   "unit": "in",
+   "nominal": 0.415,
+   "plus": 0.008,
+   "minus": -0.008,
+   "lower": 0.407,
+   "upper": 0.423,
+   "belongs_to": "4 counterbored holes in the top face",
+   "meaning": "Hole diameter .415 in, from .407 to .423, in 4 places.",
+   "approx_xy": [
+    216,
+    419
+   ],
+   "verified": false
+  },
+  {
+   "id": "v21",
+   "page": 1,
+   "raw": "⌴ Ø.625 ±.020",
+   "kind": "diameter",
+   "count": 4,
+   "unit": "in",
+   "nominal": 0.625,
+   "plus": 0.02,
+   "minus": -0.02,
+   "lower": 0.605,
+   "upper": 0.645,
+   "modifiers": [
+    "counterbore"
+   ],
+   "belongs_to": "counterbores of the 4 Ø.415 holes",
+   "meaning": "Counterbore diameter .625 in, from .605 to .645.",
+   "approx_xy": [
+    196,
+    435
+   ],
+   "verified": false
+  },
+  {
+   "id": "v22",
+   "page": 1,
+   "raw": "↧ .50 ±.02",
+   "kind": "linear_dimension",
+   "count": 4,
+   "unit": "in",
+   "nominal": 0.5,
+   "plus": 0.02,
+   "minus": -0.02,
+   "lower": 0.48,
+   "upper": 0.52,
+   "modifiers": [
+    "depth"
+   ],
+   "belongs_to": "depth of the 4 Ø.625 counterbores",
+   "meaning": "Counterbore depth .50 in, from .48 to .52.",
+   "approx_xy": [
+    257,
+    427
+   ],
+   "verified": false
+  },
+  {
+   "id": "v23",
+   "page": 1,
+   "raw": "⌖ Ø.025Ⓜ | A | B | C",
+   "kind": "feature_control_frame",
+   "count": 4,
+   "unit": "in",
+   "characteristic": "position",
+   "tolerance": 0.025,
+   "datums": [
+    "A",
+    "B",
+    "C"
+   ],
+   "modifiers": [
+    "diameter_zone",
+    "MMC"
+   ],
+   "belongs_to": "axes of the 4 counterbored Ø.415 holes",
+   "meaning": "Each hole axis must lie in a Ø.025 in zone around its true position from A, B, C; the zone grows as the hole departs from its smallest size (MMC).",
+   "approx_xy": [
+    226,
+    445
+   ],
+   "verified": false
+  },
+  {
+   "id": "v24",
+   "page": 1,
+   "raw": "▱ .01",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "flatness",
+   "tolerance": 0.01,
+   "datums": [],
+   "belongs_to": "bottom face of the base (datum feature A)",
+   "meaning": "The bottom face must lie between two parallel planes .01 in apart.",
+   "approx_xy": [
+    325,
+    488
+   ],
+   "verified": false,
+   "check_hint": "leader ends on the bottom edge; the bottom face itself is hidden in this view"
+  },
+  {
+   "id": "v25",
+   "page": 1,
+   "raw": "A",
+   "kind": "datum_feature",
+   "label": "A",
+   "belongs_to": "bottom face of the base",
+   "meaning": "The bottom face is datum feature A.",
+   "approx_xy": [
+    326,
+    514
+   ],
+   "verified": false
+  },
+  {
+   "id": "v26",
+   "page": 1,
+   "raw": "4X Ø.281 ±.008",
+   "kind": "diameter",
+   "count": 4,
+   "unit": "in",
+   "nominal": 0.281,
+   "plus": 0.008,
+   "minus": -0.008,
+   "lower": 0.273,
+   "upper": 0.289,
+   "belongs_to": "4 holes through the cylinder bosses",
+   "meaning": "Hole diameter .281 in, from .273 to .289, in 4 places.",
+   "approx_xy": [
+    412,
+    486
+   ],
+   "verified": false,
+   "check_hint": "check that the leader goes to the small hole in a cylinder boss"
+  },
+  {
+   "id": "v27",
+   "page": 1,
+   "raw": "⌖ Ø.015 | E | A | B",
+   "kind": "feature_control_frame",
+   "count": 4,
+   "unit": "in",
+   "characteristic": "position",
+   "tolerance": 0.015,
+   "datums": [
+    "E",
+    "A",
+    "B"
+   ],
+   "modifiers": [
+    "diameter_zone"
+   ],
+   "belongs_to": "axes of the 4 Ø.281 holes",
+   "meaning": "Each hole axis must lie in a cylinder of diameter .015 in around its true position from E, A, B.",
+   "approx_xy": [
+    419,
+    501
+   ],
+   "verified": false
+  },
+  {
+   "id": "v28",
+   "page": 1,
+   "raw": "F",
+   "kind": "datum_feature",
+   "label": "F",
+   "count": 4,
+   "belongs_to": "each of the 4 cylinder bosses, individually",
+   "meaning": "Each cylinder boss is its own datum feature F (4X INDIVIDUALLY).",
+   "approx_xy": [
+    491,
+    461
+   ],
+   "verified": false
+  },
+  {
+   "id": "v29",
+   "page": 1,
+   "raw": "⌴ Ø.40 ±.01",
+   "kind": "diameter",
+   "count": 4,
+   "unit": "in",
+   "nominal": 0.4,
+   "plus": 0.01,
+   "minus": -0.01,
+   "lower": 0.39,
+   "upper": 0.41,
+   "modifiers": [
+    "counterbore",
+    "individually"
+   ],
+   "belongs_to": "counterbore at the end of each cylinder boss",
+   "meaning": "Counterbore diameter .40 in, from .39 to .41, on each of the 4 bosses.",
+   "approx_xy": [
+    662,
+    348
+   ],
+   "verified": false
+  },
+  {
+   "id": "v30",
+   "page": 1,
+   "raw": "↧ .31 ±.02",
+   "kind": "linear_dimension",
+   "count": 4,
+   "unit": "in",
+   "nominal": 0.31,
+   "plus": 0.02,
+   "minus": -0.02,
+   "lower": 0.29,
+   "upper": 0.33,
+   "modifiers": [
+    "depth",
+    "individually"
+   ],
+   "belongs_to": "depth of the Ø.40 counterbores",
+   "meaning": "Counterbore depth .31 in, from .29 to .33.",
+   "approx_xy": [
+    707,
+    308
+   ],
+   "verified": false
+  },
+  {
+   "id": "v31",
+   "page": 1,
+   "raw": "⌖ Ø.02Ⓜ | F (4X INDIVIDUALLY)",
+   "kind": "feature_control_frame",
+   "count": 4,
+   "unit": "in",
+   "characteristic": "position",
+   "tolerance": 0.02,
+   "datums": [
+    "F"
+   ],
+   "modifiers": [
+    "diameter_zone",
+    "MMC",
+    "individually"
+   ],
+   "belongs_to": "axes of the 4 Ø.40 counterbores",
+   "meaning": "Each counterbore axis must lie in a Ø.02 in zone (growing with size departure, MMC) around its true position relative to its own boss (datum F).",
+   "approx_xy": [
+    671,
+    364
+   ],
+   "verified": false
+  },
+  {
+   "id": "v32",
+   "page": 1,
+   "raw": "NIST PMI Test Models - 2014",
+   "kind": "title_block",
+   "belongs_to": "sheet header",
+   "meaning": "Collection and year.",
+   "approx_xy": [
+    177,
+    31
+   ],
+   "verified": false
+  },
+  {
+   "id": "v33",
+   "page": 1,
+   "raw": "PMI Fully-Toleranced Test Case 6 - View A",
+   "kind": "title_block",
+   "belongs_to": "title block",
+   "meaning": "Drawing title, sheet 1 (view A).",
+   "approx_xy": [
+    396,
+    564
+   ],
+   "verified": false
+  },
+  {
+   "id": "v34",
+   "page": 1,
+   "raw": "Includes Atomic Test Cases - 52, 53, 72, 87, 88, 89",
+   "kind": "title_block",
+   "belongs_to": "title block",
+   "meaning": "The smaller NIST test cases whose annotations this view combines.",
+   "approx_xy": [
+    396,
+    579
+   ],
+   "verified": false
+  },
+  {
+   "id": "v35",
+   "page": 1,
+   "raw": "Rev D",
+   "kind": "title_block",
+   "belongs_to": "title block",
+   "meaning": "Drawing revision D.",
+   "approx_xy": [
+    736,
+    583
+   ],
+   "verified": false
+  },
+  {
+   "id": "v36",
+   "page": 1,
+   "raw": "nist_ftc_06_asme1_rd",
+   "kind": "title_block",
+   "belongs_to": "right margin, vertical",
+   "meaning": "Drawing number.",
+   "approx_xy": [
+    766,
+    452
+   ],
+   "verified": false
+  },
+  {
+   "id": "v37",
+   "page": 2,
+   "raw": "⌓ .04 | A | B | C",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "profile_of_a_surface",
+   "tolerance": 0.04,
+   "datums": [
+    "A",
+    "B",
+    "C"
+   ],
+   "belongs_to": "sloped face of the wedge in the middle",
+   "meaning": "The sloped face must lie in a .04 in wide zone around the true CAD shape, located from A, B, C.",
+   "approx_xy": [
+    281,
+    147
+   ],
+   "verified": false
+  },
+  {
+   "id": "v38",
+   "page": 2,
+   "raw": "1.00 : 2.00",
+   "kind": "slope",
+   "belongs_to": "sloped face of the wedge in the middle",
+   "meaning": "Slope of 1.00 to 2.00: the face rises 1.00 for every 2.00 along its length.",
+   "approx_xy": [
+    331,
+    144
+   ],
+   "verified": false,
+   "check_hint": "symbol is a right triangle (slope); check it is not the conical taper symbol"
+  },
+  {
+   "id": "v39",
+   "page": 2,
+   "raw": "⌓ .02 | A | B | C",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "profile_of_a_surface",
+   "tolerance": 0.02,
+   "datums": [
+    "A",
+    "B",
+    "C"
+   ],
+   "belongs_to": "top face of the raised back block (datum feature E)",
+   "meaning": "The face must lie in a .02 in wide zone around the true CAD shape, located from A, B, C.",
+   "approx_xy": [
+    517,
+    98
+   ],
+   "verified": false,
+   "check_hint": "upper of two stacked frames; the lower one is the flatness .01"
+  },
+  {
+   "id": "v40",
+   "page": 2,
+   "raw": "▱ .01",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "flatness",
+   "tolerance": 0.01,
+   "datums": [],
+   "belongs_to": "same face as the profile .02 above (datum feature E)",
+   "meaning": "The face must lie between two parallel planes .01 in apart.",
+   "approx_xy": [
+    491,
+    110
+   ],
+   "verified": false
+  },
+  {
+   "id": "v41",
+   "page": 2,
+   "raw": "E",
+   "kind": "datum_feature",
+   "label": "E",
+   "belongs_to": "top face of the raised back block",
+   "meaning": "This face is datum feature E.",
+   "approx_xy": [
+    480,
+    128
+   ],
+   "verified": false
+  },
+  {
+   "id": "v42",
+   "page": 2,
+   "raw": "⌓ .05 | D | B | C",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "profile_of_a_surface",
+   "tolerance": 0.05,
+   "datums": [
+    "D",
+    "B",
+    "C"
+   ],
+   "modifiers": [
+    "composite_upper"
+   ],
+   "belongs_to": "conical surface of the back cone",
+   "meaning": "Upper row of a composite profile: the cone surface must lie in a .05 in zone located from D, B, C.",
+   "approx_xy": [
+    494,
+    157
+   ],
+   "verified": false
+  },
+  {
+   "id": "v43",
+   "page": 2,
+   "raw": ".01 | D",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "profile_of_a_surface",
+   "tolerance": 0.01,
+   "datums": [
+    "D"
+   ],
+   "modifiers": [
+    "composite_lower"
+   ],
+   "belongs_to": "conical surface of the back cone",
+   "meaning": "Lower row of the composite profile: within the .05 zone, the cone's shape and its orientation to D must be within .01 in.",
+   "approx_xy": [
+    488,
+    171
+   ],
+   "verified": false
+  },
+  {
+   "id": "v44",
+   "page": 2,
+   "raw": "2X 1.00 : 3.00",
+   "kind": "conical_taper",
+   "count": 2,
+   "belongs_to": "the 2 cones",
+   "meaning": "Conical taper of 1.00 to 3.00: the diameter changes by 1.00 for every 3.00 of length, on both cones.",
+   "approx_xy": [
+    154,
+    255
+   ],
+   "verified": false,
+   "check_hint": "symbol is the conical-taper triangle; check the leaders go to both cones"
+  },
+  {
+   "id": "v45",
+   "page": 2,
+   "raw": "⌓ .05 | D | B | C",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "profile_of_a_surface",
+   "tolerance": 0.05,
+   "datums": [
+    "D",
+    "B",
+    "C"
+   ],
+   "modifiers": [
+    "composite_upper"
+   ],
+   "belongs_to": "conical surface of the front cone",
+   "meaning": "Upper row of a composite profile: the cone surface must lie in a .05 in zone located from D, B, C.",
+   "approx_xy": [
+    134,
+    291
+   ],
+   "verified": false
+  },
+  {
+   "id": "v46",
+   "page": 2,
+   "raw": ".01 | D",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "profile_of_a_surface",
+   "tolerance": 0.01,
+   "datums": [
+    "D"
+   ],
+   "modifiers": [
+    "composite_lower"
+   ],
+   "belongs_to": "conical surface of the front cone",
+   "meaning": "Lower row of the composite profile: within the .05 zone, the cone's shape and its orientation to D must be within .01 in.",
+   "approx_xy": [
+    131,
+    308
+   ],
+   "verified": false
+  },
+  {
+   "id": "v47",
+   "page": 2,
+   "raw": "⊥ .012 | A | B",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "perpendicularity",
+   "tolerance": 0.012,
+   "datums": [
+    "A",
+    "B"
+   ],
+   "belongs_to": "right end face (datum feature C)",
+   "meaning": "The end face must lie between two parallel planes .012 in apart, perpendicular to datums A and B.",
+   "approx_xy": [
+    661,
+    288
+   ],
+   "verified": false
+  },
+  {
+   "id": "v48",
+   "page": 2,
+   "raw": "C",
+   "kind": "datum_feature",
+   "label": "C",
+   "belongs_to": "right end face",
+   "meaning": "The right end face is datum feature C.",
+   "approx_xy": [
+    645,
+    311
+   ],
+   "verified": false
+  },
+  {
+   "id": "v49",
+   "page": 2,
+   "raw": "12.00 ±.01",
+   "kind": "linear_dimension",
+   "unit": "in",
+   "nominal": 12.0,
+   "plus": 0.01,
+   "minus": -0.01,
+   "lower": 11.99,
+   "upper": 12.01,
+   "belongs_to": "overall width between the two long side faces",
+   "meaning": "Width 12.00 in, from 11.99 to 12.01; this width is datum feature B.",
+   "approx_xy": [
+    511,
+    412
+   ],
+   "verified": false,
+   "check_hint": "check which two faces the 12.00 is measured between"
+  },
+  {
+   "id": "v50",
+   "page": 2,
+   "raw": "⊥ .012 | A",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "perpendicularity",
+   "tolerance": 0.012,
+   "datums": [
+    "A"
+   ],
+   "belongs_to": "centre plane of the 12.00 width (datum feature B)",
+   "meaning": "The centre plane of the 12.00 width must be perpendicular to datum A within .012 in.",
+   "approx_xy": [
+    530,
+    425
+   ],
+   "verified": false
+  },
+  {
+   "id": "v51",
+   "page": 2,
+   "raw": "B",
+   "kind": "datum_feature",
+   "label": "B",
+   "belongs_to": "the 12.00 width (its centre plane)",
+   "meaning": "The 12.00 width is datum feature B: its centre plane is datum B.",
+   "approx_xy": [
+    555,
+    431
+   ],
+   "verified": false
+  },
+  {
+   "id": "v52",
+   "page": 2,
+   "raw": "NIST PMI Test Models - 2014",
+   "kind": "title_block",
+   "belongs_to": "title block",
+   "meaning": "Collection and year.",
+   "approx_xy": [
+    177,
+    31
+   ],
+   "verified": false
+  },
+  {
+   "id": "v53",
+   "page": 2,
+   "raw": "PMI Fully-Toleranced Test Case 6 - View B",
+   "kind": "title_block",
+   "belongs_to": "title block",
+   "meaning": "Drawing title, sheet 2 (view B).",
+   "approx_xy": [
+    396,
+    564
+   ],
+   "verified": false
+  },
+  {
+   "id": "v54",
+   "page": 2,
+   "raw": "Includes Atomic Test Cases - 57, 58",
+   "kind": "title_block",
+   "belongs_to": "title block",
+   "meaning": "The smaller NIST test cases this view combines.",
+   "approx_xy": [
+    396,
+    579
+   ],
+   "verified": false
+  },
+  {
+   "id": "v55",
+   "page": 2,
+   "raw": "Rev D",
+   "kind": "title_block",
+   "belongs_to": "title block",
+   "meaning": "Drawing revision D.",
+   "approx_xy": [
+    736,
+    583
+   ],
+   "verified": false
+  },
+  {
+   "id": "v56",
+   "page": 2,
+   "raw": "nist_ftc_06_asme1_rd",
+   "kind": "title_block",
+   "belongs_to": "title block",
+   "meaning": "Drawing number.",
+   "approx_xy": [
+    766,
+    452
+   ],
+   "verified": false
+  },
+  {
+   "id": "v57",
+   "page": 3,
+   "raw": "View Rotated 45°",
+   "kind": "note",
+   "belongs_to": "top right of the sheet",
+   "meaning": "This view is shown rotated by 45°.",
+   "approx_xy": [
+    708,
+    63
+   ],
+   "verified": false
+  },
+  {
+   "id": "v58",
+   "page": 3,
+   "raw": "(1.106)",
+   "kind": "linear_dimension",
+   "unit": "in",
+   "nominal": 1.106,
+   "modifiers": [
+    "reference"
+   ],
+   "belongs_to": "left V-groove: distance across its opening",
+   "meaning": "Reference dimension 1.106 in: for information only.",
+   "approx_xy": [
+    363,
+    106
+   ],
+   "verified": false,
+   "check_hint": "check which two lines the 1.106 spans (wider than the .500 slot)"
+  },
+  {
+   "id": "v59",
+   "page": 3,
+   "raw": ".500 ±.008",
+   "kind": "linear_dimension",
+   "unit": "in",
+   "nominal": 0.5,
+   "plus": 0.008,
+   "minus": -0.008,
+   "lower": 0.492,
+   "upper": 0.508,
+   "belongs_to": "width of the slot in the left V-groove",
+   "meaning": "Slot width .500 in, from .492 to .508.",
+   "approx_xy": [
+    216,
+    129
+   ],
+   "verified": false
+  },
+  {
+   "id": "v60",
+   "page": 3,
+   "raw": "⌖ .025 | D | C | J",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "position",
+   "tolerance": 0.025,
+   "datums": [
+    "D",
+    "C",
+    "J"
+   ],
+   "belongs_to": "centre plane of the left slot",
+   "meaning": "The slot's centre plane must lie in a .025 in wide zone around its true position from D, C and J.",
+   "approx_xy": [
+    236,
+    141
+   ],
+   "verified": false
+  },
+  {
+   "id": "v61",
+   "page": 3,
+   "raw": "J1",
+   "kind": "datum_target",
+   "label": "J1",
+   "belongs_to": "contact point on a sloped face of the left V-groove",
+   "meaning": "Datum target J1: one of the two points that together establish datum J.",
+   "approx_xy": [
+    265,
+    190
+   ],
+   "verified": false,
+   "check_hint": "upper half of the target symbol is empty: no target-area size given"
+  },
+  {
+   "id": "v62",
+   "page": 3,
+   "raw": "J2",
+   "kind": "datum_target",
+   "label": "J2",
+   "belongs_to": "contact point on a sloped face of the left V-groove",
+   "meaning": "Datum target J2: one of the two points that together establish datum J.",
+   "approx_xy": [
+    370,
+    190
+   ],
+   "verified": false,
+   "check_hint": "upper half of the target symbol is empty: no target-area size given"
+  },
+  {
+   "id": "v63",
+   "page": 3,
+   "raw": "⌓ .05 | D | B | C (2 SURFACES)",
+   "kind": "feature_control_frame",
+   "count": 2,
+   "unit": "in",
+   "characteristic": "profile_of_a_surface",
+   "tolerance": 0.05,
+   "datums": [
+    "D",
+    "B",
+    "C"
+   ],
+   "modifiers": [
+    "composite_upper"
+   ],
+   "belongs_to": "the 2 sloped faces of the left V-groove",
+   "meaning": "Upper row of a composite profile: both faces must lie in a .05 in zone located from D, B, C.",
+   "approx_xy": [
+    196,
+    220
+   ],
+   "verified": false
+  },
+  {
+   "id": "v64",
+   "page": 3,
+   "raw": ".01 | D",
+   "kind": "feature_control_frame",
+   "count": 2,
+   "unit": "in",
+   "characteristic": "profile_of_a_surface",
+   "tolerance": 0.01,
+   "datums": [
+    "D"
+   ],
+   "modifiers": [
+    "composite_lower"
+   ],
+   "belongs_to": "the 2 sloped faces of the left V-groove",
+   "meaning": "Lower row of the composite profile: within the .05 zone, the faces' shape and orientation to D must be within .01 in.",
+   "approx_xy": [
+    187,
+    231
+   ],
+   "verified": false
+  },
+  {
+   "id": "v65",
+   "page": 3,
+   "raw": "(1.106)",
+   "kind": "linear_dimension",
+   "unit": "in",
+   "nominal": 1.106,
+   "modifiers": [
+    "reference"
+   ],
+   "belongs_to": "right V-groove: distance across its opening",
+   "meaning": "Reference dimension 1.106 in: for information only.",
+   "approx_xy": [
+    547,
+    106
+   ],
+   "verified": false,
+   "check_hint": "check which two lines the 1.106 spans (wider than the .500 slot)"
+  },
+  {
+   "id": "v66",
+   "page": 3,
+   "raw": ".500 ±.008",
+   "kind": "linear_dimension",
+   "unit": "in",
+   "nominal": 0.5,
+   "plus": 0.008,
+   "minus": -0.008,
+   "lower": 0.492,
+   "upper": 0.508,
+   "belongs_to": "width of the slot in the right V-groove",
+   "meaning": "Slot width .500 in, from .492 to .508.",
+   "approx_xy": [
+    586,
+    129
+   ],
+   "verified": false
+  },
+  {
+   "id": "v67",
+   "page": 3,
+   "raw": "⌖ .025 | D | C | K",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "position",
+   "tolerance": 0.025,
+   "datums": [
+    "D",
+    "C",
+    "K"
+   ],
+   "belongs_to": "centre plane of the right slot",
+   "meaning": "The slot's centre plane must lie in a .025 in wide zone around its true position from D, C and K.",
+   "approx_xy": [
+    566,
+    141
+   ],
+   "verified": false
+  },
+  {
+   "id": "v68",
+   "page": 3,
+   "raw": "K1",
+   "kind": "datum_target",
+   "label": "K1",
+   "belongs_to": "contact point on a sloped face of the right V-groove",
+   "meaning": "Datum target K1: one of the two points that together establish datum K.",
+   "approx_xy": [
+    445,
+    190
+   ],
+   "verified": false,
+   "check_hint": "upper half of the target symbol is empty: no target-area size given"
+  },
+  {
+   "id": "v69",
+   "page": 3,
+   "raw": "K2",
+   "kind": "datum_target",
+   "label": "K2",
+   "belongs_to": "contact point on a sloped face of the right V-groove",
+   "meaning": "Datum target K2: one of the two points that together establish datum K.",
+   "approx_xy": [
+    550,
+    190
+   ],
+   "verified": false,
+   "check_hint": "upper half of the target symbol is empty: no target-area size given"
+  },
+  {
+   "id": "v70",
+   "page": 3,
+   "raw": "⌓ .05 | D | B | C (2 SURFACES)",
+   "kind": "feature_control_frame",
+   "count": 2,
+   "unit": "in",
+   "characteristic": "profile_of_a_surface",
+   "tolerance": 0.05,
+   "datums": [
+    "D",
+    "B",
+    "C"
+   ],
+   "modifiers": [
+    "composite_upper"
+   ],
+   "belongs_to": "the 2 sloped faces of the right V-groove",
+   "meaning": "Upper row of a composite profile: both faces must lie in a .05 in zone located from D, B, C.",
+   "approx_xy": [
+    645,
+    220
+   ],
+   "verified": false
+  },
+  {
+   "id": "v71",
+   "page": 3,
+   "raw": ".01 | D",
+   "kind": "feature_control_frame",
+   "count": 2,
+   "unit": "in",
+   "characteristic": "profile_of_a_surface",
+   "tolerance": 0.01,
+   "datums": [
+    "D"
+   ],
+   "modifiers": [
+    "composite_lower"
+   ],
+   "belongs_to": "the 2 sloped faces of the right V-groove",
+   "meaning": "Lower row of the composite profile: within the .05 zone, the faces' shape and orientation to D must be within .01 in.",
+   "approx_xy": [
+    635,
+    231
+   ],
+   "verified": false
+  },
+  {
+   "id": "v72",
+   "page": 3,
+   "raw": "Ø.250 ±.008",
+   "kind": "diameter",
+   "unit": "in",
+   "nominal": 0.25,
+   "plus": 0.008,
+   "minus": -0.008,
+   "lower": 0.242,
+   "upper": 0.258,
+   "belongs_to": "hole in the top of the left cone",
+   "meaning": "Hole diameter .250 in, from .242 to .258.",
+   "approx_xy": [
+    203,
+    340
+   ],
+   "verified": false
+  },
+  {
+   "id": "v73",
+   "page": 3,
+   "raw": "↧ .50 ±.05",
+   "kind": "linear_dimension",
+   "unit": "in",
+   "nominal": 0.5,
+   "plus": 0.05,
+   "minus": -0.05,
+   "lower": 0.45,
+   "upper": 0.55,
+   "modifiers": [
+    "depth"
+   ],
+   "belongs_to": "depth of the hole in the left cone",
+   "meaning": "Hole depth .50 in, from .45 to .55.",
+   "approx_xy": [
+    203,
+    349
+   ],
+   "verified": false
+  },
+  {
+   "id": "v74",
+   "page": 3,
+   "raw": "⌖ Ø.015 | D | G",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "position",
+   "tolerance": 0.015,
+   "datums": [
+    "D",
+    "G"
+   ],
+   "modifiers": [
+    "diameter_zone"
+   ],
+   "belongs_to": "axis of the hole in the left cone",
+   "meaning": "The hole axis must lie in a cylinder of diameter .015 in around its true position from D and G.",
+   "approx_xy": [
+    187,
+    360
+   ],
+   "verified": false
+  },
+  {
+   "id": "v75",
+   "page": 3,
+   "raw": "(Ø1.000)",
+   "kind": "diameter",
+   "unit": "in",
+   "nominal": 1.0,
+   "modifiers": [
+    "reference"
+   ],
+   "belongs_to": "left cone, at the circle where datum target G1 sits",
+   "meaning": "Reference diameter 1.000 in: for information only.",
+   "approx_xy": [
+    200,
+    395
+   ],
+   "verified": false
+  },
+  {
+   "id": "v76",
+   "page": 3,
+   "raw": "G1",
+   "kind": "datum_target",
+   "label": "G1",
+   "belongs_to": "circular line on the left cone at Ø1.000",
+   "meaning": "Datum target G1: a circular target line on the cone that establishes datum G (the cone's axis).",
+   "approx_xy": [
+    208,
+    442
+   ],
+   "verified": false,
+   "check_hint": "check that the target is the dashed circle on the cone"
+  },
+  {
+   "id": "v77",
+   "page": 3,
+   "raw": "Ø.250 ±.008",
+   "kind": "diameter",
+   "unit": "in",
+   "nominal": 0.25,
+   "plus": 0.008,
+   "minus": -0.008,
+   "lower": 0.242,
+   "upper": 0.258,
+   "belongs_to": "hole in the top of the right cone",
+   "meaning": "Hole diameter .250 in, from .242 to .258.",
+   "approx_xy": [
+    622,
+    340
+   ],
+   "verified": false
+  },
+  {
+   "id": "v78",
+   "page": 3,
+   "raw": "↧ .50 ±.05",
+   "kind": "linear_dimension",
+   "unit": "in",
+   "nominal": 0.5,
+   "plus": 0.05,
+   "minus": -0.05,
+   "lower": 0.45,
+   "upper": 0.55,
+   "modifiers": [
+    "depth"
+   ],
+   "belongs_to": "depth of the hole in the right cone",
+   "meaning": "Hole depth .50 in, from .45 to .55.",
+   "approx_xy": [
+    622,
+    349
+   ],
+   "verified": false
+  },
+  {
+   "id": "v79",
+   "page": 3,
+   "raw": "⌖ Ø.015 | D | H",
+   "kind": "feature_control_frame",
+   "unit": "in",
+   "characteristic": "position",
+   "tolerance": 0.015,
+   "datums": [
+    "D",
+    "H"
+   ],
+   "modifiers": [
+    "diameter_zone"
+   ],
+   "belongs_to": "axis of the hole in the right cone",
+   "meaning": "The hole axis must lie in a cylinder of diameter .015 in around its true position from D and H.",
+   "approx_xy": [
+    635,
+    360
+   ],
+   "verified": false
+  },
+  {
+   "id": "v80",
+   "page": 3,
+   "raw": "(Ø1.000)",
+   "kind": "diameter",
+   "unit": "in",
+   "nominal": 1.0,
+   "modifiers": [
+    "reference"
+   ],
+   "belongs_to": "right cone, at the circle where datum target H1 sits",
+   "meaning": "Reference diameter 1.000 in: for information only.",
+   "approx_xy": [
+    615,
+    395
+   ],
+   "verified": false
+  },
+  {
+   "id": "v81",
+   "page": 3,
+   "raw": "H1",
+   "kind": "datum_target",
+   "label": "H1",
+   "belongs_to": "circular line on the right cone at Ø1.000",
+   "meaning": "Datum target H1: a circular target line on the cone that establishes datum H (the cone's axis).",
+   "approx_xy": [
+    609,
+    442
+   ],
+   "verified": false,
+   "check_hint": "check that the target is the dashed circle on the cone"
+  },
+  {
+   "id": "v82",
+   "page": 3,
+   "raw": "NIST PMI Test Models - 2014",
+   "kind": "title_block",
+   "belongs_to": "title block",
+   "meaning": "Collection and year.",
+   "approx_xy": [
+    177,
+    31
+   ],
+   "verified": false
+  },
+  {
+   "id": "v83",
+   "page": 3,
+   "raw": "PMI Fully-Toleranced Test Case 6 - View C",
+   "kind": "title_block",
+   "belongs_to": "title block",
+   "meaning": "Drawing title, sheet 3 (view C).",
+   "approx_xy": [
+    396,
+    564
+   ],
+   "verified": false
+  },
+  {
+   "id": "v84",
+   "page": 3,
+   "raw": "Includes Atomic Test Cases - 73, 80",
+   "kind": "title_block",
+   "belongs_to": "title block",
+   "meaning": "The smaller NIST test cases this view combines.",
+   "approx_xy": [
+    396,
+    579
+   ],
+   "verified": false
+  },
+  {
+   "id": "v85",
+   "page": 3,
+   "raw": "Rev D",
+   "kind": "title_block",
+   "belongs_to": "title block",
+   "meaning": "Drawing revision D.",
+   "approx_xy": [
+    736,
+    583
+   ],
+   "verified": false
+  },
+  {
+   "id": "v86",
+   "page": 3,
+   "raw": "nist_ftc_06_asme1_rd",
+   "kind": "title_block",
+   "belongs_to": "title block",
+   "meaning": "Drawing number.",
+   "approx_xy": [
+    766,
+    452
+   ],
+   "verified": false
+  }
+ ]
+}
