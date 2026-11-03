@@ -211,5 +211,6 @@ with gr.Blocks(title="docagent", analytics_enabled=False) as app:
 
 if __name__ == "__main__":
     print("network guard allows:", sorted(netguard.install()))
-    app.launch(server_name="127.0.0.1", share=False, show_api=False,
+    # DOCAGENT_HOST=0.0.0.0 only inside a container, whose port is published on the host's 127.0.0.1
+    app.launch(server_name=os.environ.get("DOCAGENT_HOST", "127.0.0.1"), share=False, show_api=False,
                allowed_paths=[str(OUT.resolve())])

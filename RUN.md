@@ -6,6 +6,42 @@ connection.
 
 ![How a request flows](docs/architecture.svg)
 
+## Quick start with Docker
+
+Runs Ollama, pulls the models, prepares the data and starts the UI:
+
+```bash
+export DOCAGENT_UID=$(id -u) DOCAGENT_GID=$(id -g)     # files written to the mounts stay yours
+docker compose up --build                              # UI: http://127.0.0.1:7860
+```
+
+| situation | command |
+|---|---|
+| NVIDIA GPU on this machine (needs the NVIDIA Container Toolkit) | `docker compose -f compose.yaml -f compose.gpu.yaml up --build` |
+| GPU server elsewhere on your network | `OLLAMA_URL=http://<gpu-host>:11434 DOCAGENT_PULL_MODELS=nomic-embed-text docker compose up --build` |
+| port 7860 already in use | `DOCAGENT_PORT=7861 docker compose up` |
+
+- With a GPU server elsewhere, the local Ollama container serves only the small embedding model, and
+  `qwen3.5` must already be pulled on the GPU server.
+- Without a GPU, `qwen3.5` runs on the CPU: it works, but each drawing page takes many minutes.
+- The first start parses `data/` and builds the search index (once; the output is kept in `artifacts/`).
+
+The other tools run in the same container:
+
+```bash
+docker compose run --rm app python scripts/bulk.py data/drawings/
+docker compose run --rm app python scripts/trace.py list
+docker compose run --rm app python scripts/eval.py run diagnosis v1_qwen35
+docker compose run --rm app python -m pytest -q
+```
+
+`data/` is mounted read-only. `eval/`, `artifacts/`, `outputs/` and `traces/` are mounted from this
+folder, so results, traces and the model-call cache outlive the containers. The UI is published on the
+host's 127.0.0.1 only, Ollama is not published at all, and the network guard inside the app allows only
+the model hosts.
+
+The sections below set it up without Docker.
+
 ## 1. Requirements
 
 - Python 3.12 and [uv](https://docs.astral.sh/uv/) (or plain `pip`)
@@ -166,3 +202,4 @@ flake8 src scripts tests
 | `traces/traces.db`         | request traces                                               |
 | `artifacts/`               | derived files (parsed PDFs, index, cache): can be rebuilt    |
 | `docs/architecture.svg`    | the diagram above                                            |
+| `compose.yaml`, `Dockerfile` | the Docker setup (`compose.gpu.yaml`: local NVIDIA GPU)   |

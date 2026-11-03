@@ -1,0 +1,14 @@
+.git
+.venv
+**/__pycache__
+*.pyc
+# mounted at run time, not baked into the image
+data
+eval
+artifacts
+outputs
+traces
+# notes and logs are not part of the program
+NOTES.md
+ai_logs
+docs

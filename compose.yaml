@@ -1,0 +1,67 @@
+# First, so files written to the mounted folders belong to you:
+#   export DOCAGENT_UID=$(id -u) DOCAGENT_GID=$(id -g)
+# Run everything:            docker compose up --build        -> http://127.0.0.1:7860 (DOCAGENT_PORT)
+# With an NVIDIA GPU:        docker compose -f compose.yaml -f compose.gpu.yaml up --build
+# With a remote GPU server:  OLLAMA_URL=http://<gpu-host>:11434 DOCAGENT_PULL_MODELS=nomic-embed-text \
+#                              docker compose up --build
+# Tools (same container):    docker compose run --rm app python scripts/bulk.py data/drawings/
+#                            docker compose run --rm app python scripts/trace.py list
+#                            docker compose run --rm app python scripts/eval.py run router v0_rules
+#
+# Privacy: the UI is published on the host's 127.0.0.1 only, Ollama is not published at all,
+# and the agent's network guard allows only the model hosts.
+
+services:
+  ollama:
+    image: ollama/ollama:${OLLAMA_VERSION:-0.20.6}
+    volumes:
+      - ollama:/root/.ollama            # pulled models survive restarts
+    environment:
+      OLLAMA_NUM_PARALLEL: ${OLLAMA_NUM_PARALLEL:-2}
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # pulls the models once (skipped quickly when they are already there), then exits
+  ollama-pull:
+    image: ollama/ollama:${OLLAMA_VERSION:-0.20.6}
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      MODELS: ${DOCAGENT_PULL_MODELS:-nomic-embed-text qwen3.5:latest}
+    entrypoint: ["/bin/sh", "-c", "for m in $$MODELS; do echo pulling $$m; ollama pull $$m || exit 1; done"]
+    restart: "no"
+
+  app:
+    build: .
+    image: docagent:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+      ollama-pull:
+        condition: service_completed_successfully
+    environment:
+      # vision/answer model; set OLLAMA_URL to use a GPU server elsewhere on your network
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+      # embeddings stay on the local Ollama: the index was built with them
+      OLLAMA_EMBED_URL: ${OLLAMA_EMBED_URL:-http://ollama:11434}
+      DOCAGENT_ALLOWED_HOSTS: ${DOCAGENT_ALLOWED_HOSTS:-}
+      DOCAGENT_HOST: 0.0.0.0
+    user: "${DOCAGENT_UID:-1000}:${DOCAGENT_GID:-1000}"   # files on the mounts stay yours
+    ports:
+      - "127.0.0.1:${DOCAGENT_PORT:-7860}:7860"
+    volumes:
+      - ./data:/app/data:ro
+      - ./eval:/app/eval                # test sets in, results out
+      - ./artifacts:/app/artifacts      # parsed PDFs, index, model-call cache
+      - ./outputs:/app/outputs          # drawing JSON and answers
+      - ./traces:/app/traces            # request traces (SQLite)
+    restart: unless-stopped
+
+volumes:
+  ollama:
