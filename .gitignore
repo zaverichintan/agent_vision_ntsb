@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 # derived output, regenerate with scripts/parse_data.py
 artifacts/
+# request traces contain user text and file hashes: never commit them
+traces/
