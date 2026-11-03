@@ -5,3 +5,6 @@ __pycache__/
 artifacts/
 # request traces contain user text and file hashes: never commit them
 traces/
+
+# private terms for scripts/export_ai_logs.py: kept local so the terms are not shared
+.redact.local
