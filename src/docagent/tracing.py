@@ -124,22 +124,23 @@ class Tracer:
                          (time.perf_counter() - t0) * 1000, trace_id))
 
     # --- lookup, for the technical person -------------------------------------------------
+    # Reads use their own connection: safe from any thread while the agent writes (WAL mode).
+    def _read(self, sql: str, params: tuple = ()) -> list[dict]:
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row
+        try:
+            return [dict(r) for r in conn.execute(sql, params).fetchall()]
+        finally:
+            conn.close()
+
     def list_requests(self, limit: int = 20) -> list[dict]:
-        cur = self._conn.execute(
-            "SELECT trace_id, started_at, agent_version, routes, status, round(latency_ms), user_text "
-            "FROM requests ORDER BY started_at DESC LIMIT ?", (limit,))
-        cols = [c[0] for c in cur.description]
-        return [dict(zip(cols, r)) for r in cur.fetchall()]
+        return self._read("SELECT trace_id, started_at, agent_version, routes, status, "
+                          "round(latency_ms) AS latency_ms, user_text FROM requests "
+                          "ORDER BY started_at DESC LIMIT ?", (limit,))
 
     def get(self, trace_id: str) -> dict | None:
-        self._conn.row_factory = sqlite3.Row
-        try:
-            req = self._conn.execute("SELECT * FROM requests WHERE trace_id LIKE ?",
-                                     (trace_id + "%",)).fetchone()
-            if req is None:
-                return None
-            steps = self._conn.execute("SELECT * FROM steps WHERE trace_id=? ORDER BY step_no",
-                                       (req["trace_id"],)).fetchall()
-            return {**dict(req), "steps": [dict(s) for s in steps]}
-        finally:
-            self._conn.row_factory = None
+        reqs = self._read("SELECT * FROM requests WHERE trace_id LIKE ?", (trace_id + "%",))
+        if not reqs:
+            return None
+        steps = self._read("SELECT * FROM steps WHERE trace_id=? ORDER BY step_no", (reqs[0]["trace_id"],))
+        return {**reqs[0], "steps": steps}

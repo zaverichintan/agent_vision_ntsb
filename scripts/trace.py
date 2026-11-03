@@ -24,7 +24,7 @@ def main() -> None:
     if args.cmd == "list":
         for r in tracer.list_requests(args.limit):
             text = (r["user_text"] or "")[:40]
-            print(f"{r['trace_id']}  {r['started_at']}  {r['status']:7} {str(r['round(latency_ms)']):>7}ms  "
+            print(f"{r['trace_id']}  {r['started_at']}  {r['status']:7} {str(r['latency_ms']):>7}ms  "
                   f"{r['routes']}  {text!r}")
     else:
         t = tracer.get(args.trace_id)

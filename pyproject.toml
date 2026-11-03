@@ -10,7 +10,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["flake8"]
+dev = ["flake8", "pytest"]
+ui = ["gradio>=5.50,<6", "pandas>=2"]  # local web UI (scripts/app.py), analytics off
 
 [build-system]
 requires = ["hatchling"]
